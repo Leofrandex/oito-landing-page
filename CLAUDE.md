@@ -26,7 +26,7 @@ Landing page de **oito**, un estudio de automatización e IA para **pymes en Ven
 
 **Regla de oro: `CLAUDE.md` apunta, `docs/` guarda.** Este archivo no es un basurero de decisiones ni de historial; cuanto más engorda, más caro es leerlo cada sesión y menos sirve como guía.
 
-**Empieza siempre por [`docs/index.md`](docs/index.md)** — es el mapa de todo lo que existe. Dónde vive cada cosa:
+**Empieza siempre por [`docs/index.md`](docs/index.md)** — es el mapa de todo lo que existe. La entrada para V.O.L.T. (base común de vault) es [`oitoweb-vault/00-inicio.md`](oitoweb-vault/00-inicio.md), que enlaza `docs/` sin moverlo. Dónde vive cada cosa:
 
 | Necesitas… | Vas a… |
 |---|---|

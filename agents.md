@@ -83,3 +83,10 @@ La interfaz de Oito utiliza una biblioteca ampliada de 78 iconos Lucide con un g
 * *Datos & Ecosistema*: `Database`, `Cable`, `Link2`, `Globe`, `FileText`, `FileCode`, `BarChart3`, `Activity`, `CheckCircle2`, `Cloud`, `CloudLightning`, `Server`, `HardDrive`, `Folder`.
 * *Comunicación & CRM*: `Mail`, `MessageSquare`, `Users`, `TrendingUp`, `Calendar`, `ShieldCheck`, `Clock`, `Settings`, `Share2`, `Bell`, `Send`, `Smartphone`, `Laptop`, `Phone`, `UserCheck`, `UserPlus`, `UserX`.
 * *Utilidades & UI*: `ArrowRight`, `ArrowLeft`, `ChevronRight`, `ChevronLeft`, `ChevronUp`, `ChevronDown`, `Plus`, `Minus`, `X`, `Check`, `Copy`, `Trash2`, `Edit3`, `Download`, `Upload`, `Search`, `SearchCode`, `Filter`, `HelpCircle`, `Home`, `LogOut`, `LogIn`, `ExternalLink`, `Lock`, `Unlock`, `Eye`, `EyeOff`, `Sun`, `Moon`, `Star`, `Award`, `Trophy`, `Briefcase`.
+
+## Cierre de sesión (V.O.L.T.)
+
+Al terminar una sesión que cambió el **estado** del proyecto (dinero, alcance, fechas, compromisos con el cliente, fase o bloqueos), corre la skill `cierre-sesion` (`C:/Users/sebastian.castro/.claude/skills/cierre-sesion/SKILL.md`; otros agentes: lean ese archivo y sigan sus pasos). La skill encuentra el tracker de este proyecto en la Bóveda por su `vault_local` y actualiza bitácora, tracker e índice del área.
+
+- **Sube solo estado.** El detalle técnico (código, bugs, nodos, specs) **nunca** sube: se queda en este vault.
+- El hook Stop de `.claude/settings.json` (`V.O.L.T/hooks/cierre-aviso.mjs`) solo **avisa** si el vault cambió hoy y la bitácora central no; no bloquea. Sesiones de solo lectura o de solo código sin cambio de estado terminan sin cierre.

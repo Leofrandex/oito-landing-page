@@ -57,12 +57,9 @@ Landing page de **oito**, un estudio de automatización e IA para **pymes en Ven
 
 ---
 
-## 4. Cierre de sesión — sincronizar con la Bóveda de V.O.L.T.
+## 4. Cierre de sesión (V.O.L.T.)
 
-**Último paso obligatorio de toda sesión que cambie el estado del proyecto.** El detalle técnico vive en este repo; el ESTADO sube a la Bóveda central de oito.
+Al terminar una sesión que cambió el **estado** del proyecto (dinero, alcance, fechas, compromisos con el cliente, fase o bloqueos), corre la skill `cierre-sesion` (`C:/Users/sebastian.castro/.claude/skills/cierre-sesion/SKILL.md`; otros agentes: lean ese archivo y sigan sus pasos). La skill encuentra el tracker de este proyecto en la Bóveda por su `vault_local` y actualiza bitácora, tracker e índice del área.
 
-Al terminar, actualiza la ficha central `V.O.L.T\vault\interno\proyectos\oitoweb.md`:
-- **Sube SIEMPRE:** fase, alcance, decisiones (posicionamiento, marca), fechas comprometidas, bloqueos.
-- **NO sube NUNCA:** detalle técnico (componentes, CSS, código, bugs, specs). Eso se queda en `docs/`; V.O.L.T. lo consulta bajo demanda vía el puntero `vault_local` de la ficha.
-
-Un Stop hook (`.claude/hooks/volt-cierre-check.ps1`) lo verifica: si hoy cambió `docs/`, `CLAUDE.md` o `agents.md` y la ficha central no se tocó, bloquea el cierre. Sesiones de solo lectura, o de solo código sin cambio de estado, pueden terminar sin cierre.
+- **Sube solo estado.** El detalle técnico (código, bugs, nodos, specs) **nunca** sube: se queda en este vault.
+- El hook Stop de `.claude/settings.json` (`V.O.L.T/hooks/cierre-aviso.mjs`) solo **avisa** si el vault cambió hoy y la bitácora central no; no bloquea. Sesiones de solo lectura o de solo código sin cambio de estado terminan sin cierre.

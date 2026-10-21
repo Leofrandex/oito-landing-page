@@ -5,10 +5,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -File \"$env:CLAUDE_PROJECT_DIR/.claude/hooks/volt-cierre-check.ps1\"",
-            "shell": "powershell",
+            "command": "node",
+            "args": [
+              "C:/Users/sebastian.castro/Documents/oito/V.O.L.T/hooks/cierre-aviso.mjs"
+            ],
             "timeout": 30,
-            "statusMessage": "Verificando cierre de sesión V.O.L.T..."
+            "statusMessage": "Revisando cierre de sesión V.O.L.T..."
           }
         ]
       }

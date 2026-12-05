@@ -52,16 +52,9 @@ export default function LinksClient() {
       <div className={styles.shell}>
         <GlassCard className={styles.card}>
           <div className={styles.head}>
-            <span className={styles.badge}>
-              <span className={styles.dot} aria-hidden="true" />
-              Newsletter semanal
-            </span>
             <h1 className={styles.title}>
-              Lo que pasó en <span className={styles.accent}>IA</span> esta semana, explicado sin humo
+              Suscríbete para estar siempre al día con las últimas noticias en <span className={styles.accent}>IA</span>
             </h1>
-            <p className={styles.subtitle}>
-              Una edición semanal con las noticias y herramientas que sí mueven la aguja en operaciones reales.
-            </p>
           </div>
 
           {enviado ? (

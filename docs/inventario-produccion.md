@@ -130,4 +130,4 @@ Se eligió la opción 1: archivar con tag y borrar.
 **Pendiente (no bloquea):**
 - `globals.css` aún trae tokens y clases de la v1.
 - Las fuentes TTF de `resources/` no se usan.
-- En anchos de 961 a ~1100 px, el dock vertical se superpone al H1 del hero. Es un problema que ya existía antes de la limpieza.
+- ~~Dock vertical sobre el H1 entre 961 y ~1330 px~~: corregido con padding-left en `.container`.

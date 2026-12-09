@@ -564,7 +564,13 @@
   -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 96%);
 }
 
-/* ===== Barra flotante del Comparador ===== */
+/* Dock vertical (x 20–86px): el contenido arranca a ≥106px del borde
+ * para no quedar debajo; en pantallas anchas el margen auto ya lo cubre. */
+@media (min-width: 961px) {
+  .container {
+    padding-left: max(24px, 106px - max(0px, (100vw - 1180px) / 2));
+  }
+}
 
 @media (max-width: 960px) {
   .show1Split,

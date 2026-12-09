@@ -105,10 +105,58 @@
   align-items: center;
   justify-content: center;
   text-decoration: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-.nav4DockItem:hover {
+/* Submenú de Soluciones: sale a la derecha del dock (abajo, en móvil, hacia arriba). */
+.nav4Group {
+  position: relative;
+}
+
+.nav4Submenu {
+  position: absolute;
+  left: calc(100% + 18px);
+  top: -10px;
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(0, 26, 28, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.nav4Submenu a {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #eafff6;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.nav4Submenu a:hover {
+  background: rgba(9, 188, 138, 0.18);
+  color: #00ffaa;
+}
+
+.nav4Submenu .nav4SubmenuAll {
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px 10px 0 0;
+  color: #9fc9bd;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.nav4DockItem:hover,
+.nav4DockItem[aria-expanded='true'] {
   background: rgba(9, 188, 138, 0.18);
   border-color: rgba(9, 188, 138, 0.45);
   color: #00ffaa;
@@ -589,9 +637,11 @@
     flex-direction: row;
     gap: 6px;
     padding: 6px;
-    max-width: calc(100vw - 24px);
-    overflow-x: auto;
-    scrollbar-width: none;
+  }
+  .nav4Submenu {
+    left: -6px;
+    top: auto;
+    bottom: calc(100% + 16px);
   }
   /* Reserva el alto del dock fijo para que no tape el final del footer. */
   .labPage {

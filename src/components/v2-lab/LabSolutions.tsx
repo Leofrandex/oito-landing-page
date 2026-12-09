@@ -37,19 +37,7 @@ function SolutionVisualPanel({ item }: { item: SolutionItem }) {
         </div>
 
         {item.href && (
-          <Link
-            href={item.href}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              marginTop: 16,
-              color: '#09bc8a',
-              fontSize: '0.88rem',
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
+          <Link href={item.href} className={styles.btnGhostPill} style={{ marginTop: 18 }}>
             {item.hrefLabel} <ArrowUpRight size={15} strokeWidth={1.75} />
           </Link>
         )}

@@ -6,7 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/design-system", "/comparativa-glass"],
       },
       {
         userAgent: [
@@ -18,12 +17,10 @@ export default function robots(): MetadataRoute.Robots {
           "Perplexity-User",
         ],
         allow: "/",
-        disallow: ["/design-system", "/comparativa-glass"],
       },
       {
         userAgent: ["GPTBot", "ClaudeBot", "Google-Extended"],
         allow: "/",
-        disallow: ["/design-system", "/comparativa-glass"],
       },
     ],
     sitemap: "https://oitove.com/sitemap.xml",

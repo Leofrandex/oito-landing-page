@@ -80,3 +80,9 @@ Del mismo brainstorm: el hero deja UNA sola mención de "automatización" (la l�
 - **✅ FIJADO — `/links`:** `noindex, follow` (hub de bio de redes; fuera del sitemap).
 - **✅ FIJADO — oito recap:** frecuencia **semanal** en todo el sitio. Se retira el contador "640 lectores" (no medido); se mantiene "El diario #1 de IA en Venezuela" en `RecapCover.tsx`.
 - **✅ FIJADO — Arquitectura hub & spoke:** `/` (hub) → `/agentes-ia-whatsapp`, `/automatizacion-procesos`, `/desarrollo-web` (plantilla común `src/components/service/ServicePage.tsx`) + `/blog` (posts en `src/content/blog/*.tsx`, registro en `src/lib/blog.ts`). Plan: `oitove.com-audit/ACTION-PLAN.md`.
+
+## Repo = solo producción — ✅ FIJADO (2026-12-09)
+- El repo contiene únicamente lo que sirve oitove.com. Laboratorios de variantes (`/preview-v2`, `/design-system`, `/comparativa-glass`, `oito-visual-resources.html`) y el código v1 se borraron.
+- Archivo recuperable: tag git **`lab-v2-variantes`** (`git checkout lab-v2-variantes`). Experimentos nuevos van en una rama, no en rutas públicas de `main`.
+- Cada componente de `v2-lab/` tiene una sola variante; `LabAbout` (about-6) queda aparcado hasta tener el material del equipo.
+- Detalle: [inventario-produccion.md](inventario-produccion.md).

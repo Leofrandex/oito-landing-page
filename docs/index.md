@@ -13,6 +13,7 @@
 - **[decisiones-fijadas.md](decisiones-fijadas.md)** — registro único de todo lo ✅ FIJADO / 🔒 INNEGOCIABLE (posicionamiento, tipografía, copy, contacto, glass, dirección visual). **Antes de tocar copy, marca o visual, revísalo.** Ante conflicto con cualquier otro doc sobre lo visual, manda `design-system.md`.
 
 ## Referencia
+- **[inventario-produccion.md](inventario-produccion.md)** — qué del repo es producción, qué es laboratorio de variantes y qué es v1 obsoleto (auditoría y limpieza 2026-12-09; laboratorio archivado en el tag `lab-v2-variantes`).
 - **[seo-consolas.md](seo-consolas.md)** — checklist del usuario para Search Console / Bing / IndexNow tras publicar en oitove.com.
 - [`gbp-checklist.md`](gbp-checklist.md) — checklist para actualizar el Google Business Profile (Caracas, service area).
 - **[design-system.md](design-system.md)** — 📐 biblia visual: tipografía, glass, botones, chips, GlassCard, glow bullets, nodos, paleta. Valores exactos verbatim-implementables.

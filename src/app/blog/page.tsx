@@ -50,7 +50,7 @@ export default function BlogIndex() {
   return (
     <main id="top" className={styles.labPage}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
-      <LabNavigation variant="nav-4" production basePath="/" />
+      <LabNavigation basePath="/" />
 
       <section className={b.header}>
         <div className={styles.container}>
@@ -96,10 +96,10 @@ export default function BlogIndex() {
       </section>
 
       <section id="newsletter">
-        <LabNewsletter variant="news-3" live />
+        <LabNewsletter />
       </section>
 
-      <LabFooter variant="foot-8" />
+      <LabFooter />
     </main>
   );
 }

@@ -5,17 +5,9 @@ import { CheckCircle2 } from 'lucide-react';
 import RecapCover from './RecapCover';
 import styles from './lab.module.css';
 
-export type NewsletterVariantId = 'news-3' | 'news-2';
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function LabNewsletter({
-  variant,
-  live = false,
-}: {
-  variant: NewsletterVariantId;
-  live?: boolean;
-}) {
+export default function LabNewsletter() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
@@ -31,13 +23,6 @@ export default function LabNewsletter({
 
     setStatus('loading');
     setErrorMsg('');
-
-    if (!live) {
-      setTimeout(() => {
-        setStatus('success');
-      }, 350);
-      return;
-    }
 
     try {
       const res = await fetch('/api/newsletter', {
@@ -58,66 +43,7 @@ export default function LabNewsletter({
     }
   };
 
-  if (variant === 'news-2') {
-    return (
-      <div className={styles.sectionPad}>
-        <div className={styles.container}>
-          <div className={styles.news2Box}>
-            <h2 className={styles.heading} style={{ fontSize: 'clamp(1.35rem, 2.4vw, 1.75rem)', fontWeight: 700, marginBottom: 8 }}>
-              Suscríbete a{' '}
-              <span style={{ color: '#09bc8a' }}>
-                <span className={styles.wordmark}>oito</span> recap
-              </span>
-              .{' '}
-              <span style={{ color: 'rgba(234,255,246,0.58)', fontWeight: 500 }}>
-                Noticias, tips prácticos y tendencias de IA cada semana.
-              </span>
-            </h2>
-            <p style={{ fontSize: '0.84rem', color: 'rgba(234,255,246,0.56)', marginBottom: 22 }}>
-              Edición semanal · Cero spam
-            </p>
-
-            {status === 'success' ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 18px', borderRadius: 16, background: 'rgba(9,188,138,0.14)', border: '1px solid rgba(9,188,138,0.35)', color: '#eafff6' }}>
-                <CheckCircle2 size={18} color="#00ffaa" />
-                <span>
-                  Suscripción simulada para <strong>{email}</strong>. (Vista previa interactiva, se conectará a /api/newsletter en producción).
-                </span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate>
-                <div className={styles.newsFormPill}>
-                  <input
-                    type="email"
-                    name="correo"
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="tu@empresa.com"
-                    aria-label="Correo electrónico"
-                    className={styles.newsInput}
-                  />
-                  <button
-                    type="submit"
-                    disabled={status === 'loading'}
-                    className={styles.btnPrimaryPill}
-                    style={{ padding: '10px 20px', fontSize: '0.88rem' }}
-                  >
-                    {status === 'loading' ? 'Enviando...' : 'Suscribirme'}
-                  </button>
-                </div>
-                {status === 'error' && (
-                  <p style={{ color: '#ff8a8a', fontSize: '0.8rem', marginTop: 8 }}>{errorMsg}</p>
-                )}
-              </form>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Default: news-3 (Signup beside letter preview addressed as you type + editorial image)
+  // news-3: signup beside letter preview addressed as you type + editorial image
   const addressedTo = email.trim() || 'tu@empresa.com';
 
   return (
@@ -140,18 +66,10 @@ export default function LabNewsletter({
               <div style={{ padding: '16px 20px', borderRadius: 18, background: 'rgba(9,188,138,0.14)', border: '1px solid rgba(9,188,138,0.35)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, color: '#00ffaa', marginBottom: 4 }}>
                   <CheckCircle2 size={18} />{' '}
-                  {live ? '¡Listo! Ya estás en oito recap' : 'Suscripción lista en vista previa'}
+                  ¡Listo! Ya estás en oito recap
                 </div>
                 <p style={{ fontSize: '0.86rem', color: 'rgba(234,255,246,0.82)' }}>
-                  {live ? (
-                    <>
-                      Confirmado para <strong>{email}</strong>. Recibirás nuestra próxima edición directo en tu bandeja.
-                    </>
-                  ) : (
-                    <>
-                      Confirmado para <strong>{email}</strong>. (En producción se conectará directo a /api/newsletter y n8n).
-                    </>
-                  )}
+                  Confirmado para <strong>{email}</strong>. Recibirás nuestra próxima edición directo en tu bandeja.
                 </p>
               </div>
             ) : (

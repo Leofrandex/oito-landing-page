@@ -58,7 +58,7 @@ export default function ServicePage({ c }: { c: ServicePageContent }) {
   return (
     <main id="top" className={styles.labPage}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
-      <LabNavigation variant="nav-4" production basePath="/" />
+      <LabNavigation basePath="/" />
 
       {/* Hero sin shader WebGL para carga instantánea */}
       <section className={s.hero}>
@@ -255,7 +255,7 @@ export default function ServicePage({ c }: { c: ServicePageContent }) {
         </div>
       </section>
 
-      <LabFooter variant="foot-8" />
+      <LabFooter />
     </main>
   );
 }

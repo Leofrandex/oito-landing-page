@@ -78,7 +78,7 @@ export default async function BlogPost({ params }: Props) {
   return (
     <main id="top" className={styles.labPage}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
-      <LabNavigation variant="nav-4" production basePath="/" />
+      <LabNavigation basePath="/" />
 
       <article className={b.article}>
         <header className={b.header} style={{ paddingBottom: 24 }}>
@@ -143,7 +143,7 @@ export default async function BlogPost({ params }: Props) {
         </div>
       </article>
 
-      <LabFooter variant="foot-8" />
+      <LabFooter />
     </main>
   );
 }

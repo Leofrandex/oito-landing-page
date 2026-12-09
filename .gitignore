@@ -51,3 +51,8 @@ refs/
 
 # assets retirados de public/ (no se sirven ni se versionan)
 /_unused-assets/
+
+# tooling local
+utilities/temp_icons/node_modules/
+__pycache__/
+*.pyc

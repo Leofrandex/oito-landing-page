@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 /* Home v2 — combinación aprobada:
  * nav-4 · hero-34-hilos · sp-9 · show-1 · how-8 (+ LabLiveCounter) · [about-6 oculta] · news-3 · faq-2 · foot-8
- * /preview-v2 se mantiene intacto como laboratorio de variantes. */
+ * Las variantes descartadas viven en el tag git lab-v2-variantes. */
 export default function Home() {
   return (
     <main id="top" className={styles.labPage}>
@@ -43,31 +43,31 @@ export default function Home() {
       />
       <HashScrollFix />
 
-      <LabNavigation variant="nav-4" production />
+      <LabNavigation />
 
-      <LabHero variant="hero-34-hilos" production />
+      <LabHero />
 
-      <LabSocialProof variant="sp-9" />
+      <LabSocialProof />
 
       <section id="soluciones">
-        <LabSolutions variant="show-1" />
+        <LabSolutions />
       </section>
 
       <section id="metodologia">
-        <LabMethodology variant="how-8" />
+        <LabMethodology />
       </section>
 
-      {/* <section id="nosotros"><LabAbout variant="about-6" /></section> */}
+      {/* <section id="nosotros"><LabAbout /></section> */}
 
       <section id="newsletter">
-        <LabNewsletter variant="news-3" live />
+        <LabNewsletter />
       </section>
 
       <section id="faq">
-        <LabFaq variant="faq-2" />
+        <LabFaq />
       </section>
 
-      <LabFooter variant="foot-8" />
+      <LabFooter />
     </main>
   );
 }

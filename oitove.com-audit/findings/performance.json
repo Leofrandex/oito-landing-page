@@ -1,0 +1,110 @@
+{
+  "category": "Performance",
+  "audit_date": "2026-12-09",
+  "targets": {
+    "live_url": "https://oitove.com/",
+    "predeploy_workspace": "c:\\Users\\sebastian.castro\\Documents\\oito\\Pagina web\\landing page v5"
+  },
+  "measurement_status": {
+    "psi_available": false,
+    "psi_error": "PSI rate limit exceeded (GOOGLE_API_KEY not set)",
+    "crux_available": false,
+    "local_lighthouse_available": false,
+    "method": "Live HTTP/HTML inspection (raw/homepage.html, raw/page-checks.json, urllib timing) + static codebase/asset audit of rediseno-v5"
+  },
+  "scores": {
+    "performance": 64,
+    "images": 38,
+    "score_basis": "code-and-lab-heuristic-only"
+  },
+  "live_telemetry": {
+    "http_status": 200,
+    "ttfb_single_probe_ms": 844.5,
+    "total_download_ms": 1999.2,
+    "html_bytes": 238367,
+    "inline_script_bytes": 123261,
+    "dom_nodes": 972,
+    "dom_max_depth": 15,
+    "dom_max_children": 60,
+    "live_body_images": 0,
+    "favicon_url": "/icon.png?icon.00ed06b1.png",
+    "favicon_bytes": 300459,
+    "favicon_dimensions": "3375x3375",
+    "cache_headers": {
+      "server": "Vercel",
+      "x_vercel_cache": "HIT",
+      "content_encoding": "gzip",
+      "cache_control": "public, max-age=0, must-revalidate"
+    }
+  },
+  "codebase_findings": {
+    "images": {
+      "next_image_used": false,
+      "raw_img_locations": [
+        "src/components/v2-lab/LabSolutions.tsx:16",
+        "src/components/v2-lab/LabSolutions.tsx:138",
+        "src/components/v2-lab/LabMethodology.tsx:122",
+        "src/components/v2-lab/LabMethodology.tsx:178",
+        "src/app/desarrollo-web/DesarrolloWebClient.tsx:209",
+        "src/components/v2-lab/LabAbout.tsx:37"
+      ],
+      "home_eager_raster_bytes": 1075821,
+      "active_v2_jpgs": {
+        "sol-1.jpg": { "bytes": 219253, "dimensions": "2688x1520" },
+        "sol-2.jpg": { "bytes": 589824, "dimensions": "1344x756" },
+        "sol-3.jpg": { "bytes": 468861, "dimensions": "1344x756" },
+        "sol-4.jpg": { "bytes": 295977, "dimensions": "2688x1520" },
+        "method-1.jpg": { "bytes": 222922, "dimensions": "2688x1520" },
+        "method-2.jpg": { "bytes": 175273, "dimensions": "2688x1520" },
+        "method-3.jpg": { "bytes": 183726, "dimensions": "2688x1520" },
+        "team-1.jpg": { "bytes": 685865, "dimensions": "896x1200" },
+        "team-2.jpg": { "bytes": 674571, "dimensions": "896x1200" }
+      },
+      "unused_v2_pngs_total_bytes": 7623923,
+      "unused_public_pngs_bytes": 532890,
+      "icon_png": { "bytes": 300459, "dimensions": "3375x3375" },
+      "opengraph_png": { "bytes": 74343, "dimensions": "1200x630" }
+    },
+    "fonts_and_scripts": {
+      "google_fonts": ["Varela_Round (400, wordmark-only)", "DM_Sans (variable)", "Outfit (500,600,700)"],
+      "third_party": [
+        "@vercel/analytics/react",
+        "@vercel/speed-insights/next",
+        "Apollo tracker (afterInteractive + ?nocache random query)"
+      ]
+    },
+    "webgl_and_bundles": {
+      "threads_hero_v2_params": { "lineCount": 31, "dprScale": 0.85, "contained": true, "useMask": false },
+      "heavy_client_deps": ["ogl", "gsap", "@gsap/react", "framer-motion", "react-icons/si", "lucide-react"],
+      "site_chrome_static_v1_imports": ["ThreadsBackground", "Header", "Footer", "StickyWhatsAppCTA"],
+      "next_config_optimizations": false
+    }
+  },
+  "recommendations": [
+    {
+      "priority": "P0",
+      "area": "Images",
+      "summary": "Migrate raw <img> to next/image with responsive sizes, lazy loading on methodology cards, priority on /desarrollo-web hero sol-4.jpg, and AVIF/WebP enabled in next.config.ts."
+    },
+    {
+      "priority": "P0",
+      "area": "Assets",
+      "summary": "Downsize src/app/icon.png from 3375x3375 (293 KB) to <=192x192 (<10 KB) and delete 7.27 MB of unused public/v2/*.png and unused public/*.png files."
+    },
+    {
+      "priority": "P1",
+      "area": "JS Bundle & Hero",
+      "summary": "Remove gsap from Threads.tsx contained fade-in (use CSS opacity transition), split unused LabHero variants/editor via dynamic import, and consider lazy/deferred mount for WebGL Threads."
+    },
+    {
+      "priority": "P1",
+      "area": "JS Bundle",
+      "summary": "Replace full framer-motion with LazyMotion + m, add optimizePackageImports for react-icons, and code-split legacy v1 imports in SiteChrome.tsx."
+    },
+    {
+      "priority": "P2",
+      "area": "Third-Party & Fonts",
+      "summary": "Move Apollo tracker to strategy='lazyOnload' without cache-busting query string, and avoid preloading Varela_Round for a 4-character wordmark."
+    }
+  ]
+}

@@ -1,12 +1,19 @@
-import { redirect } from 'next/navigation';
+import type { Metadata } from 'next';
+import ServicePage from '@/components/service/ServicePage';
+import { DESARROLLO_WEB } from './content';
 
-/* Página oculta temporalmente (2026-07-19): el servicio de desarrollo web
- * se conversa por WhatsApp. Los componentes Dev* y ServiceHero se conservan
- * para cuando la página vuelva a publicarse. */
-export const metadata = {
-  robots: { index: false, follow: false },
+const TITLE = 'Desarrollo de Páginas Web a Medida en Venezuela | oito';
+const DESCRIPTION =
+  'Creamos páginas web rápidas en Next.js, landing pages y web apps con IA para empresas en Venezuela. Diseño a medida listo para convertir por WhatsApp.';
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: '/desarrollo-web' },
+  openGraph: { type: 'website', locale: 'es_VE', siteName: 'oito', url: '/desarrollo-web', title: TITLE, description: DESCRIPTION },
+  robots: { index: true, follow: true },
 };
 
 export default function DesarrolloWebPage() {
-  redirect('/');
+  return <ServicePage c={DESARROLLO_WEB} />;
 }

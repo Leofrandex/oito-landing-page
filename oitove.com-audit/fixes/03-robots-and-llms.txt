@@ -1,0 +1,79 @@
+# Ready-to-Paste Drafts: robots.txt & /llms.txt (oitove.com — rediseno-v5)
+# Generated using agentic_fix.py patterns + verified codebase facts only.
+# Review all TO CONFIRM items before deploying to src/app/robots.ts or public/llms.txt.
+
+================================================================================
+PART 1 — Proposed robots.txt (for src/app/robots.ts upon rediseno-v5 deploy)
+================================================================================
+# TO CONFIRM before shipping:
+# 1. /desarrollo-web: Currently Disallowed on live & src/app/robots.ts:9,14,
+#    but promoted as a public indexable page in rediseno-v5 (src/app/desarrollo-web/page.tsx).
+#    Removing Disallow: /desarrollo-web below unblocks it for Search & AI agents.
+# 2. /preview-v2: Present in rediseno-v5 with meta robots noindex,nofollow.
+#    Add Disallow: /preview-v2 if you want crawlers/agents to skip the variant lab entirely.
+# 3. Content-Signal ai-train policy: Current robots.txt allows GPTBot, ClaudeBot,
+#    and Google-Extended on /. Below preserves Allow: / with ai-train=yes to match
+#    current policy. Change to Disallow: / and ai-train=no if you choose to opt out
+#    of model training (business decision — does not affect Google Search).
+#    Note: Content-Signal is a Cloudflare CC0 policy (2025-09-24); IETF draft expired
+#    2026-04-04; Google does not act on it (checked 2026-09-23).
+# 4. Replace legacy token Claude-Web with Claude-SearchBot & Claude-User.
+
+User-Agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /design-system
+Disallow: /preview-v2
+
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /design-system
+Disallow: /preview-v2
+
+User-Agent: GPTBot
+User-Agent: ClaudeBot
+User-Agent: Google-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /design-system
+Disallow: /preview-v2
+
+Sitemap: https://oitove.com/sitemap.xml
+
+================================================================================
+PART 2 — Proposed public/llms.txt (passes Lighthouse llms-txt + llmstxt.org v2)
+================================================================================
+# TO CONFIRM before shipping:
+# 1. Instagram handle mismatch: src/lib/seo.ts & current public/llms.txt use
+#    https://www.instagram.com/oito.vee/, while LabFooter.tsx:14 uses
+#    https://instagram.com/oitove. Confirm canonical handle before publishing.
+# 2. /desarrollo-web must be unblocked in src/app/robots.ts before listing below.
+# 3. Note: Google Search ignores llms.txt; no consumer agent is publicly confirmed
+#    to fetch it automatically (checked 2026-09-23). It is checked by Lighthouse
+#    Agentic Browsing (requires H1, >=1 Markdown link, >=50 chars).
+
+# oito
+
+> Partner tecnológico de automatización con Inteligencia Artificial, agentes y software a medida para pymes en Venezuela.
+
+Operamos en español de forma remota desde Venezuela (Caracas). Integramos soluciones prácticas con las herramientas actuales de cada empresa (WhatsApp, CRM, hojas de cálculo, flujos en n8n/Make, aplicaciones web con Next.js). Contacto por correo: info@oitove.com.
+
+## Páginas principales
+
+- [Inicio](https://oitove.com/): Propuesta principal, soluciones de IA y automatización, metodología en 3 pasos, newsletter oito recap y preguntas frecuentes.
+- [Desarrollo de páginas web](https://oitove.com/desarrollo-web): Landing pages, sitios corporativos y web apps a medida con Next.js, SEO técnico e integración con WhatsApp y CRM.
+- [Links y oito recap](https://oitove.com/links): Suscripción al newsletter semanal de IA y accesos directos de contacto.
+
+## Canales de contacto
+
+- [WhatsApp directo](https://wa.me/584241344659): Canal principal de atención y diagnóstico inicial.
+
+## Optional
+
+- [Instagram (TO CONFIRM: oito.vee vs oitove)](https://www.instagram.com/oito.vee/): Perfil oficial en Instagram.

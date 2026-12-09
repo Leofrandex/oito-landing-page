@@ -1,0 +1,110 @@
+{
+  "category": "Schema / Structured Data",
+  "score": 52,
+  "live_standalone_score": 65,
+  "targets": {
+    "live_url": "https://oitove.com/",
+    "codebase_branch_context": "rediseno-v5"
+  },
+  "detected_schema": {
+    "live_homepage": {
+      "format": "JSON-LD",
+      "block_count": 1,
+      "total_bytes": 2634,
+      "valid_syntax": true,
+      "microdata_count": 0,
+      "rdfa_count": 0,
+      "types": [
+        "ProfessionalService",
+        "WebSite",
+        "FAQPage",
+        "Question",
+        "Answer",
+        "Country",
+        "PostalAddress"
+      ]
+    },
+    "codebase_routes": {
+      "/": [
+        "ProfessionalService",
+        "WebSite",
+        "FAQPage"
+      ],
+      "/desarrollo-web": [],
+      "/links": []
+    }
+  },
+  "findings": [
+    {
+      "id": "schema-faq-dom-mismatch",
+      "severity": "Critical",
+      "title": "FAQPage JSON-LD in src/lib/seo.ts mismatches visible v2 DOM in rediseno-v5",
+      "location": "src/lib/seo.ts#L1,L39-L46 vs src/app/page.tsx#L46-L48",
+      "detail": "buildJsonLd() imports 6 legacy questions from src/components/Faq.tsx (FAQS), while src/app/page.tsx renders LabFaq with 5 different questions from src/components/v2-lab/oitoV2Data.ts (FAQ_ITEMS)."
+    },
+    {
+      "id": "schema-missing-desarrollo-web",
+      "severity": "High",
+      "title": "/desarrollo-web emits zero JSON-LD structured data",
+      "location": "src/app/desarrollo-web/page.tsx",
+      "detail": "Service page with 3 offerings (WEB_FORMATS) and 4 FAQs emits no Service, OfferCatalog, WebPage, or BreadcrumbList schema. Also note robots.ts currently disallows /desarrollo-web despite page-level index:true."
+    },
+    {
+      "id": "schema-missing-links",
+      "severity": "Medium",
+      "title": "/links emits zero JSON-LD structured data",
+      "location": "src/app/links/page.tsx",
+      "detail": "Link hub / newsletter page lacks WebPage and BreadcrumbList JSON-LD."
+    },
+    {
+      "id": "schema-org-missing-image-catalog",
+      "severity": "Medium",
+      "title": "ProfessionalService lacks image, contactPoint, and hasOfferCatalog",
+      "location": "src/lib/seo.ts#L10-L29",
+      "detail": "ProfessionalService (LocalBusiness subtype) omits image (recommended/required by Google LocalBusiness checks), structured ContactPoint, OfferCatalog for the 4 core solutions, and a WebPage node."
+    },
+    {
+      "id": "schema-faqpage-retired-2026-05-07",
+      "severity": "Info",
+      "title": "FAQPage rich results retired by Google on 2026-05-07",
+      "location": "raw/seo-updates.json (2026-05-07)",
+      "detail": "FAQ rich results no longer appear in Google Search. Prioritize ProfessionalService, Service/OfferCatalog, WebSite, WebPage, and BreadcrumbList; only keep FAQPage for optional unconfirmed LLM/GEO context if synced to FAQ_ITEMS."
+    }
+  ],
+  "fixes": [
+    {
+      "file": "fixes/01-organization-schema.jsonld",
+      "target_route": "/",
+      "types": [
+        "ProfessionalService",
+        "OfferCatalog",
+        "Service",
+        "WebSite",
+        "WebPage"
+      ],
+      "verified_facts_only": true
+    },
+    {
+      "file": "fixes/02-service-and-web-schema.jsonld",
+      "target_route": "/desarrollo-web",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "OfferCatalog"
+      ],
+      "verified_facts_only": true
+    }
+  ],
+  "unconfirmed_facts": [
+    "foundingDate",
+    "priceRange / Offer.price / priceCurrency",
+    "AggregateRating / Review",
+    "streetAddress / postalCode / GeoCoordinates (SAB private address)",
+    "openingHoursSpecification",
+    "Additional sameAs social profiles beyond Instagram",
+    "legalName / taxID",
+    "founder / employee (LabAbout currently hidden in src/app/page.tsx)",
+    "VideoObject metadata for public/videos/sales-plan.mp4"
+  ]
+}

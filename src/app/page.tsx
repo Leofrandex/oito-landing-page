@@ -1,43 +1,73 @@
 import HashScrollFix from '@/components/HashScrollFix';
-import Hero from '@/components/Hero';
-import WhyOito from '@/components/WhyOito';
-import AutomationPillars from '@/components/AutomationPillars';
-import CasesShowcase from '@/components/CasesShowcase';
-import SolutionsGrid from '@/components/SolutionsGrid';
-import RoiCalculator from '@/components/RoiCalculator';
-import Methodology from '@/components/Methodology';
-import SocialProof from '@/components/SocialProof';
-import BuiltWith from '@/components/BuiltWith';
-import DevBridge from '@/components/DevBridge';
-import Faq from '@/components/Faq';
-import EasyStart from '@/components/EasyStart';
-import FinalCTA from '@/components/FinalCTA';
-import { buildJsonLd } from '@/lib/seo';
+import LabNavigation from '@/components/v2-lab/LabNavigation';
+import LabHero from '@/components/v2-lab/LabHero';
+import LabSocialProof from '@/components/v2-lab/LabSocialProof';
+import LabSolutions from '@/components/v2-lab/LabSolutions';
+import LabMethodology from '@/components/v2-lab/LabMethodology';
+// import LabAbout from '@/components/v2-lab/LabAbout'; // Oculto temporalmente hasta conseguir el material del equipo
+import LabNewsletter from '@/components/v2-lab/LabNewsletter';
+import LabFaq from '@/components/v2-lab/LabFaq';
+import LabFooter from '@/components/v2-lab/LabFooter';
+import styles from '@/components/v2-lab/lab.module.css';
+import type { Metadata } from 'next';
+import { buildJsonLd, jsonLdHtml } from '@/lib/seo';
 
-/* Orden de las 11 secciones del spec 2026-07-19 (§3).
- * SolutionsGrid y RoiCalculator son la base actual que las fases B-D
- * reemplazan por los patrones nuevos. El puente dev se añade en Fase B. */
+const TITLE = 'oito | Automatización e IA para Empresas en Venezuela';
+const DESCRIPTION =
+  'Partner tecnológico en Venezuela: agentes de IA, automatización de procesos y software a medida para tu empresa. Conversemos hoy por WhatsApp.';
+
+/* canonical y og:url viven aquí (no en layout) para que cada ruta tenga el suyo. */
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'es_VE',
+    siteName: 'oito',
+    url: '/',
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+};
+
+/* Home v2 — combinación aprobada:
+ * nav-4 · hero-34-hilos · sp-9 · show-1 · how-8 (+ LabLiveCounter) · [about-6 oculta] · news-3 · faq-2 · foot-8
+ * /preview-v2 se mantiene intacto como laboratorio de variantes. */
 export default function Home() {
   return (
-    <main>
+    <main id="top" className={styles.labPage}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }}
+        dangerouslySetInnerHTML={jsonLdHtml(buildJsonLd())}
       />
       <HashScrollFix />
-      <Hero />
-      <WhyOito />
-      <AutomationPillars />
-      <CasesShowcase id="casos" />
-      <SolutionsGrid id="soluciones" />
-      <RoiCalculator id="calculadora" />
-      <Methodology />
-      <SocialProof />
-      <BuiltWith />
-      <DevBridge />
-      <Faq id="faq" />
-      <EasyStart />
-      <FinalCTA />
+
+      <LabNavigation variant="nav-4" production />
+
+      <LabHero variant="hero-34-hilos" production />
+
+      <LabSocialProof variant="sp-9" />
+
+      <section id="soluciones">
+        <LabSolutions variant="show-1" />
+      </section>
+
+      <section id="metodologia">
+        <LabMethodology variant="how-8" />
+      </section>
+
+      {/* <section id="nosotros"><LabAbout variant="about-6" /></section> */}
+
+      <section id="newsletter">
+        <LabNewsletter variant="news-3" live />
+      </section>
+
+      <section id="faq">
+        <LabFaq variant="faq-2" />
+      </section>
+
+      <LabFooter variant="foot-8" />
     </main>
   );
 }

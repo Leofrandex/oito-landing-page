@@ -1,0 +1,161 @@
+{
+  "category": "Sitemap",
+  "target": "https://oitove.com/",
+  "codebase": "rediseno-v5",
+  "discovery": {
+    "robots_url": "https://oitove.com/robots.txt",
+    "sitemap_url": "https://oitove.com/sitemap.xml",
+    "source": "robots.txt",
+    "status_code": 200,
+    "kind": "urlset",
+    "valid": true,
+    "bytes": 253,
+    "url_count": 1,
+    "unique_urls": 1,
+    "duplicates_within_files": 0,
+    "duplicates_across_files": 0,
+    "invalid_locs": 0,
+    "cross_host_urls": 0,
+    "redacted_urls": 0,
+    "lastmod_count": 1,
+    "lastmod_invalid_count": 0,
+    "lastmod_identical_share": 1.0,
+    "sample_urls_checked": [
+      {
+        "url": "https://oitove.com",
+        "status_code": 200,
+        "final_url": "https://oitove.com"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "xml-valid-reachable",
+      "name": "Valid XML and reachable",
+      "status": "pass",
+      "severity": "info",
+      "detail": "https://oitove.com/sitemap.xml returned HTTP 200, kind=urlset, valid=true (253 bytes)."
+    },
+    {
+      "id": "size-and-url-limits",
+      "name": "Under 50,000 URLs and 50MB uncompressed",
+      "status": "pass",
+      "severity": "info",
+      "detail": "1 URL and 253 bytes."
+    },
+    {
+      "id": "deprecated-tags",
+      "name": "Deprecated priority/changefreq tags",
+      "status": "warn",
+      "severity": "info",
+      "detail": "Live sitemap.xml and src/app/sitemap.ts emit changefreq='monthly' and priority='1', both ignored by Google."
+    },
+    {
+      "id": "lastmod-accuracy",
+      "name": "Accurate lastmod dates",
+      "status": "fail",
+      "severity": "low",
+      "detail": "src/app/sitemap.ts uses lastModified: new Date(), stamping build/render time (2026-12-05T14:12:31.241Z) instead of real significant-change dates."
+    },
+    {
+      "id": "sitemap-coverage",
+      "name": "Indexable route coverage",
+      "status": "fail",
+      "severity": "high",
+      "detail": "Only '/' is in sitemap.xml and src/app/sitemap.ts. '/links' (live 200, indexable) and '/desarrollo-web' (indexable in rediseno-v5) are omitted."
+    },
+    {
+      "id": "robots-sitemap-alignment",
+      "name": "robots.ts vs sitemap.ts and page metadata alignment",
+      "status": "fail",
+      "severity": "critical",
+      "detail": "src/app/robots.ts disallows '/desarrollo-web' for '*' and AI bots while src/app/desarrollo-web/page.tsx sets robots: { index: true, follow: true }."
+    },
+    {
+      "id": "lab-route-exposure",
+      "name": "Internal/lab routes excluded from indexing",
+      "status": "fail",
+      "severity": "medium",
+      "detail": "'/comparativa-glass' returns HTTP 200 on live and has no noindex metadata or production notFound() guard, inheriting index: true from layout.tsx."
+    },
+    {
+      "id": "location-page-quality-gate",
+      "name": "Location page thresholds (30 warn / 50 stop)",
+      "status": "pass",
+      "severity": "info",
+      "detail": "0 programmatic location pages detected."
+    }
+  ],
+  "route_matrix": [
+    {
+      "path": "/",
+      "live_status": 200,
+      "robots_txt": "allow",
+      "codebase_robots_meta": "index, follow",
+      "in_sitemap_ts": true,
+      "should_be_in_sitemap": true
+    },
+    {
+      "path": "/desarrollo-web",
+      "live_status": 307,
+      "live_redirect_target": "/",
+      "robots_txt": "disallow",
+      "codebase_robots_meta": "index, follow",
+      "in_sitemap_ts": false,
+      "should_be_in_sitemap": true
+    },
+    {
+      "path": "/links",
+      "live_status": 200,
+      "robots_txt": "allow",
+      "codebase_robots_meta": "index, follow (inherited)",
+      "in_sitemap_ts": false,
+      "should_be_in_sitemap": true
+    },
+    {
+      "path": "/comparativa-glass",
+      "live_status": 200,
+      "robots_txt": "allow",
+      "codebase_robots_meta": "index, follow (inherited, missing noindex)",
+      "in_sitemap_ts": false,
+      "should_be_in_sitemap": false
+    },
+    {
+      "path": "/preview-v2",
+      "live_status": 404,
+      "robots_txt": "allow",
+      "codebase_robots_meta": "noindex, nofollow",
+      "in_sitemap_ts": false,
+      "should_be_in_sitemap": false
+    },
+    {
+      "path": "/preview-v2/recap-cover",
+      "live_status": 404,
+      "robots_txt": "allow",
+      "codebase_robots_meta": "noindex, nofollow",
+      "in_sitemap_ts": false,
+      "should_be_in_sitemap": false
+    },
+    {
+      "path": "/design-system",
+      "live_status": 404,
+      "robots_txt": "disallow",
+      "codebase_robots_meta": "notFound() in production",
+      "in_sitemap_ts": false,
+      "should_be_in_sitemap": false
+    }
+  ],
+  "planned_routes": [
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/blog",
+    "/blog/[slug]"
+  ],
+  "excluded_routes": [
+    "/preview-v2",
+    "/preview-v2/recap-cover",
+    "/comparativa-glass",
+    "/design-system",
+    "/api/*"
+  ]
+}

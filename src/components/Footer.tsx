@@ -43,7 +43,7 @@ export default function Footer() {
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="WhatsApp">
                 <WhatsAppIcon size={20} />
               </a>
-              <a href="https://www.instagram.com/oito.vee/" target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="Instagram">
+              <a href="https://www.instagram.com/oito.ve/" target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="Instagram">
                 <Instagram size={20} />
               </a>
             </div>

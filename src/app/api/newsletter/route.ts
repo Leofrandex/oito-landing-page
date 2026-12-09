@@ -21,24 +21,31 @@ export async function POST(req: Request) {
   const correo = String(body.correo ?? '').trim().toLowerCase();
   const empresa = String(body.empresa ?? '').trim();
   const interes = String(body.interes ?? '').trim();
+  const origen = String(body.origen ?? 'oitove.com/links').trim() || 'oitove.com/links';
+  const isHomeQuickSignup = origen === 'oitove.com';
 
-  if (!nombre || nombre.length < 2) {
+  if (!isHomeQuickSignup && (!nombre || nombre.length < 2)) {
     return NextResponse.json({ error: 'Ingresa tu nombre.' }, { status: 400 });
   }
   if (!EMAIL_RE.test(correo)) {
     return NextResponse.json({ error: 'Ingresa un correo válido.' }, { status: 400 });
   }
-  if (!INTERESES_VALIDOS.has(interes)) {
+  if (!isHomeQuickSignup && !INTERESES_VALIDOS.has(interes)) {
     return NextResponse.json({ error: 'Selecciona qué te interesa de la IA.' }, { status: 400 });
   }
 
+  const resolvedInteres = INTERESES_VALIDOS.has(interes) ? interes : 'optimizar_procesos';
   const payload = {
     nombre,
     correo,
     empresa,
-    interes,
-    segmento: interes === 'optimizar_procesos' ? 'icp' : 'general',
-    origen: 'oitove.com/links',
+    interes: resolvedInteres,
+    segmento: isHomeQuickSignup
+      ? 'home'
+      : resolvedInteres === 'optimizar_procesos'
+        ? 'icp'
+        : 'general',
+    origen,
     fecha: new Date().toISOString(),
   };
 

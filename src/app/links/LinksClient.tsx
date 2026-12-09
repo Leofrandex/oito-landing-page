@@ -2,8 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { Globe, MessageCircle } from 'lucide-react';
-import GlassCard from '@/components/ui/GlassCard';
+import { ArrowUpRight, CheckCircle2, Globe, Laptop, MessageCircle } from 'lucide-react';
 import { WHATSAPP_URL } from '@/lib/constants';
 import styles from './links.module.css';
 
@@ -31,7 +30,7 @@ export default function LinksClient() {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ nombre, correo, empresa, interes }),
+        body: JSON.stringify({ nombre, correo, empresa, interes, origen: 'oitove.com/links' }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -48,20 +47,33 @@ export default function LinksClient() {
   };
 
   return (
-    <main className={styles.page}>
+    <main id="contenido" tabIndex={-1} className={styles.page}>
       <div className={styles.shell}>
-        <GlassCard className={styles.card}>
+        <header className={styles.brandBar}>
+          <Link href="/" className={styles.brandWordmark} aria-label="oito inicio">
+            oito
+          </Link>
+          <span className={styles.brandSub}>Soluciones con IA · Venezuela</span>
+        </header>
+
+        <section className={styles.card}>
           <div className={styles.head}>
+            <div className={styles.recapLabel}>
+              <span className={styles.wordmark}>oito</span> recap
+            </div>
             <h1 className={styles.title}>
-              Suscríbete para estar siempre al día con las últimas noticias en <span className={styles.accent}>IA</span>
+              Noticias, tips prácticos y tendencias de <span className={styles.accent}>IA</span> cada semana.
             </h1>
           </div>
 
           {enviado ? (
             <div className={styles.successBox} role="status">
-              <div className={styles.successTitle}>Listo, ya estás dentro</div>
+              <div className={styles.successTitle}>
+                <CheckCircle2 size={18} strokeWidth={1.75} />
+                <span>Listo, ya estás en oito recap</span>
+              </div>
               <p className={styles.successText}>
-                Recibirás la próxima edición de Radar IA directo en <strong>{correo}</strong>.
+                Recibirás la próxima edición directo en <strong>{correo}</strong>.
               </p>
             </div>
           ) : (
@@ -72,13 +84,14 @@ export default function LinksClient() {
                 </label>
                 <input
                   id="nl-nombre"
+                  name="nombre"
                   type="text"
                   required
                   autoComplete="given-name"
                   className={styles.input}
                   placeholder="Tu nombre"
                   value={nombre}
-                  onChange={e => setNombre(e.target.value)}
+                  onChange={(e) => setNombre(e.target.value)}
                 />
               </div>
 
@@ -88,13 +101,14 @@ export default function LinksClient() {
                 </label>
                 <input
                   id="nl-correo"
+                  name="correo"
                   type="email"
                   required
                   autoComplete="email"
                   className={styles.input}
                   placeholder="tu@empresa.com"
                   value={correo}
-                  onChange={e => setCorreo(e.target.value)}
+                  onChange={(e) => setCorreo(e.target.value)}
                 />
               </div>
 
@@ -104,12 +118,13 @@ export default function LinksClient() {
                 </label>
                 <input
                   id="nl-empresa"
+                  name="empresa"
                   type="text"
                   autoComplete="organization"
                   className={styles.input}
                   placeholder="Nombre de tu empresa"
                   value={empresa}
-                  onChange={e => setEmpresa(e.target.value)}
+                  onChange={(e) => setEmpresa(e.target.value)}
                 />
               </div>
 
@@ -119,11 +134,12 @@ export default function LinksClient() {
                 </label>
                 <select
                   id="nl-interes"
+                  name="interes"
                   className={styles.select}
                   value={interes}
-                  onChange={e => setInteres(e.target.value)}
+                  onChange={(e) => setInteres(e.target.value)}
                 >
-                  {OPCIONES_INTERES.map(op => (
+                  {OPCIONES_INTERES.map((op) => (
                     <option key={op.value} value={op.value}>
                       {op.label}
                     </option>
@@ -138,27 +154,42 @@ export default function LinksClient() {
               )}
 
               <button type="submit" className={styles.submit} disabled={loading}>
-                {loading ? 'Registrando...' : 'Suscribirme al newsletter'}
+                {loading ? 'Registrando...' : 'Suscribirme a oito recap'}
               </button>
             </form>
           )}
-        </GlassCard>
+        </section>
 
-        <div className={styles.linksGroup}>
-          <Link href="/" className={`glass glass-hover ${styles.linkCard}`}>
-            <Globe size={18} className={styles.linkIcon} aria-hidden="true" />
-            <span>Sitio web</span>
-          </Link>
+        <nav className={styles.linksGroup} aria-label="Enlaces directos de oito">
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`glass glass-hover ${styles.linkCard}`}
+            className={`${styles.linkCard} ${styles.linkCardPrimary}`}
           >
-            <MessageCircle size={18} className={styles.linkIcon} aria-hidden="true" />
-            <span>WhatsApp</span>
+            <span className={styles.linkLeft}>
+              <MessageCircle size={18} strokeWidth={1.75} className={styles.linkIcon} aria-hidden="true" />
+              <span>Escribir directo por WhatsApp</span>
+            </span>
+            <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
           </a>
-        </div>
+
+          <Link href="/" className={styles.linkCard}>
+            <span className={styles.linkLeft}>
+              <Globe size={18} strokeWidth={1.75} className={styles.linkIcon} aria-hidden="true" />
+              <span>Sitio web principal</span>
+            </span>
+            <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+          </Link>
+
+          <Link href="/desarrollo-web" className={styles.linkCard}>
+            <span className={styles.linkLeft}>
+              <Laptop size={18} strokeWidth={1.75} className={styles.linkIcon} aria-hidden="true" />
+              <span>Desarrollo de páginas web</span>
+            </span>
+            <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+          </Link>
+        </nav>
       </div>
     </main>
   );

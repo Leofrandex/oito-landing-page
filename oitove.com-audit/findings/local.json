@@ -1,0 +1,94 @@
+{
+  "audit_date": "2026-12-09",
+  "target_url": "https://oitove.com/",
+  "codebase_branch": "rediseno-v5",
+  "business_type": "Service Area Business (SAB)",
+  "industry_vertical": "B2B AI Automation, Software & Web Development Studio",
+  "local_seo_score": 38,
+  "dimensions": {
+    "gbp_signals": { "weight": 0.25, "score": 35, "weighted": 8.75 },
+    "reviews_reputation": { "weight": 0.20, "score": 10, "weighted": 2.0 },
+    "local_onpage_seo": { "weight": 0.20, "score": 60, "weighted": 12.0 },
+    "nap_consistency_citations": { "weight": 0.15, "score": 45, "weighted": 6.75 },
+    "local_schema_markup": { "weight": 0.10, "score": 65, "weighted": 6.5 },
+    "local_link_authority": { "weight": 0.10, "score": 20, "weighted": 2.0 }
+  },
+  "nap": {
+    "canonical": {
+      "name": "oito",
+      "address_sab": "Caracas, VE (street address hidden)",
+      "area_served": ["Caracas", "Venezuela"],
+      "phone": "+584241344659",
+      "email": "info@oitove.com",
+      "url": "https://oitove.com",
+      "instagram": "https://www.instagram.com/oito.vee/"
+    },
+    "discrepancies": [
+      {
+        "severity": "Critical",
+        "source": "src/components/v2-lab/LabFooter.tsx:14",
+        "detail": "Instagram href is https://instagram.com/oitove instead of https://www.instagram.com/oito.vee/ (used in src/lib/seo.ts, src/components/Footer.tsx, public/llms.txt, docs/gbp-checklist.md)"
+      },
+      {
+        "severity": "Medium",
+        "source": "Live / and rediseno-v5 /",
+        "detail": "Caracas appears only in JSON-LD PostalAddress, never in visible copy; phone +584241344659 only appears inside wa.me hrefs and JSON-LD, not as readable text"
+      },
+      {
+        "severity": "Medium",
+        "source": "src/app/links/LinksClient.tsx and live /links",
+        "detail": "Missing info@oitove.com and Caracas; live /links has 0 visible Venezuela mentions (rediseno-v5 adds 'Soluciones con IA · Venezuela')"
+      },
+      {
+        "severity": "High",
+        "source": "src/app/desarrollo-web/page.tsx and DesarrolloWebClient.tsx",
+        "detail": "Zero mentions of Venezuela or Caracas in metadata, H1, body, or FAQ; live URL currently 307-redirects to /"
+      }
+    ]
+  },
+  "schema_validation": {
+    "type": "ProfessionalService",
+    "valid_subtype": true,
+    "sab_compliant_address": true,
+    "present_properties": ["name", "url", "logo", "email", "telephone", "sameAs", "areaServed", "address", "description"],
+    "missing_recommended_properties": ["openingHoursSpecification", "priceRange", "image", "hasOfferCatalog"],
+    "issues": [
+      "src/lib/seo.ts imports legacy FAQS from @/components/Faq instead of FAQ_ITEMS from @/components/v2-lab/oitoV2Data (causes FAQPage schema vs visible LabFaq mismatch in rediseno-v5)",
+      "areaServed uses Country(Venezuela) only without explicit City(Caracas) or Wikidata sameAs links",
+      "/desarrollo-web and /links emit 0 JSON-LD blocks",
+      "src/app/sitemap.ts excludes /desarrollo-web and /links"
+    ]
+  },
+  "gbp_and_reviews": {
+    "gbp_checklist_pending": true,
+    "gbp_indexed_in_search": false,
+    "on_site_maps_or_review_widgets": false,
+    "visible_reviews_count": 0,
+    "aggregate_rating_in_schema": false
+  },
+  "citations_found": {
+    "google_index_brand_domain": true,
+    "instagram_indexed": false,
+    "linkedin_indexed": false,
+    "clutch_sortlist_indexed": false,
+    "ve_directories_indexed": false,
+    "entity_collision_noted": "oits.com.ve surfaced in non-site query for 'oito automatización Venezuela'"
+  },
+  "top_actions": [
+    { "priority": "Critical", "action": "Fix LabFooter.tsx:14 Instagram URL to https://www.instagram.com/oito.vee/" },
+    { "priority": "Critical", "action": "Execute and verify docs/gbp-checklist.md in Google Business Profile (SAB hidden address, Caracas + Venezuela, verified category, +58 424-1344659, logo_oito.png)" },
+    { "priority": "High", "action": "Add Venezuela/Caracas geo-targeting + Service & BreadcrumbList JSON-LD to /desarrollo-web" },
+    { "priority": "High", "action": "Sync buildJsonLd() FAQPage in src/lib/seo.ts to FAQ_ITEMS from oitoV2Data.ts" },
+    { "priority": "High", "action": "Add /desarrollo-web and /links to src/app/sitemap.ts" },
+    { "priority": "High", "action": "Launch Google review collection for existing clients and add verified testimonials/review link" },
+    { "priority": "Medium", "action": "Add openingHoursSpecification, priceRange, image, hasOfferCatalog, and City(Caracas)+Wikidata sameAs to ProfessionalService schema" },
+    { "priority": "Medium", "action": "Display readable 'Caracas, Venezuela (100% remoto)' and '+58 424-1344659' in LabFooter and LinksClient" },
+    { "priority": "Medium", "action": "Create consistent NAP citations on LinkedIn, Clutch, Sortlist, Cylex VE, Páginas Amarillas VE, Apple Business Connect" },
+    { "priority": "Low", "action": "Restore LabAbout with real team details and Venezuela anchor" }
+  ],
+  "limitations": [
+    "No DataForSEO MCP data supplied; live GBP profile, Maps pack/geo-grid rankings, and review metrics could not be audited via API",
+    "Citation checks relied on search_web queries and may miss unindexed profiles",
+    "/desarrollo-web is not yet deployed on live oitove.com (returns 307 to /)"
+  ]
+}

@@ -1,0 +1,15 @@
+User-Agent: *
+Allow: /
+Disallow: /design-system
+Disallow: /desarrollo-web
+
+User-Agent: GPTBot
+User-Agent: ClaudeBot
+User-Agent: Claude-Web
+User-Agent: PerplexityBot
+User-Agent: Google-Extended
+Allow: /
+Disallow: /design-system
+Disallow: /desarrollo-web
+
+Sitemap: https://oitove.com/sitemap.xml

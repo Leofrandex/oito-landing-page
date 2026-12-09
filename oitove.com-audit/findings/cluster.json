@@ -1,0 +1,760 @@
+{
+  "skill": "seo-cluster",
+  "mode": "audit",
+  "target": "https://oitove.com/",
+  "architecture_scope": "live-single-page + rediseno-v5-planned-routes",
+  "generated_at": "2026-12-09T04:45:00Z",
+  "data_source": "WebSearch (zero-paid-tool fallback) + local Stage 0 corpus (crawl-summary.json, keyword-discovery.json)",
+  "websearch_queries_used": 10,
+  "score": 52,
+  "status": "needs_expansion",
+  "summary": {
+    "current_indexable_pages": 1,
+    "planned_core_pages": 6,
+    "keyword_opportunities_count": 20,
+    "paa_questions_count": 12,
+    "competitors_analyzed": 3,
+    "content_gaps_count": 10,
+    "cannibalization_risks": [
+      {
+        "risk": "Single-page '/' currently carries automation, WhatsApp, CRM, custom app case, and web dev FAQ all on one URL, preventing focused ranking on specific commercial intents.",
+        "resolution": "Split primary commercial intents across dedicated service spokes (/agentes-ia-whatsapp, /automatizacion-procesos, /software-a-medida, /desarrollo-web) while keeping '/' as the broad brand/partner Hub."
+      },
+      {
+        "risk": "Potential overlap between '/automatizacion-procesos' and '/agentes-ia-whatsapp' around 'automatizar WhatsApp'.",
+        "resolution": "Assign conversational AI bots, RAG, and Meta Cloud API sales/support to '/agentes-ia-whatsapp', and backend workflow orchestration (n8n, CRM sync, invoicing, collections, B2B outbound) to '/automatizacion-procesos'."
+      },
+      {
+        "risk": "Potential overlap between '/software-a-medida' and '/desarrollo-web'.",
+        "resolution": "Assign internal platforms, ERPs/CRMs, client portals, and field apps with AI to '/software-a-medida', and marketing websites, high-converting landing pages, and technical SEO sites to '/desarrollo-web'."
+      }
+    ]
+  },
+  "keyword_opportunities": [
+    {
+      "keyword": "automatización con ia para empresas en venezuela",
+      "cluster": "hub-ia-venezuela",
+      "intent": "Commercial",
+      "est_difficulty": "Low-Medium",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Organic articles", "Agency service pages", "AI Overviews summary"],
+      "recommended_action": "Optimize Hub '/' title, H1, and 4-pillar summary around partner tecnológico de IA en Venezuela",
+      "target_url": "/"
+    },
+    {
+      "keyword": "consultora de inteligencia artificial venezuela",
+      "cluster": "hub-ia-venezuela",
+      "intent": "Commercial",
+      "est_difficulty": "Low",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Organic agency pages", "Local/regional directories"],
+      "recommended_action": "Reinforce ProfessionalService schema, Caracas/Venezuela geo signals, and methodology block on '/'",
+      "target_url": "/"
+    },
+    {
+      "keyword": "ia para pymes en venezuela",
+      "cluster": "hub-ia-venezuela",
+      "intent": "Informational / Commercial",
+      "est_difficulty": "Low-Medium",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Editorial guides", "Local SaaS/agency blogs"],
+      "recommended_action": "Keep pyme positioning on '/' and publish an ultimate guide pillar post in '/blog'",
+      "target_url": "/blog/guia-ia-pymes-venezuela"
+    },
+    {
+      "keyword": "agentes de ia para whatsapp empresas venezuela",
+      "cluster": "agentes-ia-whatsapp",
+      "intent": "Transactional",
+      "est_difficulty": "Medium",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Specialized local agencies", "SaaS comparison posts"],
+      "recommended_action": "Create dedicated service landing page '/agentes-ia-whatsapp' featuring RAG, audio/image handling, and human handoff",
+      "target_url": "/agentes-ia-whatsapp"
+    },
+    {
+      "keyword": "chatbot con ia para whatsapp business ventas",
+      "cluster": "agentes-ia-whatsapp",
+      "intent": "Commercial / Transactional",
+      "est_difficulty": "High",
+      "opportunity": "Medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_position_note": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Regional LatAm SaaS (Dapta, LiveConnect, ManyChat)", "How-to guides"],
+      "recommended_action": "Target via '/agentes-ia-whatsapp' differentiating custom RAG + CRM integration vs generic button bots",
+      "target_url": "/agentes-ia-whatsapp"
+    },
+    {
+      "keyword": "automatizar whatsapp con ia pago movil y bcv",
+      "cluster": "agentes-ia-whatsapp",
+      "intent": "Commercial",
+      "est_difficulty": "Low",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Niche local agency articles"],
+      "recommended_action": "Build dedicated section on '/agentes-ia-whatsapp' + spoke guide on validating Pago Móvil receipts and BCV rates",
+      "target_url": "/blog/automatizar-whatsapp-pago-movil-bcv"
+    },
+    {
+      "keyword": "como automatizar whatsapp business con ia",
+      "cluster": "agentes-ia-whatsapp",
+      "intent": "Informational",
+      "est_difficulty": "High",
+      "opportunity": "Medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Step-by-step tutorials", "YouTube videos", "SaaS blogs"],
+      "recommended_action": "Publish how-to spoke linking directly to '/agentes-ia-whatsapp' CTA",
+      "target_url": "/blog/como-automatizar-whatsapp-business-ia"
+    },
+    {
+      "keyword": "automatizacion de procesos empresariales con ia",
+      "cluster": "automatizacion-procesos",
+      "intent": "Transactional",
+      "est_difficulty": "Medium-High",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Agency service pages", "Enterprise software blogs"],
+      "recommended_action": "Launch '/automatizacion-procesos' targeting operational workflows (CRM, cobranza, reportes, documentos)",
+      "target_url": "/automatizacion-procesos"
+    },
+    {
+      "keyword": "automatizacion con n8n para empresas",
+      "cluster": "automatizacion-procesos",
+      "intent": "Commercial",
+      "est_difficulty": "Medium",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["n8n agency pages", "Self-hosted technical guides"],
+      "recommended_action": "Highlight n8n orchestration & self-hosted cost/data control on '/automatizacion-procesos'",
+      "target_url": "/automatizacion-procesos"
+    },
+    {
+      "keyword": "implementar ia sin cambiar de crm",
+      "cluster": "automatizacion-procesos",
+      "intent": "Informational / Commercial",
+      "est_difficulty": "Low-Medium",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Middleware/n8n tutorials", "n8n community templates"],
+      "recommended_action": "Publish spoke article showing n8n middleware architecture for HubSpot/Sheets/WhatsApp",
+      "target_url": "/blog/ia-sin-cambiar-crm-n8n"
+    },
+    {
+      "keyword": "automatizar cobranza y facturacion por whatsapp",
+      "cluster": "automatizacion-procesos",
+      "intent": "Commercial",
+      "est_difficulty": "Medium",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Fintech/collections AI platforms", "B2B automation blogs"],
+      "recommended_action": "Publish case-backed spoke on automated AR reminders & PDF invoice extraction",
+      "target_url": "/blog/automatizar-cobranza-conciliacion-pymes"
+    },
+    {
+      "keyword": "prospeccion outbound b2b con ia",
+      "cluster": "automatizacion-procesos",
+      "intent": "Informational / Commercial",
+      "est_difficulty": "Medium",
+      "opportunity": "Medium-High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["B2B SDR guides", "YouTube workflows"],
+      "recommended_action": "Expand live cybersecurity/logistics B2B outbound cases into a deep-dive spoke",
+      "target_url": "/blog/prospeccion-b2b-ia-rubrica-leads"
+    },
+    {
+      "keyword": "desarrollo de software a medida venezuela",
+      "cluster": "software-a-medida",
+      "intent": "Transactional",
+      "est_difficulty": "Medium",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Caracas software factories", "Agency portfolios"],
+      "recommended_action": "Create '/software-a-medida' positioning custom AI-enabled portals, ERPs, and field apps",
+      "target_url": "/software-a-medida"
+    },
+    {
+      "keyword": "plataformas internas y portales con ia para empresas",
+      "cluster": "software-a-medida",
+      "intent": "Commercial",
+      "est_difficulty": "Low",
+      "opportunity": "Medium-High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Custom dev studios"],
+      "recommended_action": "Showcase Next.js + Supabase + AI search/summary portal architecture on '/software-a-medida'",
+      "target_url": "/software-a-medida"
+    },
+    {
+      "keyword": "app de control de vendedores en campo gps offline",
+      "cluster": "software-a-medida",
+      "intent": "Commercial",
+      "est_difficulty": "Low",
+      "opportunity": "Medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Field force SaaS", "Custom app showcases"],
+      "recommended_action": "Feature pharmaceutical distributor field-force app case prominently on '/software-a-medida'",
+      "target_url": "/software-a-medida"
+    },
+    {
+      "keyword": "desarrollo web para empresas venezuela caracas",
+      "cluster": "desarrollo-web",
+      "intent": "Transactional",
+      "est_difficulty": "Medium-High",
+      "opportunity": "Medium-High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Caracas web agencies", "Local service packs"],
+      "recommended_action": "Reactivate '/desarrollo-web' highlighting Next.js speed, conversion, WhatsApp CTA, and technical SEO",
+      "target_url": "/desarrollo-web"
+    },
+    {
+      "keyword": "diseno de paginas web optimizadas para seo y conversion",
+      "cluster": "desarrollo-web",
+      "intent": "Commercial",
+      "est_difficulty": "Medium",
+      "opportunity": "Medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Web design agency landing pages"],
+      "recommended_action": "Add Lighthouse/Core Web Vitals & conversion benchmarks on '/desarrollo-web'",
+      "target_url": "/desarrollo-web"
+    },
+    {
+      "keyword": "cuanto cuesta automatizar procesos con ia o chatbot whatsapp",
+      "cluster": "blog-educativo-roi",
+      "intent": "Commercial Investigation",
+      "est_difficulty": "Medium",
+      "opportunity": "High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Pricing breakdown articles", "Agency cost guides"],
+      "recommended_action": "Publish transparent pricing drivers guide (implementation, Meta API fees, LLM tokens) in '/blog'",
+      "target_url": "/blog/cuanto-cuesta-automatizar-ia-whatsapp"
+    },
+    {
+      "keyword": "newsletter de inteligencia artificial para negocios en espanol",
+      "cluster": "oito-recap",
+      "intent": "Informational / Discovery",
+      "est_difficulty": "Medium",
+      "opportunity": "Medium-High",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Not in top 10 (WebSearch)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Curated listicles", "Newsletter directories"],
+      "recommended_action": "Create '/blog' as public archive of 'oito recap' (El diario #1 de IA en Venezuela) with email signup",
+      "target_url": "/blog"
+    },
+    {
+      "keyword": "oito automatizacion ia venezuela",
+      "cluster": "brand",
+      "intent": "Navigational",
+      "est_difficulty": "Low",
+      "opportunity": "Protect / Expand",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": "Observed #1 (WebSearch — brand query)",
+      "data_source": "WebSearch (zero-paid-tool fallback)",
+      "serp_features": ["Brand organic result"],
+      "recommended_action": "Expand brand SERP into sitelinks once service spokes and '/blog' launch",
+      "target_url": "/"
+    }
+  ],
+  "paa_and_questions": [
+    {
+      "question": "¿Cuánto cuesta automatizar procesos con IA o implementar un agente en WhatsApp?",
+      "data_source": "WebSearch question-mining fallback + on-site FAQ (live Google PAA boxes hidden in WebSearch)",
+      "source_type": "inferred_question",
+      "intent": "Commercial Investigation",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "Partial (FAQ says custom quote on WhatsApp without cost drivers)",
+      "target_url": "/blog/cuanto-cuesta-automatizar-ia-whatsapp",
+      "serp_format": "Pricing breakdown + comparison table"
+    },
+    {
+      "question": "¿Cómo automatizar WhatsApp Business con IA sin perder el trato humano?",
+      "data_source": "WebSearch question-mining fallback (live Google PAA boxes hidden in WebSearch)",
+      "source_type": "inferred_question",
+      "intent": "Informational / Commercial",
+      "funnel_stage": "TOFU/MOFU",
+      "answered_on_site": "Partial (mentioned in preview-v2 solutions, absent on live '/')",
+      "target_url": "/agentes-ia-whatsapp",
+      "serp_format": "Step-by-step guide + handoff workflow"
+    },
+    {
+      "question": "¿Cuál es la diferencia entre WhatsApp Business App y la API oficial de WhatsApp con IA?",
+      "data_source": "WebSearch question-mining fallback (live Google PAA boxes hidden in WebSearch)",
+      "source_type": "inferred_question",
+      "intent": "Commercial Investigation",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "No",
+      "target_url": "/blog/whatsapp-business-app-vs-api-ia",
+      "serp_format": "Comparison table"
+    },
+    {
+      "question": "¿Cómo implementar IA en una pyme sin cambiar el CRM o las hojas de cálculo actuales?",
+      "data_source": "WebSearch question-mining fallback + on-site FAQ (live Google PAA boxes hidden in WebSearch)",
+      "source_type": "inferred_question",
+      "intent": "Commercial",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "Yes (brief FAQ answer on '/')",
+      "target_url": "/automatizacion-procesos",
+      "serp_format": "Architecture explainer + n8n diagram"
+    },
+    {
+      "question": "¿Por qué usar n8n en lugar de Zapier o Make para automatizaciones con IA?",
+      "data_source": "WebSearch question-mining fallback (live Google PAA boxes hidden in WebSearch)",
+      "source_type": "inferred_question",
+      "intent": "Commercial Investigation",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "No",
+      "target_url": "/blog/n8n-vs-make-zapier-pymes",
+      "serp_format": "Comparison matrix"
+    },
+    {
+      "question": "¿Necesito tener todo digitalizado para empezar a automatizar con IA?",
+      "data_source": "On-site FAQ (preview-v2) + WebSearch question-mining fallback",
+      "source_type": "inferred_question",
+      "intent": "Commercial",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "Yes (FAQ on '/' and preview-v2)",
+      "target_url": "/",
+      "serp_format": "FAQPage schema"
+    },
+    {
+      "question": "¿Pueden los agentes de IA en Venezuela validar Pago Móvil, Zelle y tasa BCV?",
+      "data_source": "WebSearch question-mining fallback (live Google PAA boxes hidden in WebSearch)",
+      "source_type": "inferred_question",
+      "intent": "Commercial",
+      "funnel_stage": "MOFU/BOFU",
+      "answered_on_site": "No",
+      "target_url": "/agentes-ia-whatsapp",
+      "serp_format": "Use-case list + FAQ"
+    },
+    {
+      "question": "¿Cuánto tiempo tarda desarrollar e implementar una automatización o agente de IA?",
+      "data_source": "On-site FAQ + WebSearch question-mining fallback",
+      "source_type": "inferred_question",
+      "intent": "Transactional",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "Yes (2-4 semanas in preview-v2 FAQ)",
+      "target_url": "/",
+      "serp_format": "FAQPage schema"
+    },
+    {
+      "question": "¿Qué procesos repetitivos conviene automatizar primero en una pyme?",
+      "data_source": "WebSearch question-mining fallback + keyword-discovery.json",
+      "source_type": "inferred_question",
+      "intent": "Informational",
+      "funnel_stage": "TOFU",
+      "answered_on_site": "Partial (rotating pills on '/')",
+      "target_url": "/blog/primeros-procesos-automatizar-pyme",
+      "serp_format": "Prioritized checklist / listicle"
+    },
+    {
+      "question": "¿Cuándo conviene desarrollar software a medida con IA en lugar de usar un SaaS genérico?",
+      "data_source": "WebSearch question-mining fallback (live Google PAA boxes hidden in WebSearch)",
+      "source_type": "inferred_question",
+      "intent": "Commercial Investigation",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "No",
+      "target_url": "/software-a-medida",
+      "serp_format": "Decision guide / comparison"
+    },
+    {
+      "question": "¿Trabajan de forma remota en toda Venezuela o solo en Caracas?",
+      "data_source": "On-site FAQ (live '/')",
+      "source_type": "inferred_question",
+      "intent": "Transactional",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "Yes (FAQ on '/')",
+      "target_url": "/",
+      "serp_format": "FAQPage schema"
+    },
+    {
+      "question": "¿Qué incluye una página web optimizada para SEO y conversión en Venezuela?",
+      "data_source": "WebSearch question-mining fallback (live Google PAA boxes hidden in WebSearch)",
+      "source_type": "inferred_question",
+      "intent": "Commercial",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "No",
+      "target_url": "/desarrollo-web",
+      "serp_format": "Deliverables checklist"
+    }
+  ],
+  "competitor_comparison": {
+    "selection_method": "Top organic domain citations observed across bounded Spanish WebSearch queries for Venezuela AI automation, WhatsApp AI agents, and custom dev/software",
+    "target_site": {
+      "domain": "oitove.com",
+      "landing_pages": "1 live URL ('/') + 5 planned spokes in rediseno-v5",
+      "depth": "1,310 words on '/'; strong problem-agitation and 4 anonymised cases, but no service subpages or blog yet",
+      "proof": "4 anonymised production cases (no client names/logos/testimonials yet); visual stack marquee in v2",
+      "schema": "ProfessionalService + WebSite + FAQPage JSON-LD (clean, valid)",
+      "tools_and_assets": "Interactive WebGL Threads hero, preview-v2 'oito recap' newsletter cover, WhatsApp-only CTA",
+      "pricing_clarity": "Custom quote via WhatsApp; no ballpark tiers or cost-driver breakdown"
+    },
+    "competitors": [
+      {
+        "name": "Smart Site",
+        "domain": "smartsite.com.ve",
+        "observed_in_queries": ["agentes ia whatsapp empresas venezuela chatbot"],
+        "positioning": "Enterprise/mid-market AI WhatsApp agents with RAG and live inventory/CRM sync in Venezuela",
+        "landing_pages": "Dedicated service positioning for WhatsApp AI & RAG cores",
+        "depth": "Explicitly details RAG anti-hallucination, catalog quoting, and <2s response times",
+        "proof": "Technical feature claims and verticalized use cases",
+        "schema": "Not inspected directly (WebSearch snippet level)",
+        "tools_and_assets": "RAG catalog demos & API integrations",
+        "pricing_clarity": "Consultative / enterprise quote"
+      },
+      {
+        "name": "Caracas Development",
+        "domain": "caracasdevelopment.com",
+        "observed_in_queries": ["desarrollo web y software a medida empresas venezuela caracas"],
+        "positioning": "Caracas & LatAm software factory combining custom software, enterprise automation, and AI agents",
+        "landing_pages": "Multi-service structure covering software factory, automation, and AI",
+        "depth": "Combines traditional Caracas software authority with modern AI agent positioning",
+        "proof": "Regional LatAm + Caracas agency credibility",
+        "schema": "Not inspected directly (WebSearch snippet level)",
+        "tools_and_assets": "Multi-service portfolio & consultative intake",
+        "pricing_clarity": "Project-based discovery quotes"
+      },
+      {
+        "name": "Dapta",
+        "domain": "dapta.ai",
+        "observed_in_queries": [
+          "como automatizar whatsapp business con ia para ventas pymes",
+          "automatizar prospeccion b2b crm cobranza con ia"
+        ],
+        "positioning": "LatAm Spanish-first AI agents platform for WhatsApp sales, CRM workflows, and automated collections (cobranza)",
+        "landing_pages": "Dedicated vertical/use-case landing pages + educational SEO blog",
+        "depth": "High-depth educational guides capturing TOFU/MOFU Spanish queries (how-tos, cobranza, WhatsApp)",
+        "proof": "Clear use-case metrics, SaaS positioning, and regional LatAm traction",
+        "schema": "Not inspected directly (WebSearch snippet level)",
+        "tools_and_assets": "Self-serve/managed platform demos + rich blog funnel",
+        "pricing_clarity": "Clear SaaS/platform framing vs custom agency retainers"
+      }
+    ]
+  },
+  "content_gaps": [
+    {
+      "topic": "Dedicated service spokes for the 4 v2 pillars",
+      "gap_type": "Commercial / Architecture Gap",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "A single-page '/' cannot rank simultaneously for WhatsApp AI agents, n8n process automation, custom AI software, and web development.",
+      "recommended_format": "landing-page",
+      "priority": "P0",
+      "effort": "Medium",
+      "target_url": "/agentes-ia-whatsapp, /automatizacion-procesos, /software-a-medida, /desarrollo-web"
+    },
+    {
+      "topic": "Venezuela-specific WhatsApp commerce & payments (Pago Móvil, Zelle, tasa BCV)",
+      "gap_type": "Local Market Gap",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Competitors rank on generic chatbot terms, whereas Venezuelan pymes urgently search for automating BCV rate quotes and Pago Móvil receipt verification.",
+      "recommended_format": "how-to + service section",
+      "priority": "P0",
+      "effort": "Low-Medium",
+      "target_url": "/agentes-ia-whatsapp"
+    },
+    {
+      "topic": "Transparent cost drivers & ROI calculator/guide for AI automation in Venezuela",
+      "gap_type": "Commercial Investigation Gap",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "High-intent buyers search 'cuánto cuesta' before messaging on WhatsApp; explaining Meta Cloud API + LLM tokens + implementation avoids sticker shock.",
+      "recommended_format": "explainer / cost guide",
+      "priority": "P1",
+      "effort": "Low",
+      "target_url": "/blog/cuanto-cuesta-automatizar-ia-whatsapp"
+    },
+    {
+      "topic": "n8n middleware architecture ('IA sin cambiar tu CRM')",
+      "gap_type": "Technical Differentiation Gap",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Turns oito's core promise ('no tienes que cambiar tus herramientas') into an educational moat capturing high-intent n8n/CRM queries.",
+      "recommended_format": "how-to / explainer",
+      "priority": "P1",
+      "effort": "Low",
+      "target_url": "/blog/ia-sin-cambiar-crm-n8n"
+    },
+    {
+      "topic": "Public '/blog' hub & 'oito recap' weekly AI archive",
+      "gap_type": "TOFU / GEO Authority Gap",
+      "funnel_stage": "TOFU",
+      "why_it_matters": "'oito recap' is currently only an email signup block in preview-v2; publishing web editions builds topical authority, backlinks, and LLM citations.",
+      "recommended_format": "editorial hub + weekly recap",
+      "priority": "P1",
+      "effort": "Medium",
+      "target_url": "/blog"
+    },
+    {
+      "topic": "Automated collections (cobranza) & accounting/PDF reconciliation",
+      "gap_type": "Use-Case Gap",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Dapta dominates LatAm cobranza queries; Venezuelan pymes face severe AR/invoice friction across USD/Bs.",
+      "recommended_format": "how-to + case study",
+      "priority": "P1",
+      "effort": "Low",
+      "target_url": "/blog/automatizar-cobranza-conciliacion-pymes"
+    },
+    {
+      "topic": "Named client case studies with measurable outcomes",
+      "gap_type": "E-E-A-T / Proof Gap",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Current cases are anonymised without metrics or screenshots; even 2 named cases or quantified time/response improvements lift conversion and trust.",
+      "recommended_format": "case-study",
+      "priority": "P1",
+      "effort": "Medium (pending client permissions)",
+      "target_url": "/#casos + service spokes"
+    },
+    {
+      "topic": "WhatsApp Business App vs Official Meta Cloud API + AI",
+      "gap_type": "Informational Comparison Gap",
+      "funnel_stage": "TOFU/MOFU",
+      "why_it_matters": "Educates pyme owners on why free WhatsApp Business limits multi-agent AI and why official API prevents bans.",
+      "recommended_format": "comparison",
+      "priority": "P2",
+      "effort": "Low",
+      "target_url": "/blog/whatsapp-business-app-vs-api-ia"
+    },
+    {
+      "topic": "B2B AI Outbound Prospecting with RAG & 0-100 lead scoring",
+      "gap_type": "Use-Case Deep Dive Gap",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "oito already runs this in production (cybersecurity & logistics cases) but has no dedicated article capturing B2B outbound queries.",
+      "recommended_format": "explainer / case breakdown",
+      "priority": "P2",
+      "effort": "Low",
+      "target_url": "/blog/prospeccion-b2b-ia-rubrica-leads"
+    },
+    {
+      "topic": "When to build custom AI software vs buying off-the-shelf SaaS",
+      "gap_type": "Commercial Framing Gap",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Qualifies leads for '/software-a-medida' using the pharma field-force GPS/offline app as anchor proof.",
+      "recommended_format": "comparison / decision guide",
+      "priority": "P2",
+      "effort": "Low",
+      "target_url": "/software-a-medida"
+    }
+  ],
+  "hub_and_spoke_architecture": {
+    "hub": {
+      "url": "/",
+      "role": "Brand & Partner Hub",
+      "primary_keyword": "automatización con ia para empresas en venezuela",
+      "template": "landing-page",
+      "links_to": [
+        "/agentes-ia-whatsapp",
+        "/automatizacion-procesos",
+        "/software-a-medida",
+        "/desarrollo-web",
+        "/blog"
+      ]
+    },
+    "service_spokes": [
+      {
+        "url": "/agentes-ia-whatsapp",
+        "primary_keyword": "agentes de ia para whatsapp empresas venezuela",
+        "template": "landing-page",
+        "target_words_floor": "1000-1500",
+        "links_to_hub": "/",
+        "links_to_siblings": ["/automatizacion-procesos", "/software-a-medida"],
+        "links_to_blog_cluster": "/blog/guia-ia-pymes-venezuela"
+      },
+      {
+        "url": "/automatizacion-procesos",
+        "primary_keyword": "automatizacion de procesos empresariales con ia",
+        "template": "landing-page",
+        "target_words_floor": "1000-1500",
+        "links_to_hub": "/",
+        "links_to_siblings": ["/agentes-ia-whatsapp", "/software-a-medida"],
+        "links_to_blog_cluster": "/blog/ia-sin-cambiar-crm-n8n"
+      },
+      {
+        "url": "/software-a-medida",
+        "primary_keyword": "desarrollo de software a medida venezuela",
+        "template": "landing-page",
+        "target_words_floor": "1000-1500",
+        "links_to_hub": "/",
+        "links_to_siblings": ["/automatizacion-procesos", "/desarrollo-web"],
+        "links_to_blog_cluster": "/blog/guia-ia-pymes-venezuela"
+      },
+      {
+        "url": "/desarrollo-web",
+        "primary_keyword": "desarrollo web para empresas venezuela caracas",
+        "template": "landing-page",
+        "target_words_floor": "900-1400",
+        "links_to_hub": "/",
+        "links_to_siblings": ["/software-a-medida", "/agentes-ia-whatsapp"],
+        "links_to_blog_cluster": "/blog/guia-ia-pymes-venezuela"
+      }
+    ],
+    "editorial_hub": {
+      "url": "/blog",
+      "brand_program": "oito recap — El diario #1 de IA en Venezuela",
+      "pillar_post": {
+        "url": "/blog/guia-ia-pymes-venezuela",
+        "title": "Guía práctica de Inteligencia Artificial y automatización para pymes en Venezuela",
+        "keyword": "ia para pymes en venezuela",
+        "template": "ultimate-guide",
+        "topical_coverage_floor_words": "2500-4000"
+      },
+      "clusters": [
+        {
+          "cluster_id": "cluster-whatsapp-ia",
+          "name": "Agentes de IA y Ventas por WhatsApp",
+          "money_page": "/agentes-ia-whatsapp",
+          "spokes": [
+            {
+              "url": "/blog/como-automatizar-whatsapp-business-ia",
+              "keyword": "como automatizar whatsapp business con ia",
+              "template": "how-to",
+              "topical_coverage_floor_words": "1200-1800"
+            },
+            {
+              "url": "/blog/automatizar-whatsapp-pago-movil-bcv",
+              "keyword": "automatizar whatsapp con ia pago movil y bcv",
+              "template": "how-to",
+              "topical_coverage_floor_words": "1200-1800"
+            },
+            {
+              "url": "/blog/whatsapp-business-app-vs-api-ia",
+              "keyword": "whatsapp business app vs api oficial ia",
+              "template": "comparison",
+              "topical_coverage_floor_words": "1200-1800"
+            }
+          ]
+        },
+        {
+          "cluster_id": "cluster-automatizacion-n8n",
+          "name": "Automatización Operativa, n8n y CRM",
+          "money_page": "/automatizacion-procesos",
+          "spokes": [
+            {
+              "url": "/blog/ia-sin-cambiar-crm-n8n",
+              "keyword": "implementar ia sin cambiar de crm",
+              "template": "explainer",
+              "topical_coverage_floor_words": "1200-1800"
+            },
+            {
+              "url": "/blog/automatizar-cobranza-conciliacion-pymes",
+              "keyword": "automatizar cobranza y facturacion por whatsapp",
+              "template": "how-to",
+              "topical_coverage_floor_words": "1200-1800"
+            },
+            {
+              "url": "/blog/prospeccion-b2b-ia-rubrica-leads",
+              "keyword": "prospeccion outbound b2b con ia",
+              "template": "explainer",
+              "topical_coverage_floor_words": "1200-1800"
+            },
+            {
+              "url": "/blog/n8n-vs-make-zapier-pymes",
+              "keyword": "n8n vs make vs zapier para empresas",
+              "template": "comparison",
+              "topical_coverage_floor_words": "1200-1800"
+            }
+          ]
+        },
+        {
+          "cluster_id": "cluster-roi-y-recap",
+          "name": "Costos, ROI y oito recap (Ediciones Semanales)",
+          "money_page": "/",
+          "spokes": [
+            {
+              "url": "/blog/cuanto-cuesta-automatizar-ia-whatsapp",
+              "keyword": "cuanto cuesta automatizar procesos con ia o chatbot whatsapp",
+              "template": "explainer",
+              "topical_coverage_floor_words": "1200-1800"
+            },
+            {
+              "url": "/blog/primeros-procesos-automatizar-pyme",
+              "keyword": "que procesos automatizar primero en una pyme",
+              "template": "listicle",
+              "topical_coverage_floor_words": "1200-1800"
+            },
+            {
+              "url": "/blog/recap-semanal-ia-venezuela-archivo",
+              "keyword": "newsletter de inteligencia artificial para negocios en espanol",
+              "template": "listicle",
+              "topical_coverage_floor_words": "1200-1800"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

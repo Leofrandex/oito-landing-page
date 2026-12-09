@@ -1,0 +1,263 @@
+{
+  "audit_date": "2026-12-09",
+  "qrg_version": "2025-09-11",
+  "scores": {
+    "rediseno_v5": {
+      "content_quality": 54,
+      "on_page": 56,
+      "eeat_weighted": 38,
+      "eeat_breakdown": {
+        "experience": 25,
+        "expertise": 50,
+        "authoritativeness": 25,
+        "trustworthiness": 48
+      },
+      "ai_citation_readiness": 48
+    },
+    "live": {
+      "content_quality": 68,
+      "on_page": 86,
+      "eeat_weighted": 56,
+      "eeat_breakdown": {
+        "experience": 55,
+        "expertise": 65,
+        "authoritativeness": 35,
+        "trustworthiness": 65
+      },
+      "ai_citation_readiness": 72
+    }
+  },
+  "deterministic_checks": {
+    "content_quality_py": {
+      "live_home": {
+        "tokens": 890,
+        "unique_tokens": 410,
+        "information_density": 0.236,
+        "repetition_score": 9,
+        "filler_score": 0,
+        "ai_pattern_score": 0,
+        "overall_quality": 78,
+        "flags": []
+      },
+      "v5_home_full": {
+        "tokens": 593,
+        "unique_tokens": 320,
+        "information_density": 0.371,
+        "repetition_score": 5,
+        "filler_score": 0,
+        "ai_pattern_score": 0,
+        "overall_quality": 79,
+        "flags": []
+      },
+      "v5_home_initial_dom": {
+        "tokens": 368,
+        "unique_tokens": 212,
+        "information_density": 0.489,
+        "repetition_score": 6,
+        "filler_score": 0,
+        "ai_pattern_score": 0,
+        "overall_quality": 80,
+        "flags": [],
+        "note": "Below 500-word Homepage floor because 3/4 solutions and 4/5 FAQ answers are unmounted until interaction."
+      },
+      "v5_desarrollo_web": {
+        "tokens": 571,
+        "unique_tokens": 292,
+        "information_density": 0.315,
+        "repetition_score": 7,
+        "filler_score": 0,
+        "ai_pattern_score": 0,
+        "overall_quality": 78,
+        "flags": [],
+        "note": "Below 800-word Service page floor."
+      },
+      "v5_links": {
+        "tokens": 58,
+        "unique_tokens": 45,
+        "information_density": 0.345,
+        "repetition_score": 4,
+        "filler_score": 0,
+        "ai_pattern_score": 0,
+        "overall_quality": 74,
+        "flags": ["thin-content"]
+      }
+    },
+    "metadata_template_py": {
+      "pages_checked": 3,
+      "templated_count": 0,
+      "templated_ratio": 0.0,
+      "shared_cta_phrases": {},
+      "site_risk": "low",
+      "flagged_pages": [
+        {
+          "url": "https://oitove.com/links",
+          "flags": ["brand-suffix-in-description"],
+          "severity": "low"
+        }
+      ]
+    }
+  },
+  "on_page_findings": [
+    {
+      "id": "home-h1-keyword-loss",
+      "severity": "critical",
+      "page": "/",
+      "target": "rediseno-v5",
+      "summary": "LabHero H1 ('Tu empresa opera con inteligencia real.') drops both primary commercial keywords (automatización, IA) and geo modifier (Venezuela) present in live H1.",
+      "file": "src/components/v2-lab/LabHero.tsx:379-382"
+    },
+    {
+      "id": "home-hidden-dom-content",
+      "severity": "high",
+      "page": "/",
+      "target": "rediseno-v5",
+      "summary": "LabSolutions (show-1) and LabFaq (faq-2 with AnimatePresence) unmount 3/4 solution panels and 4/5 FAQ answers from initial DOM, dropping initial crawlable tokens to 368 (<500w floor).",
+      "file": "src/components/v2-lab/LabSolutions.tsx:280-290, src/components/v2-lab/LabFaq.tsx:141-153"
+    },
+    {
+      "id": "eeat-about-and-cases-removed",
+      "severity": "high",
+      "page": "/",
+      "target": "rediseno-v5",
+      "summary": "LabAbout (about-6) is commented out and all 4 live case studies (CasesShowcase) are removed, leaving zero team bios, author attribution, or real project proof.",
+      "file": "src/app/page.tsx:7,40"
+    },
+    {
+      "id": "desarrollo-web-depth-and-meta",
+      "severity": "medium",
+      "page": "/desarrollo-web",
+      "target": "rediseno-v5",
+      "summary": "571 tokens (<800w service floor), 3/4 FAQ answers unmounted initially, title/description lack Venezuela geo signal, missing OpenGraph/Twitter tags and Service/FAQPage JSON-LD.",
+      "file": "src/app/desarrollo-web/page.tsx, src/app/desarrollo-web/DesarrolloWebClient.tsx"
+    },
+    {
+      "id": "links-thin-content-and-meta",
+      "severity": "medium",
+      "page": "/links",
+      "target": "rediseno-v5",
+      "summary": "Flagged thin-content (58 tokens), short title (26 chars), short description (84 chars) with brand-suffix-in-description flag, missing OG/Twitter, and missing noindex for a utility link-in-bio hub.",
+      "file": "src/app/links/page.tsx, src/app/links/LinksClient.tsx"
+    }
+  ],
+  "fact_contradictions": [
+    {
+      "id": "faq-jsonld-mismatch",
+      "severity": "high",
+      "summary": "buildJsonLd() in src/lib/seo.ts imports 6 FAQs from src/components/Faq.tsx (including 'Hoy nos enfocamos 100% en automatización e IA'), while Home renders 5 different FAQs from oitoV2Data.ts where desarrollo web is an active pillar.",
+      "locations": [
+        "src/lib/seo.ts:1,39-46",
+        "src/components/Faq.tsx:8-33",
+        "src/components/v2-lab/oitoV2Data.ts:236-257"
+      ]
+    },
+    {
+      "id": "desarrollo-web-index-conflict",
+      "severity": "high",
+      "summary": "desarrollo-web/page.tsx sets robots index:true and is linked from LabNavigation, LabSolutions, LabFooter, and LinksClient, while robots.ts disallows /desarrollo-web and sitemap.ts omits it.",
+      "locations": [
+        "src/app/desarrollo-web/page.tsx:9",
+        "src/app/robots.ts:9,14",
+        "src/app/sitemap.ts:3-11"
+      ]
+    },
+    {
+      "id": "instagram-handle-mismatch",
+      "severity": "high",
+      "summary": "Instagram handle is 'oito.vee' in seo.ts JSON-LD, live Footer.tsx, and public/llms.txt, but 'oitove' in LabFooter.tsx.",
+      "locations": [
+        "src/lib/seo.ts:18",
+        "src/components/Footer.tsx:46",
+        "public/llms.txt:24",
+        "src/components/v2-lab/LabFooter.tsx:14"
+      ]
+    },
+    {
+      "id": "oito-recap-cadence-and-claim",
+      "severity": "medium",
+      "summary": "oito recap is described as 'cada semana' / 'Newsletter semanal de IA' in LabNewsletter/LinksClient, 'Dos entregas al mes' in LabFooter (foot-9), and 'El diario #1 de IA en Venezuela' in RecapCover.tsx.",
+      "locations": [
+        "src/components/v2-lab/LabNewsletter.tsx:137,197",
+        "src/components/v2-lab/LabFooter.tsx:83",
+        "src/components/v2-lab/RecapCover.tsx:67",
+        "src/app/links/LinksClient.tsx:65"
+      ]
+    },
+    {
+      "id": "geo-and-service-scope-drift",
+      "severity": "medium",
+      "summary": "layout.tsx, seo.ts, llms.txt, and LabHero focus on Venezuela, while LabFooter omits Venezuela, LabFaq Q4 expands to remote hispanohablantes, and docs/decisiones-fijadas.md specifies single-service automation while rediseno-v5 promotes 4 pillars.",
+      "locations": [
+        "src/app/layout.tsx:28-30",
+        "src/lib/seo.ts:19-28",
+        "src/components/v2-lab/LabFooter.tsx:206",
+        "src/components/v2-lab/oitoV2Data.ts:250-251",
+        "docs/decisiones-fijadas.md:8-15"
+      ]
+    },
+    {
+      "id": "timelines-and-reader-count",
+      "severity": "medium",
+      "summary": "Delivery times vary ('2 a 4 semanas' in oitoV2Data, '1–4 semanas' in DesarrolloWebClient, 'en cuestión de semanas' in Faq.tsx); LabNewsletter hardcodes readerCount useState(640).",
+      "locations": [
+        "src/components/v2-lab/oitoV2Data.ts:190,247",
+        "src/app/desarrollo-web/DesarrolloWebClient.tsx:30,92,225",
+        "src/components/v2-lab/LabNewsletter.tsx:22,182"
+      ]
+    }
+  ],
+  "consistent_facts": [
+    "WhatsApp CTA URL: https://wa.me/584241344659",
+    "Contact Email: info@oitove.com",
+    "Newsletter brand name: oito recap"
+  ],
+  "candidate_metadata_rows": [
+    {
+      "url": "https://oitove.com/",
+      "current_title": "oito | Automatización con IA para pymes en Venezuela",
+      "proposed_title": "oito | Automatización e IA para Empresas en Venezuela",
+      "current_description": "Automatizamos lo repetitivo de tu negocio (prospección, CRM, soporte, reportes) con IA. Pymes en Venezuela, remoto y en español. Escríbenos por WhatsApp.",
+      "proposed_description": "Partner tecnológico en Venezuela: agentes de IA, automatización de procesos y software a medida para tu empresa. Conversemos hoy por WhatsApp.",
+      "rationale": "Alinea el title/description con el nuevo posicionamiento integral de rediseno-v5 (agentes IA, automatización y software a medida) manteniendo la keyword principal y geo Venezuela (53/142 chars)."
+    },
+    {
+      "url": "https://oitove.com/desarrollo-web",
+      "current_title": "Desarrollo de páginas web a medida | oito",
+      "proposed_title": "Desarrollo de Páginas Web a Medida en Venezuela | oito",
+      "current_description": "Diseñamos y desarrollamos páginas web profesionales, rápidas y preparadas para SEO que convierten visitas en clientes por WhatsApp.",
+      "proposed_description": "Creamos páginas web rápidas en Next.js, landing pages y web apps con IA para empresas en Venezuela. Diseño a medida listo para convertir por WhatsApp.",
+      "rationale": "Añade señal geográfica Venezuela y diferenciadores reales (Next.js, landing pages, web apps con IA) dentro de los límites óptimos (54/150 chars)."
+    },
+    {
+      "url": "https://oitove.com/links",
+      "current_title": "Links y Newsletter | oito",
+      "proposed_title": "Links Oficiales y Newsletter oito recap | oito",
+      "current_description": "Suscríbete al newsletter semanal de IA de oito o contáctanos directo por WhatsApp.",
+      "proposed_description": "Accede a WhatsApp directo, nuestros servicios digitales en Venezuela y suscríbete gratis al resumen semanal de IA y automatización para empresas.",
+      "rationale": "Corrige título corto (<30 chars), descripción corta (<120 chars) y elimina repetición de marca en la descripción (brand-suffix-in-description); considerar noindex si se mantiene como hub de bio (46/145 chars)."
+    },
+    {
+      "url": "https://oitove.com/blog",
+      "current_title": "",
+      "proposed_title": "Blog de Automatización e IA para Empresas | oito",
+      "current_description": "",
+      "proposed_description": "Guías prácticas, casos de uso y estrategias de Inteligencia Artificial, agentes de WhatsApp y automatización operativa para negocios en Venezuela.",
+      "rationale": "Ruta planificada para capturar intención informacional y construir E-E-A-T con autoría y casos documentados (48/146 chars)."
+    },
+    {
+      "url": "https://oitove.com/agentes-ia-whatsapp",
+      "current_title": "",
+      "proposed_title": "Agentes de IA para WhatsApp y Ventas | oito Venezuela",
+      "current_description": "",
+      "proposed_description": "Asistentes con IA conectados a tu catálogo y CRM que atienden 24/7 por WhatsApp, califican prospectos y agendan reuniones para empresas en Venezuela.",
+      "rationale": "Página pilar planificada para capturar búsquedas comerciales de alta intención en agentes de WhatsApp e IA en Venezuela (53/149 chars)."
+    },
+    {
+      "url": "https://oitove.com/automatizacion-procesos",
+      "current_title": "",
+      "proposed_title": "Automatización de Procesos Operativos con IA | oito",
+      "current_description": "",
+      "proposed_description": "Elimina tareas manuales en cotizaciones, cobranza, CRM y reportes integrando n8n e IA en la operación diaria de tu empresa en Venezuela.",
+      "rationale": "Página pilar planificada para búsquedas B2B de automatización de flujos, n8n, CRM y cobranza en Venezuela (51/136 chars)."
+    }
+  ]
+}

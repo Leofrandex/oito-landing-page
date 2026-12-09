@@ -15,7 +15,7 @@
 ## Contacto
 - [ ] Sitio web: `https://oitove.com`
 - [ ] Teléfono/WhatsApp: +58 424-1344659 (el mismo del sitio — coherencia NAP).
-- [ ] Perfil de Instagram en enlaces sociales: `https://www.instagram.com/oito.vee/`
+- [ ] Perfil de Instagram en enlaces sociales: `https://www.instagram.com/oito.ve/`
 
 ## Coherencia con el sitio (ya implementada en código)
 - Title del sitio: `oito | Automatización con IA para pymes en Venezuela`.

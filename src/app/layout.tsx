@@ -3,10 +3,7 @@ import Script from "next/script";
 import { Varela_Round, DM_Sans, Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import ThreadsBackground from "@/components/ThreadsBackground";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import StickyWhatsAppCTA from "@/components/StickyWhatsAppCTA";
+import SiteChrome from "@/components/SiteChrome";
 import "./globals.css";
 
 const varelaRound = Varela_Round({
@@ -28,24 +25,22 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://oitove.com"),
-  title: "oito | Automatización con IA para pymes en Venezuela",
+  title: "oito | Automatización e IA para Empresas en Venezuela",
   description:
-    "Automatizamos lo repetitivo de tu negocio (prospección, CRM, soporte, reportes) con IA. Pymes en Venezuela, remoto y en español. Escríbenos por WhatsApp.",
-  alternates: { canonical: "/" },
+    "Partner tecnológico en Venezuela: agentes de IA, automatización de procesos y software a medida para tu empresa. Conversemos hoy por WhatsApp.",
   openGraph: {
     type: "website",
     locale: "es_VE",
-    url: "/",
     siteName: "oito",
-    title: "oito | Automatización con IA para pymes en Venezuela",
+    title: "oito | Automatización e IA para Empresas en Venezuela",
     description:
-      "Automatizamos lo repetitivo de tu negocio con IA. Pymes en Venezuela, remoto y en español.",
+      "Partner tecnológico en Venezuela: agentes de IA, automatización de procesos y software a medida para tu empresa.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "oito | Automatización con IA para pymes en Venezuela",
+    title: "oito | Automatización e IA para Empresas en Venezuela",
     description:
-      "Automatizamos lo repetitivo de tu negocio con IA. Pymes en Venezuela, remoto y en español.",
+      "Partner tecnológico en Venezuela: agentes de IA, automatización de procesos y software a medida para tu empresa.",
   },
   robots: { index: true, follow: true },
   verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
@@ -73,17 +68,7 @@ export default function RootLayout({
         <a href="#contenido" className="skip-link">
           Saltar al contenido
         </a>
-        <ThreadsBackground />
-        <div style={{ position: "relative", zIndex: 1 }}>
-          <Header />
-          {/* tabIndex -1 para que el foco aterrice de verdad aquí al usar el skip link;
-           * sin él, varios navegadores mueven el scroll pero dejan el foco atrás. */}
-          <div id="contenido" tabIndex={-1}>
-            {children}
-          </div>
-          <Footer />
-        </div>
-        <StickyWhatsAppCTA />
+        <SiteChrome>{children}</SiteChrome>
         <Analytics />
         <SpeedInsights />
         {/* Apollo.io website visitor tracking */}

@@ -2,8 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import { Renderer, Program, Mesh, Triangle, Color, Vec2 } from 'ogl';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
 import styles from './Threads.module.css';
 
 const vertexShader = `
@@ -25,10 +23,11 @@ uniform vec3 uColor;
 uniform float uAmplitude;
 uniform float uDistance;
 uniform vec2 uMouse;
+uniform int uLineCount;
 
 #define PI 3.1415926538
 
-const int u_line_count = 40;
+const int MAX_LINES = 40;
 const float u_line_width = 7.0;
 const float u_line_blur = 10.0;
 
@@ -100,8 +99,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = fragCoord / iResolution.xy;
 
     float line_strength = 1.0;
-    for (int i = 0; i < u_line_count; i++) {
-        float p = float(i) / float(u_line_count);
+    for (int i = 0; i < MAX_LINES; i++) {
+        if (i >= uLineCount) break;
+        float p = float(i) / max(1.0, float(uLineCount));
         line_strength *= (1.0 - lineFn(
             uv,
             u_line_width * pixel(1.0, iResolution.xy) * (1.0 - p),
@@ -127,59 +127,99 @@ interface ThreadsProps {
     color?: [number, number, number];
     amplitude?: number;
     distance?: number;
+    speed?: number;
+    canvasOpacity?: number;
+    lineCount?: number;
+    dprScale?: number;
+    useMask?: boolean;
     enableMouseInteraction?: boolean;
     isLoaded?: boolean;
+    contained?: boolean;
     [key: string]: unknown;
 }
 
-const Threads = ({ color = [0.035, 0.737, 0.541], amplitude = 1, distance = 0, enableMouseInteraction = false, isLoaded = true, ...rest }: ThreadsProps) => {
+const THREADS_MASK =
+    'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,0) 100%)';
+
+const Threads = ({
+    color = [0.035, 0.737, 0.541],
+    amplitude = 1,
+    distance = 0,
+    speed = 1,
+    canvasOpacity,
+    lineCount = 40,
+    dprScale,
+    useMask = false,
+    enableMouseInteraction = false,
+    isLoaded = true,
+    contained = false,
+    ...rest
+}: ThreadsProps) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const animationFrameId = useRef<number | null>(null);
+    const rendererRef = useRef<Renderer | null>(null);
+    const programRef = useRef<Program | null>(null);
+    const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const speedRef = useRef<number>(speed);
 
-    useGSAP(() => {
-        // Reveal the threads on every route (not only pages that have an #hero).
-        if (containerRef.current) {
-            // Initial state: hidden
-            gsap.set(containerRef.current, {
-                opacity: 0,
-                maskImage: 'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,0) 100%)',
-                webkitMaskImage: 'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,0) 100%)',
-                maskSize: '200% 100%',
-                webkitMaskSize: '200% 100%',
-                maskPosition: '100% 0',
-                webkitMaskPosition: '100% 0',
-                maskRepeat: 'no-repeat',
-                webkitMaskRepeat: 'no-repeat',
-            });
+    // Revelado con Web Animations API (antes gsap): misma coreografía, sin dependencia.
+    useEffect(() => {
+        const el = containerRef.current;
+        if (!el) return;
+        const st = el.style;
+        const setMask = (image: string, position = '0% 0') => {
+            for (const pre of ['', '-webkit-']) {
+                st.setProperty(`${pre}mask-image`, image);
+                st.setProperty(`${pre}mask-size`, '200% 100%');
+                st.setProperty(`${pre}mask-position`, position);
+                st.setProperty(`${pre}mask-repeat`, 'no-repeat');
+            }
+        };
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+        if (contained) {
+            if (useMask) {
+                st.opacity = '1';
+                setMask(THREADS_MASK);
+                return;
+            }
+            st.opacity = '0';
+            setMask('none');
             if (!isLoaded) return;
-
-            const mm = gsap.matchMedia();
-
-            mm.add('(prefers-reduced-motion: no-preference)', () => {
-                // Timed animation instead of scrolling
-                const tl = gsap.timeline({ delay: 0.5 });
-
-                // Reveal opacity immediately then animate mask
-                tl.to(containerRef.current, { opacity: 1, duration: 0.05 }, 0)
-                    .to(containerRef.current, {
-                        maskPosition: '0% 0',
-                        webkitMaskPosition: '0% 0',
-                        duration: 3, // slightly slower for cinematic feel
-                        ease: 'power2.inOut'
-                    }, 0);
-            });
-
-            // Sin barrido de máscara: los hilos aparecen ya revelados.
-            mm.add('(prefers-reduced-motion: reduce)', () => {
-                gsap.set(containerRef.current, {
-                    opacity: 1,
-                    maskPosition: '0% 0',
-                    webkitMaskPosition: '0% 0',
-                });
-            });
+            if (reduce) {
+                st.opacity = '1';
+                return;
+            }
+            const fade = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)', fill: 'forwards' });
+            fade.onfinish = () => { st.opacity = '1'; fade.cancel(); };
+            return () => fade.cancel();
         }
-    }, { scope: containerRef, dependencies: [isLoaded] });
+
+        // Reveal the threads on every route (not only pages that have an #hero).
+        st.opacity = '0';
+        setMask(THREADS_MASK, '100% 0');
+        if (!isLoaded) return;
+
+        // Sin barrido de máscara: los hilos aparecen ya revelados.
+        if (reduce) {
+            st.opacity = '1';
+            setMask(THREADS_MASK);
+            return;
+        }
+
+        const timer = window.setTimeout(() => {
+            st.opacity = '1';
+            const sweep = el.animate(
+                [
+                    { maskPosition: '100% 0', webkitMaskPosition: '100% 0' },
+                    { maskPosition: '0% 0', webkitMaskPosition: '0% 0' },
+                ] as Keyframe[],
+                { duration: 3000, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' }
+            );
+            sweep.onfinish = () => { setMask(THREADS_MASK); sweep.cancel(); };
+        }, 500);
+        return () => window.clearTimeout(timer);
+    }, [isLoaded, contained, useMask]);
 
     useEffect(() => {
         if (!containerRef.current) return;
@@ -188,13 +228,19 @@ const Threads = ({ color = [0.035, 0.737, 0.541], amplitude = 1, distance = 0, e
         /* DPR limitado a 1.5: el shader evalúa 40 líneas de ruido Perlin por píxel y a
          * DPR nativo (1.25–2 en Windows) satura la GPU integrada, robando frames al
          * scroll. Como fondo difuso, la pérdida de nitidez es imperceptible. */
-        const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;
-        const renderer = new Renderer({ alpha: true, dpr });
+        const maxDpr = contained ? 1.25 : 1.5;
+        const initialDpr = dprScale ?? (typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, maxDpr) : 1);
+        const renderer = new Renderer({ alpha: true, dpr: initialDpr });
+        rendererRef.current = renderer;
         const gl = renderer.gl;
         gl.clearColor(0, 0, 0, 0);
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
         container.appendChild(gl.canvas);
+        canvasRef.current = gl.canvas;
+        if (contained) {
+            gl.canvas.style.opacity = String(canvasOpacity ?? 0.92);
+        }
 
         const geometry = new Triangle(gl);
         const program = new Program(gl, {
@@ -208,9 +254,11 @@ const Threads = ({ color = [0.035, 0.737, 0.541], amplitude = 1, distance = 0, e
                 uColor: { value: new Color(...color) },
                 uAmplitude: { value: amplitude },
                 uDistance: { value: distance },
-                uMouse: { value: new Vec2(0.5, 0.5) }
+                uMouse: { value: new Vec2(0.5, 0.5) },
+                uLineCount: { value: Math.max(1, Math.min(40, Math.round(lineCount))) }
             }
         });
+        programRef.current = program;
 
         const mesh = new Mesh(gl, { geometry, program });
 
@@ -219,6 +267,7 @@ const Threads = ({ color = [0.035, 0.737, 0.541], amplitude = 1, distance = 0, e
         // leen `paused`: debe estar inicializada (fuera del temporal dead zone) para
         // esa primera llamada.
         let paused = false;
+        let inViewport = true;
 
         /* Declarada aquí arriba por la misma razón que `paused`: resize() se invoca de
          * inmediato más abajo y evaluatePause() la lee, así que no puede quedar en el
@@ -264,7 +313,7 @@ const Threads = ({ color = [0.035, 0.737, 0.541], amplitude = 1, distance = 0, e
             } else {
                 program.uniforms.uMouse.value.set(0.5, 0.5);
             }
-            program.uniforms.iTime.value = t * 0.001;
+            program.uniforms.iTime.value = t * 0.001 * speedRef.current;
 
             renderer.render({ scene: mesh });
             animationFrameId.current = requestAnimationFrame(update);
@@ -305,6 +354,10 @@ const Threads = ({ color = [0.035, 0.737, 0.541], amplitude = 1, distance = 0, e
                 setPaused(true);
                 return;
             }
+            if (contained && !inViewport) {
+                setPaused(true);
+                return;
+            }
             const vh = window.innerHeight;
             const covered = Array.from(document.querySelectorAll('.section-light')).some((el) => {
                 const r = el.getBoundingClientRect();
@@ -321,12 +374,24 @@ const Threads = ({ color = [0.035, 0.737, 0.541], amplitude = 1, distance = 0, e
                 evaluatePause();
             });
         }
+        let observer: IntersectionObserver | null = null;
+        if (contained && typeof IntersectionObserver !== 'undefined') {
+            observer = new IntersectionObserver(
+                (entries) => {
+                    inViewport = entries[0]?.isIntersecting ?? true;
+                    evaluatePause();
+                },
+                { threshold: 0.02 }
+            );
+            observer.observe(container);
+        }
         document.addEventListener('visibilitychange', evaluatePause);
         window.addEventListener('scroll', onScroll, { passive: true });
         reduceMotion.addEventListener('change', evaluatePause);
         evaluatePause();
 
         return () => {
+            if (observer) observer.disconnect();
             if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
             window.removeEventListener('resize', resize);
             document.removeEventListener('visibilitychange', evaluatePause);
@@ -338,11 +403,41 @@ const Threads = ({ color = [0.035, 0.737, 0.541], amplitude = 1, distance = 0, e
                 container.removeEventListener('mouseleave', handleMouseLeave);
             }
             if (container.contains(gl.canvas)) container.removeChild(gl.canvas);
+            rendererRef.current = null;
+            programRef.current = null;
+            canvasRef.current = null;
             // gl.getExtension('WEBGL_lose_context')?.loseContext(); // Optional cleanup
         };
-    }, [color, amplitude, distance, enableMouseInteraction]);
+    }, [enableMouseInteraction, contained]);
 
-    return <div ref={containerRef} className={styles['threads-container']} style={{ opacity: 0 }} {...rest} />;
+    /* Actualiza uniforms, cantidad de hilos, DPR y opacidad en caliente sin destruir WebGL. */
+    useEffect(() => {
+        speedRef.current = speed;
+        if (programRef.current) {
+            programRef.current.uniforms.uAmplitude.value = amplitude;
+            programRef.current.uniforms.uDistance.value = distance;
+            programRef.current.uniforms.uColor.value.set(...color);
+            programRef.current.uniforms.uLineCount.value = Math.max(1, Math.min(40, Math.round(lineCount)));
+        }
+        if (dprScale !== undefined && rendererRef.current && containerRef.current && programRef.current) {
+            const renderer = rendererRef.current;
+            const gl = renderer.gl;
+            renderer.dpr = dprScale;
+            renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
+            programRef.current.uniforms.iResolution.value.r = gl.canvas.width;
+            programRef.current.uniforms.iResolution.value.g = gl.canvas.height;
+            programRef.current.uniforms.iResolution.value.b = gl.canvas.width / Math.max(1, gl.canvas.height);
+        }
+        if (contained && canvasRef.current && canvasOpacity !== undefined) {
+            canvasRef.current.style.opacity = String(canvasOpacity);
+        }
+    }, [amplitude, distance, speed, color, canvasOpacity, lineCount, dprScale, contained]);
+
+    const containerStyle = contained
+        ? { opacity: 0, position: 'absolute' as const, inset: 0, width: '100%', height: '100%', zIndex: 0 }
+        : { opacity: 0 };
+
+    return <div ref={containerRef} className={styles['threads-container']} style={containerStyle} {...rest} />;
 };
 
 export default Threads;

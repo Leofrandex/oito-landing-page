@@ -1,0 +1,115 @@
+{
+  "url": "https://oitove.com/",
+  "capture": {
+    "desktop_atf": {
+      "path": "oitove.com-audit/screenshots/desktop-atf.png",
+      "viewport": { "width": 1440, "height": 900 },
+      "horizontal_overflow": false,
+      "scroll_width": 1425,
+      "h1_visible_atf": true,
+      "primary_cta_visible_atf": true
+    },
+    "mobile_atf": {
+      "path": "oitove.com-audit/screenshots/mobile-atf.png",
+      "viewport": { "width": 390, "height": 844 },
+      "horizontal_overflow": false,
+      "scroll_width": 375,
+      "h1_visible_atf": true,
+      "primary_cta_visible_atf": true
+    },
+    "capture_screenshot_py_desktop": {
+      "path": "oitove.com-audit/screenshots/oitove_com_desktop.png",
+      "viewport": { "width": 1920, "height": 1080 },
+      "sandbox_warning": false,
+      "note": "capture_screenshot.py --all stalled on remaining viewports waiting for networkidle; Playwright MCP used for exact 1440x900 and 390x844 ATF captures."
+    }
+  },
+  "supplementary": {
+    "visual_mobile": {
+      "live_site": {
+        "horizontal_overflow_desktop": false,
+        "horizontal_overflow_mobile": false,
+        "body_font_size": "16px",
+        "h1_computed_font_size_quirk": "16px",
+        "targets_under_24px": [
+          { "label": "Inicio", "width": 39, "height": 21, "location": "footer" },
+          { "label": "Automatización & IA", "width": 150, "height": 21, "location": "footer" },
+          { "label": "info@oitove.com", "width": 125, "height": 21, "location": "footer" }
+        ],
+        "mobile_hamburger_size": { "width": 29, "height": 26, "passes_24px": true, "passes_44px": false }
+      },
+      "rediseno_v5": {
+        "files_inspected": [
+          "src/app/page.tsx",
+          "src/components/v2-lab/lab.module.css",
+          "src/components/v2-lab/LabNavigation.tsx",
+          "src/components/v2-lab/LabHero.tsx",
+          "src/components/v2-lab/LabSolutions.tsx",
+          "src/components/v2-lab/LabMethodology.tsx",
+          "src/components/v2-lab/LabNewsletter.tsx",
+          "src/components/v2-lab/LabFaq.tsx",
+          "src/components/v2-lab/LabFooter.tsx",
+          "src/components/v2-lab/LabSocialProof.tsx",
+          "src/app/links/links.module.css",
+          "src/app/links/LinksClient.tsx"
+        ],
+        "issues": [
+          {
+            "severity": "critical",
+            "id": "nav4-mobile-width-and-bottom-offset",
+            "location": "src/components/v2-lab/lab.module.css:221-299,1210-1216; src/components/v2-lab/LabNavigation.tsx:46-85",
+            "summary": "7 items at 44px + 10px gaps + 20px padding + 2px border = 390px wide, overflowing 360-375px screens and sitting at bottom: 84px in production with desktop-only left: 56px tooltips."
+          },
+          {
+            "severity": "critical",
+            "id": "nav4-brand-hidden-on-mobile",
+            "location": "src/components/v2-lab/lab.module.css:1217-1219; src/components/v2-lab/LabHero.tsx:379-382",
+            "summary": "nav4BrandCorner uses display: none under 960px while hero-34-hilos has no wordmark in the hero, leaving mobile ATF without the oito brand logo."
+          },
+          {
+            "severity": "high",
+            "id": "how8-svg-connector-not-hidden-mobile",
+            "location": "src/components/v2-lab/LabMethodology.tsx:147-172; src/components/v2-lab/lab.module.css:833,1192",
+            "summary": "how8Wrap stacks to 1 column at <=960px, but the horizontal SVG dashed line stays visible behind the top card."
+          },
+          {
+            "severity": "high",
+            "id": "v2-touch-targets-below-44px-and-24px",
+            "location": "src/components/v2-lab/lab.module.css:202,726-736; src/components/v2-lab/LabFaq.tsx:134; src/components/v2-lab/LabFooter.tsx:216,232,240,258-259",
+            "summary": "show10IconBtn is 34x34px (<44px); foot-8 links override padding: 0 yielding ~20-21px height (<24px WCAG 2.2 AA minimum); hero navSecondaryLink is ~33px tall."
+          },
+          {
+            "severity": "high",
+            "id": "ios-input-zoom-under-16px",
+            "location": "src/app/links/links.module.css:132; src/components/v2-lab/lab.module.css:444,1031",
+            "summary": ".input, .select, .newsInput, and .hero33Input use font-size: 0.94rem (~15px), causing iOS Safari auto-zoom on focus."
+          },
+          {
+            "severity": "medium",
+            "id": "news3-preview-right-aligned-and-pill-crowding",
+            "location": "src/components/v2-lab/LabNewsletter.tsx:160,191; src/components/v2-lab/lab.module.css:1014-1032,1198",
+            "summary": "Inline marginLeft: 'auto' right-aligns previewCard on 468-960px viewports; newsFormPill cramps input on 360-375px screens."
+          },
+          {
+            "severity": "medium",
+            "id": "faq2-pill-radius-and-indent-mobile",
+            "location": "src/components/v2-lab/lab.module.css:1055-1087",
+            "summary": "faqBubbleQ border-radius: 999px distorts multi-line questions on narrow viewports; faqBubbleA margin-left: 28px narrows mobile answer text."
+          },
+          {
+            "severity": "medium",
+            "id": "how1-slide-fixed-360px",
+            "location": "src/components/v2-lab/lab.module.css:890",
+            "summary": "how1Slide flex: 0 0 360px exceeds 327px inner container width on 375px mobile."
+          },
+          {
+            "severity": "medium",
+            "id": "links-contrast-and-focus-visible",
+            "location": "src/app/links/links.module.css:35-48,116-145,164-245",
+            "summary": "Low-opacity helper/placeholder text (0.36-0.45 alpha on dark #001416), brandWordmark 32px height (<44px), and missing :focus-visible rings on links/submit."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1052 @@
+{
+  "meta": {
+    "domain": "oitove.com",
+    "url": "https://oitove.com/",
+    "audit_date": "2026-12-09",
+    "scope": "Live production (https://oitove.com/) + pre-deploy branch rediseno-v5 (/, /desarrollo-web, /links, /preview-v2, /comparativa-glass) + planned routes (/blog, /agentes-ia-whatsapp, /automatizacion-procesos, /software-a-medida)",
+    "pages_crawled": 1,
+    "html_pages": 1,
+    "sitemap_urls": 1,
+    "data_sources": [
+      "render_page.py",
+      "crawl_site.py",
+      "sitemap_discovery.py",
+      "transport_check.py",
+      "page_checks.py",
+      "content_quality.py",
+      "metadata_template.py",
+      "agentic_check.py",
+      "domain_history.py",
+      "verify_backlinks.py",
+      "seo_updates.py",
+      "Playwright screenshots",
+      "WebSearch (zero-paid-tool fallback)",
+      "Local codebase inspection (rediseno-v5)"
+    ],
+    "unavailable": [
+      "GSC (not configured)",
+      "GA4 (not configured)",
+      "CrUX / PageSpeed Insights v5 (no GOOGLE_API_KEY; HTTP 429)",
+      "DataForSEO (not configured)",
+      "Moz / Bing Webmaster Backlinks APIs (Tier 0 only)",
+      "Common Crawl Web Graph (stream timeout / CDX 504)",
+      "Local Lighthouse CLI (timed out)"
+    ]
+  },
+  "summary": {
+    "health_score": 55,
+    "live_baseline_score": 70,
+    "business_type": "Service Area Business (SAB) · B2B AI Automation, Software & Web Studio (Venezuela)",
+    "top_findings": [
+      "Critical: src/app/robots.ts blocks /desarrollo-web while rediseno-v5 promotes it in nav-4, LabSolutions, LabFooter, and /links (sitemap.ts also omits /desarrollo-web and /links).",
+      "Critical: src/lib/seo.ts imports deprecated 6 FAQS (Faq.tsx) instead of FAQ_ITEMS (oitoV2Data.ts), causing FAQPage schema vs DOM mismatch; FAQ rich results were retired 2026-05-07.",
+      "Critical: src/app/layout.tsx sets alternates.canonical: '/' and openGraph.url: '/', leaking root canonical to /comparativa-glass (unprotected 'use client' without noindex), /desarrollo-web, and /links.",
+      "Critical: rediseno-v5 LabSolutions (show-1) and LabFaq (faq-2) unmount 3/4 solutions and 4/5 FAQ answers from SSR DOM, and LabHero H1 drops 'automatización', 'IA', and 'Venezuela' (GEO score drops 54 -> 49).",
+      "Critical: Mobile UX & entity contradictions — nav-4 overflows 360-375px screens and hides the oito logo on mobile; Instagram handle splits between oito.vee (seo.ts/llms.txt) and oitove (LabFooter.tsx)."
+    ],
+    "quick_wins": [
+      "Remove '/desarrollo-web' from src/app/robots.ts disallow, replace Claude-Web with Claude-SearchBot/Claude-User, add OAI-SearchBot, and update src/app/sitemap.ts.",
+      "Move canonical and openGraph.url out of src/app/layout.tsx into src/app/page.tsx and add noindex (or prod notFound) to src/app/comparativa-glass/page.tsx.",
+      "Sync src/lib/seo.ts with 01-organization-schema.jsonld and inject 02-service-and-web-schema.jsonld into /desarrollo-web.",
+      "Render all 4 LabSolutions items and all LabFaq answers in SSR HTML (no AnimatePresence unmounting) and restore primary keywords + Venezuela into LabHero H1.",
+      "Unify Instagram handle (oito.vee vs oitove), update public/llms.txt with Markdown links, and fix nav-4 mobile dock + touch targets + 16px input font sizes."
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 58,
+      "weight": 22,
+      "what_works": [
+        "Live HTTPS enforced via single-hop 308 permanent redirect (HTTP -> HTTPS and www -> apex).",
+        "TLSv1.3 Let's Encrypt certificate valid (47 days to expiry).",
+        "Live homepage passes 45/45 deterministic checks in page-checks.json (238 KB HTML, lang='es', clean URLs).",
+        "/preview-v2 and /preview-v2/recap-cover have noindex, nofollow; /design-system returns notFound() in production."
+      ],
+      "findings": [
+        {
+          "title": "src/app/robots.ts blocks /desarrollo-web despite indexable page promotion",
+          "severity": "Critical",
+          "description": "src/app/robots.ts:9,14 disallows /desarrollo-web for * and AI bots while src/app/desarrollo-web/page.tsx sets robots: { index: true, follow: true } and nav-4, LabSolutions, LabFooter, and LinksClient link to it.",
+          "recommendation": "Remove '/desarrollo-web' from disallow in src/app/robots.ts, add OAI-SearchBot and Claude-SearchBot, replace legacy Claude-Web, and optionally disallow /preview-v2.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run agentic_check.py https://oitove.com/desarrollo-web --json post-deploy and confirm robots-ai-groups allows crawling."
+        },
+        {
+          "title": "Root layout.tsx leaks canonical '/' and openGraph.url '/' to child routes",
+          "severity": "Critical",
+          "description": "src/app/layout.tsx:31-35 defines alternates.canonical: '/' and openGraph.url: '/'. Any route without overrides (/comparativa-glass, /preview-v2, and OG on /desarrollo-web and /links) inherits canonical/OG pointing to root '/'.",
+          "recommendation": "Move alternates.canonical and openGraph.url out of layout.tsx into src/app/page.tsx and define explicit metadata + OG per route.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Inspect SSR HTML <link rel='canonical'> and og:url on /desarrollo-web, /links, and /preview-v2."
+        },
+        {
+          "title": "/comparativa-glass publicly indexable without noindex or prod guard",
+          "severity": "Critical",
+          "description": "src/app/comparativa-glass/page.tsx is a 'use client' internal UI benchmark returning HTTP 200 on live without noindex metadata or robots.txt exclusion.",
+          "recommendation": "Add notFound() in production (like /design-system) or move to a Server Component wrapper with robots: { index: false, follow: false }.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Verify HTTP 404 or meta robots noindex on https://oitove.com/comparativa-glass."
+        },
+        {
+          "title": "Incomplete sitemap.ts & inaccurate lastmod / deprecated tags",
+          "severity": "High",
+          "description": "Live sitemap.xml and src/app/sitemap.ts declare only '/' (1 URL), omitting indexable /desarrollo-web and /links, and stamp lastModified: new Date() with ignored changeFrequency/priority tags.",
+          "recommendation": "Update src/app/sitemap.ts to list /, /desarrollo-web (and /links if kept indexable) with explicit ISO edit dates, expanding dynamically when /blog and service spokes launch.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run sitemap_discovery.py https://oitove.com/ --json post-deploy and confirm all active indexable routes return 200."
+        },
+        {
+          "title": "Missing security headers (CSP, nosniff, frame protection, HSTS includeSubDomains)",
+          "severity": "Medium",
+          "description": "transport-check.json reports 4 Low and 2 Info header gaps (no CSP, X-Content-Type-Options, X-Frame-Options/frame-ancestors, Referrer-Policy, Permissions-Policy; HSTS lacks includeSubDomains) and next.config.ts is empty.",
+          "recommendation": "Configure security headers in next.config.ts headers() across all routes.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-run transport_check.py https://oitove.com/ --json and confirm 0 Low header warnings."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 54,
+      "weight": 23,
+      "what_works": [
+        "Zero AI-slop filler patterns detected by content_quality.py across live and rediseno-v5 copy (filler_score: 0, ai_pattern_score: 0).",
+        "Clear, practical Spanish value proposition tailored to Venezuelan pymes without inflated guarantees.",
+        "0% metadata templating risk across checked routes (metadata_template.py)."
+      ],
+      "findings": [
+        {
+          "title": "E-E-A-T regression: LabAbout hidden and all 4 real case studies removed from Home",
+          "severity": "High",
+          "description": "src/app/page.tsx comments out LabAbout (about-6) and omits the 4 live production cases (CasesShowcase), replacing concrete proof with hypothetical LabLiveCounter numbers and hardcoded 640 readers.",
+          "recommendation": "Restore real team bios/photos when ready (or a concise /nosotros section), restore 3-4 anonymized/named production cases on Home, and replace hardcoded 640 / '#1 en Venezuela' claims with verified facts.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Confirm author/team credentials and real project proof appear in SSR HTML of '/'."
+        },
+        {
+          "title": "Fact & handle contradictions across codebase (Instagram, recap cadence, timelines)",
+          "severity": "High",
+          "description": "LabFooter.tsx:14 links to instagram.com/oitove while seo.ts, Footer.tsx, llms.txt, and gbp-checklist.md use instagram.com/oito.vee/. ocho recap says 'semanal' (LabNewsletter/LinksClient) vs 'Dos entregas al mes' (LabFooter foot-9).",
+          "recommendation": "Standardize Instagram URL and newsletter cadence across all components, schema, and llms.txt.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Grep codebase for instagram.com and recap cadence strings to verify single canonical values."
+        },
+        {
+          "title": "Thin initial SSR word count on / (368 tokens) & sub-floor depth on /desarrollo-web (571) and /links (58)",
+          "severity": "Medium",
+          "description": "Unmounted tabs/FAQs reduce initial crawlable text on '/' from 890 tokens (live) to 368 tokens (<500w floor). /desarrollo-web has 571 tokens (<800w service floor), and /links has 58 tokens (thin-content flag).",
+          "recommendation": "Keep all 4 solutions and FAQ answers in SSR DOM, expand /desarrollo-web with Venezuela pricing/comparison/cases (~900w+), and either add descriptive copy or set noindex on /links.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-run content_quality.py on rendered HTML of /, /desarrollo-web, and /links."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 56,
+      "weight": 20,
+      "what_works": [
+        "Clean URL slugs (/, /desarrollo-web, /links) with zero query parameters.",
+        "Live homepage maintains 1 H1, zero heading level skips, and 1.0 title/description relevance.",
+        "Descriptive internal anchor text added for 'Ir a desarrollo web' in LabSolutions and nav-4."
+      ],
+      "findings": [
+        {
+          "title": "LabHero H1 drops primary keywords ('automatización', 'IA', 'Venezuela')",
+          "severity": "Critical",
+          "description": "src/components/v2-lab/LabHero.tsx sets H1 to 'Tu empresa opera con inteligencia real.', losing the primary commercial keywords and Venezuela geo signal present in the live H1.",
+          "recommendation": "Include 'Automatización con IA' and 'Venezuela' directly in the visible H1 (or dual-line H1) while preserving the visual design.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run page_checks.py on rendered '/' HTML and confirm primary keywords appear in h1[0]."
+        },
+        {
+          "title": "show-1 and faq-2 unmount 3/4 solutions and 4/5 FAQ answers from initial SSR HTML",
+          "severity": "High",
+          "description": "LabSolutions.tsx (show-1) uses AnimatePresence mode='wait' so only 1 solution panel (and not the /desarrollo-web link) is in initial HTML; LabFaq.tsx and DesarrolloWebClient.tsx unmount closed FAQ answers.",
+          "recommendation": "Render all 4 solution panels and all FAQ answers in SSR DOM (hidden visually via CSS/native <details>, not unmounted in React).",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Curl SSR HTML of '/' and '/desarrollo-web' without JS and verify all 4 solutions, '/desarrollo-web' link, and all FAQ answers are present."
+        },
+        {
+          "title": "/desarrollo-web & /links metadata gaps (missing Venezuela geo, short /links meta)",
+          "severity": "Medium",
+          "description": "/desarrollo-web lacks Venezuela/Caracas in title, description, and body copy; /links has a 26-char title, 84-char description flagged brand-suffix-in-description, and missing explicit OG/Twitter tags.",
+          "recommendation": "Apply the validated titles and descriptions from fixes/04-titles-and-descriptions.csv and add route-specific OpenGraph/Twitter tags.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run metadata_template.py and page_checks.py on /, /desarrollo-web, and /links."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 52,
+      "weight": 10,
+      "what_works": [
+        "Valid JSON-LD @graph architecture already implemented in src/lib/seo.ts.",
+        "Service Area Business (SAB) address correctly omits streetAddress while declaring Caracas, VE."
+      ],
+      "findings": [
+        {
+          "title": "Critical FAQPage JSON-LD vs visible DOM mismatch in rediseno-v5",
+          "severity": "Critical",
+          "description": "src/lib/seo.ts imports 6 legacy questions from src/components/Faq.tsx while Home renders 5 different questions from oitoV2Data.ts. Note also that Google retired FAQ rich results on 2026-05-07.",
+          "recommendation": "Replace src/lib/seo.ts graph with fixes/01-organization-schema.jsonld (ProfessionalService + OfferCatalog + WebSite + WebPage), or sync FAQPage to FAQ_ITEMS if kept for LLM context.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Validate '/' in Google Rich Results Test and Schema Markup Validator after deploy."
+        },
+        {
+          "title": "Zero JSON-LD structured data on /desarrollo-web and /links",
+          "severity": "High",
+          "description": "src/app/desarrollo-web/page.tsx and src/app/links/page.tsx emit no Service, OfferCatalog, WebPage, or BreadcrumbList JSON-LD.",
+          "recommendation": "Inject fixes/02-service-and-web-schema.jsonld in src/app/desarrollo-web/page.tsx and add WebPage + BreadcrumbList to /links.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Verify JSON-LD blocks parse cleanly on /desarrollo-web and /links via page_checks.py."
+        },
+        {
+          "title": "ProfessionalService omits image, contactPoint, and hasOfferCatalog",
+          "severity": "Medium",
+          "description": "Current ProfessionalService schema lacks image (expected by LocalBusiness checks), structured ContactPoint, and OfferCatalog for the 4 services.",
+          "recommendation": "Adopt the expanded ProfessionalService block in fixes/01-organization-schema.jsonld (verified facts only).",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run Rich Results Test on '/' after updating src/lib/seo.ts."
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 64,
+      "weight": 10,
+      "what_works": [
+        "Vercel Edge HIT caching with gzip compression active on live domain.",
+        "Next.js font self-hosting with font preload links in layout.tsx.",
+        "WebGL Threads shader is isolated to Home Hero only (removed from /desarrollo-web and /links)."
+      ],
+      "findings": [
+        {
+          "title": "Heavy client hydration & unused JS bundled on Home",
+          "severity": "High",
+          "description": "Home bundles ogl + gsap (used only for a 0.6s fade in contained Threads) + full framer-motion across 6 components + react-icons/si without optimizePackageImports + unused hero variants/editor + static v1 SiteChrome imports.",
+          "recommendation": "Replace gsap fade in contained Threads with CSS opacity, switch framer-motion to LazyMotion + m, dynamic-import non-active hero variants and v1 SiteChrome routes, and configure optimizePackageImports in next.config.ts.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run npm run build and compare First Load JS bundle size + PSI/Lighthouse LCP/INP post-deploy."
+        },
+        {
+          "title": "LabLiveCounter triggers 1Hz React re-renders & Apollo uses random ?nocache=",
+          "severity": "Low",
+          "description": "LabLiveCounter updates state every 1000ms continuously; Apollo tracker loads afterInteractive with a random ?nocache= query parameter.",
+          "recommendation": "Keep LabLiveCounter lightweight (pause via IntersectionObserver when offscreen) and move Apollo tracker to strategy='lazyOnload'.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Inspect React Profiler and Network waterfall in Chrome DevTools."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 49,
+      "weight": 10,
+      "what_works": [
+        "3/3 branded queries appeared and cited oitove.com in Search & Entity Grounding Check (WebSearch Proxy).",
+        "No AI-gaming / hidden prompt-injection text in live HTML or public/llms.txt.",
+        "Main training & Perplexity crawlers are permitted on '/'."
+      ],
+      "findings": [
+        {
+          "title": "0/3 non-branded Venezuela commercial/use-case queries cite oitove.com",
+          "severity": "Critical",
+          "description": "WebSearch Proxy check (2026-12-09) showed oitove.com absent across 'agentes de ia whatsapp venezuela', 'automatizacion de procesos con ia pymes venezuela', and 'desarrollo web nextjs caracas venezuela' due to 1-URL footprint, blocked /desarrollo-web, and zero off-site citations.",
+          "recommendation": "Deploy /desarrollo-web (unblocked), build dedicated spokes (/agentes-ia-whatsapp, /automatizacion-procesos) and /blog with direct-answer blocks, and create LinkedIn, GitHub, YouTube, and GBP profiles.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-run the 6-query Search & Entity Grounding Check on 2027-01-08 (30-day recheck)."
+        },
+        {
+          "title": "robots.ts omits OAI-SearchBot & Claude-SearchBot (uses legacy Claude-Web) and blocks /desarrollo-web",
+          "severity": "Critical",
+          "description": "ChatGPT Search (OAI-SearchBot) and Claude Search (Claude-SearchBot) citability crawlers are not explicitly declared, while legacy Claude-Web is present and /desarrollo-web is disallowed.",
+          "recommendation": "Apply Part 1 of fixes/03-robots-and-llms.txt to src/app/robots.ts.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run agentic_check.py https://oitove.com/ --json post-deploy."
+        },
+        {
+          "title": "public/llms.txt fails Lighthouse llms-txt rule (0 Markdown links) & is stale",
+          "severity": "Medium",
+          "description": "public/llms.txt uses bare URLs (failing Lighthouse's llms-txt rule with 14 format notes) and still describes a single-page site. Note: Google Search ignores llms.txt (0 ranking weight), so this targets non-Google systems and Lighthouse Agentic.",
+          "recommendation": "Update public/llms.txt using Part 2 of fixes/03-robots-and-llms.txt after confirming Instagram handle.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run agentic_check.py https://oitove.com/ --json and verify llms-txt passes."
+        },
+        {
+          "title": "oito recap forms omit name attributes and nav-4 tooltips are hover-only",
+          "severity": "Medium",
+          "description": "LinksClient.tsx and LabNewsletter.tsx inputs lack HTML name attributes (agentic_fix.py webmcp returned 0 tools); LabNewsletter lacks <label>/autoComplete/alert role; SiteChrome #contenido wraps nav-4 so skip-link does not skip navigation.",
+          "recommendation": "Add name/label/autoComplete/role='alert' to forms, show .nav4Tooltip on :focus-visible, and move #contenido target after LabNavigation.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run agentic_fix.py webmcp https://oitove.com/links --json and test keyboard Tab navigation."
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 38,
+      "weight": 5,
+      "what_works": [
+        "All 7 new v2 images in public/v2/ have descriptive alt attributes and clean 16:9 framing.",
+        "Open Graph image (1200x630 PNG, 74 KB) is properly configured."
+      ],
+      "findings": [
+        {
+          "title": "Raw <img> tags load 1MB+ of unoptimized 2688x1520 JPEGs without next/image or lazy loading",
+          "severity": "High",
+          "description": "LabSolutions.tsx, LabMethodology.tsx, DesarrolloWebClient.tsx, and LabAbout.tsx use raw <img> without width/height, srcset, WebP/AVIF conversion, or loading='lazy'. Home eagerly fetches 782 KB of 2688x1520 JPEGs.",
+          "recommendation": "Migrate all <img> elements to next/image with responsive sizes, lazy loading for below-the-fold cards, and priority on /desarrollo-web hero sol-4.jpg.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Verify WebP/AVIF delivery and reduced transfer size in Chrome DevTools Network tab."
+        },
+        {
+          "title": "Oversized 3375x3375 favicon (293 KB) & 7.7 MB of dead .png files in public/",
+          "severity": "High",
+          "description": "src/app/icon.png is 3375x3375 px (300,459 bytes) served on every page; public/v2/ retains 7.27 MB of unused old .png files (sol-1..4.png, method-1..3.png) plus 520 KB unused public PNGs.",
+          "recommendation": "Resize src/app/icon.png to <=192x192 (<10 KB) and delete unused .png files from public/v2/.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Verify icon.png size <=10 KB and clean git status in public/v2/."
+        }
+      ]
+    }
+  ],
+  "keyword_opportunities": {
+    "data_source": "WebSearch (zero-paid-tool fallback)",
+    "note": "Monthly search volume, keyword difficulty, and exact rank positions are unmeasured without GSC, DataForSEO, or Ahrefs (set to null). Current rankings reflect directional WebSearch spot-checks on 2026-12-09.",
+    "items": [
+      {
+        "keyword": "automatización con ia para empresas en venezuela",
+        "cluster": "hub-ia-venezuela",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["AI Overview", "Service Pages"],
+        "recommended_action": "Restore 'Automatización con IA' + 'Venezuela' in Home H1 and expand SSR solution copy",
+        "target_url": "https://oitove.com/"
+      },
+      {
+        "keyword": "consultora de inteligencia artificial venezuela",
+        "cluster": "hub-ia-venezuela",
+        "intent": "Commercial",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["Service Pages", "Directories"],
+        "recommended_action": "Strengthen ProfessionalService schema, Caracas/Venezuela NAP, and partner positioning on '/'",
+        "target_url": "https://oitove.com/"
+      },
+      {
+        "keyword": "ia para pymes en venezuela",
+        "cluster": "hub-ia-venezuela",
+        "intent": "Informational",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["Editorial Guides", "AI Overview"],
+        "recommended_action": "Publish ultimate pillar guide in /blog linking to all 4 service spokes",
+        "target_url": "https://oitove.com/blog/guia-ia-pymes-venezuela"
+      },
+      {
+        "keyword": "agentes de ia para whatsapp empresas venezuela",
+        "cluster": "agentes-ia-whatsapp",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["AI Overview", "Dedicated Landing Pages"],
+        "recommended_action": "Create dedicated service page /agentes-ia-whatsapp with RAG, audio, CRM, and human handoff",
+        "target_url": "https://oitove.com/agentes-ia-whatsapp"
+      },
+      {
+        "keyword": "chatbot con ia para whatsapp business ventas",
+        "cluster": "agentes-ia-whatsapp",
+        "intent": "Commercial",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["SaaS Landing Pages", "Comparisons"],
+        "recommended_action": "Target on /agentes-ia-whatsapp contrasting custom AI agents vs rigid button bots",
+        "target_url": "https://oitove.com/agentes-ia-whatsapp"
+      },
+      {
+        "keyword": "automatizar whatsapp con ia pago movil y bcv",
+        "cluster": "agentes-ia-whatsapp",
+        "intent": "Commercial",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["Local Use-Case Guides"],
+        "recommended_action": "Cover Pago Móvil/Zelle/BCV rate automation in /agentes-ia-whatsapp and a dedicated blog guide",
+        "target_url": "https://oitove.com/blog/automatizar-whatsapp-pago-movil-bcv"
+      },
+      {
+        "keyword": "como automatizar whatsapp business con ia",
+        "cluster": "agentes-ia-whatsapp",
+        "intent": "Informational",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["Tutorials", "Video", "AI Overview"],
+        "recommended_action": "Publish step-by-step how-to post linking to /agentes-ia-whatsapp",
+        "target_url": "https://oitove.com/blog/como-automatizar-whatsapp-business-ia"
+      },
+      {
+        "keyword": "automatizacion de procesos empresariales con ia",
+        "cluster": "automatizacion-procesos",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["Service Pages", "AI Overview"],
+        "recommended_action": "Create dedicated service page /automatizacion-procesos for quotes, billing, CRM, and reports",
+        "target_url": "https://oitove.com/automatizacion-procesos"
+      },
+      {
+        "keyword": "automatizacion con n8n para empresas",
+        "cluster": "automatizacion-procesos",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["Agency Pages", "Technical Guides"],
+        "recommended_action": "Feature n8n self-hosted orchestration advantages on /automatizacion-procesos",
+        "target_url": "https://oitove.com/automatizacion-procesos"
+      },
+      {
+        "keyword": "implementar ia sin cambiar de crm",
+        "cluster": "automatizacion-procesos",
+        "intent": "Commercial",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["Middleware Explainers"],
+        "recommended_action": "Publish architectural blog explainer showing n8n connecting WhatsApp, Sheets, and CRM",
+        "target_url": "https://oitove.com/blog/ia-sin-cambiar-crm-n8n"
+      },
+      {
+        "keyword": "automatizar cobranza y facturacion por whatsapp",
+        "cluster": "automatizacion-procesos",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["How-to Guides", "Fintech Blogs"],
+        "recommended_action": "Publish automated AR reminders & PDF invoice validation guide in /blog",
+        "target_url": "https://oitove.com/blog/automatizar-cobranza-conciliacion-pymes"
+      },
+      {
+        "keyword": "prospeccion outbound b2b con ia",
+        "cluster": "automatizacion-procesos",
+        "intent": "Informational",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["B2B Playbooks", "Video"],
+        "recommended_action": "Turn live cybersecurity/logistics outbound case studies into a deep-dive blog post",
+        "target_url": "https://oitove.com/blog/prospeccion-b2b-ia-rubrica-leads"
+      },
+      {
+        "keyword": "desarrollo de software a medida venezuela",
+        "cluster": "software-a-medida",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["Software Agency Pages"],
+        "recommended_action": "Launch /software-a-medida in Phase 3 anchored by custom portals and field-force apps",
+        "target_url": "https://oitove.com/software-a-medida"
+      },
+      {
+        "keyword": "desarrollo web para empresas venezuela caracas",
+        "cluster": "desarrollo-web",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["Local Service Pages", "Local Pack"],
+        "recommended_action": "Unblock /desarrollo-web in robots.ts, add Caracas/Venezuela signals, Service schema, and USD framing",
+        "target_url": "https://oitove.com/desarrollo-web"
+      },
+      {
+        "keyword": "diseno de paginas web optimizadas para seo y conversion",
+        "cluster": "desarrollo-web",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["Agency Pages", "Comparisons"],
+        "recommended_action": "Add Next.js vs WordPress comparison and real web project previews on /desarrollo-web",
+        "target_url": "https://oitove.com/desarrollo-web"
+      },
+      {
+        "keyword": "cuanto cuesta automatizar procesos con ia o chatbot whatsapp",
+        "cluster": "blog-educativo-roi",
+        "intent": "Commercial",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["AI Overview", "Pricing Breakdowns"],
+        "recommended_action": "Publish transparent pricing drivers guide (implementation, Meta API, LLM tokens) in /blog",
+        "target_url": "https://oitove.com/blog/cuanto-cuesta-automatizar-ia-whatsapp"
+      },
+      {
+        "keyword": "newsletter de inteligencia artificial para negocios en espanol",
+        "cluster": "oito-recap",
+        "intent": "Informational",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": ["Curated Lists", "Editorial Hubs"],
+        "recommended_action": "Use /blog as the public web archive for oito recap editions",
+        "target_url": "https://oitove.com/blog"
+      },
+      {
+        "keyword": "oito automatizacion ia venezuela",
+        "cluster": "brand",
+        "intent": "Navigational",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Observed #1 (WebSearch)",
+        "serp_features": ["Brand Result"],
+        "recommended_action": "Protect brand SERP and unlock sitelinks by deploying clean service spokes and /blog",
+        "target_url": "https://oitove.com/"
+      }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+    "items": [
+      {
+        "question": "¿Cuánto cuesta automatizar procesos con IA o implementar un agente en WhatsApp?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://oitove.com/blog/cuanto-cuesta-automatizar-ia-whatsapp",
+        "serp_format": "Pricing breakdown + comparison table"
+      },
+      {
+        "question": "¿Cómo automatizar WhatsApp Business con IA sin perder el trato humano?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://oitove.com/agentes-ia-whatsapp",
+        "serp_format": "How-to steps + human handoff workflow"
+      },
+      {
+        "question": "¿Cuál es la diferencia entre WhatsApp Business App y la API oficial de WhatsApp con IA?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://oitove.com/blog/whatsapp-business-app-vs-api-ia",
+        "serp_format": "Comparison table"
+      },
+      {
+        "question": "¿Cómo implementar IA en una pyme sin cambiar el CRM o las hojas de cálculo actuales?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://oitove.com/automatizacion-procesos",
+        "serp_format": "Direct answer block + architecture explainer"
+      },
+      {
+        "question": "¿Por qué usar n8n en lugar de Zapier o Make para automatizaciones con IA?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://oitove.com/blog/n8n-vs-make-zapier-pymes",
+        "serp_format": "Comparison table"
+      },
+      {
+        "question": "¿Pueden los agentes de IA en Venezuela validar Pago Móvil, Zelle y tasa BCV?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": false,
+        "target_url": "https://oitove.com/agentes-ia-whatsapp",
+        "serp_format": "Direct answer block + use-case list"
+      },
+      {
+        "question": "¿Cuánto tiempo tarda desarrollar e implementar una automatización o agente de IA?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": true,
+        "target_url": "https://oitove.com/",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "¿Qué incluye una página web optimizada para SEO y conversión en Venezuela (WordPress vs Next.js)?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://oitove.com/desarrollo-web",
+        "serp_format": "Comparison table + deliverables list"
+      },
+      {
+        "question": "¿Qué procesos repetitivos conviene automatizar primero en una pyme?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": false,
+        "target_url": "https://oitove.com/blog/primeros-procesos-automatizar-pyme",
+        "serp_format": "How-to steps"
+      },
+      {
+        "question": "¿Cuándo conviene software a medida con IA en lugar de un SaaS genérico?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://oitove.com/software-a-medida",
+        "serp_format": "Comparison table"
+      }
+    ]
+  },
+  "competitor_comparison": {
+    "selection_method": "Top organic SERP domains observed across 10 bounded Spanish WebSearch queries for Venezuela AI automation, WhatsApp AI agents, and Caracas web/software development",
+    "competitors": ["smartsite.com.ve", "caracasdevelopment.com", "dapta.ai"],
+    "dimensions": [
+      {
+        "dimension": "Commercial landing pages",
+        "your_site": "1 live URL (/) + /desarrollo-web currently disallowed in robots.ts",
+        "competitors": "Dedicated vertical/service pages (WhatsApp AI, process automation, custom dev, local Caracas)",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Educational SEO / Blog funnel",
+        "your_site": "No /blog yet (oito recap is email signup only)",
+        "competitors": "dapta.ai runs deep Spanish TOFU/MOFU guides (WhatsApp, cobranza, sales)",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Local Venezuela workflow specificity",
+        "your_site": "Mentions Venezuela geo broadly; omits Pago Móvil/Zelle/BCV workflows",
+        "competitors": "smartsite.com.ve & solveitvzla.com highlight local catalog RAG and <2s WhatsApp sync",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Structured data & modern web stack",
+        "your_site": "Next.js App Router + valid ProfessionalService/WebSite JSON-LD (needs FAQ sync)",
+        "competitors": "Mixed agency stacks (many on slower WordPress themes)",
+        "winner": "oito (once rediseno-v5 fixes ship)"
+      }
+    ]
+  },
+  "content_gaps": [
+    {
+      "topic": "Dedicated commercial spokes (/agentes-ia-whatsapp and /automatizacion-procesos)",
+      "gap_type": "Missing page",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "87.5%-100% of top SERP competitors rank dedicated Service/Product pages for these commercial intents.",
+      "recommended_format": "Service landing pages (1,000-1,500w)",
+      "priority": "Critical",
+      "effort": "Medium"
+    },
+    {
+      "topic": "Public /blog archive for oito recap + Venezuela AI guides",
+      "gap_type": "Missing page",
+      "funnel_stage": "TOFU",
+      "why_it_matters": "Captures informational/MOFU search demand, feeds AI Overviews citations, and builds domain topical authority.",
+      "recommended_format": "Hub + MDX articles (1,200-2,500w)",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "topic": "Venezuela WhatsApp commerce workflows (Pago Móvil, Zelle, BCV rate validation)",
+      "gap_type": "Missing local specificity",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "High-intent local pain point with low SERP competition.",
+      "recommended_format": "Service section + how-to guide",
+      "priority": "High",
+      "effort": "Low"
+    },
+    {
+      "topic": "Transparent USD cost drivers & WordPress vs Next.js comparison on /desarrollo-web",
+      "gap_type": "Missing comparison",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Directly answers pre-WhatsApp buyer objections ('cuánto cuesta' and self-management lock-in).",
+      "recommended_format": "Comparison table + cost guide",
+      "priority": "High",
+      "effort": "Low"
+    },
+    {
+      "topic": "Real case studies, team credentials (LabAbout), and client permissions",
+      "gap_type": "Missing proof",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Commenting out LabAbout and removing live CasesShowcase cut E-E-A-T trust in rediseno-v5.",
+      "recommended_format": "Case study cards + team section",
+      "priority": "High",
+      "effort": "Medium"
+    }
+  ],
+  "ai_readiness": {
+    "summary": "Live oitove.com scores 54/100 (heuristic checklist) while pre-deploy rediseno-v5 dips to 49/100 because show-1 and faq-2 unmount content from SSR HTML, robots.ts blocks /desarrollo-web and omits OAI-SearchBot/Claude-SearchBot, and llms.txt lacks Markdown links (note: Google Search ignores llms.txt).",
+    "score": 49,
+    "citability_score": 42,
+    "agentic_fraction": "N/A (PSI HTTP 429; agentic_check confirms llms-txt fails Lighthouse rule)",
+    "llms_txt": "Present (stale, 0 Markdown links)",
+    "crawlers": {
+      "Googlebot": "Allowed on /, /links; blocked on /desarrollo-web, /design-system (via *)",
+      "OAI-SearchBot": "Not listed explicitly (falls back to *; blocked on /desarrollo-web)",
+      "Claude-SearchBot": "Not listed explicitly (falls back to *; blocked on /desarrollo-web)",
+      "PerplexityBot": "Allowed on /, /links; blocked on /desarrollo-web",
+      "GPTBot": "Allowed on /, /links; blocked on /desarrollo-web (training)",
+      "ClaudeBot": "Allowed on /, /links; blocked on /desarrollo-web (training)",
+      "Google-Extended": "Allowed on /, /links; blocked on /desarrollo-web (training)"
+    }
+  },
+  "assistant_visibility": {
+    "tested_date": "2026-12-09",
+    "recheck_date": "2027-01-08",
+    "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "disclaimer": "Point-in-time directional snapshot using WebSearch proxy (not a paid assistant scraper); LLM answers vary by model, geography, and session.",
+    "queries": [
+      {
+        "query": "oitove.com",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": ["https://oitove.com"],
+        "factual_errors": "None observed (reflects live v1 site)"
+      },
+      {
+        "query": "oito automatizacion venezuela",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": ["https://oitove.com"],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "oito lo hace por ti automatizacion con IA venezuela",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": ["https://oitove.com", "https://agenciagarvil.com"],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "agentes de ia whatsapp venezuela",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": ["answerforme.io", "agentesve.com", "solveitvzla.com", "hapwork.ai"],
+        "factual_errors": "Brand absent (no dedicated /agentes-ia-whatsapp URL)"
+      },
+      {
+        "query": "automatizacion de procesos con ia pymes venezuela",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": ["gruposoluciones360.com", "chabetech.com", "miraylabs.com", "consein.com"],
+        "factual_errors": "Brand absent"
+      },
+      {
+        "query": "desarrollo web nextjs caracas venezuela",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": ["codesignve.com", "workana.com", "devtop.io"],
+        "factual_errors": "Brand absent (/desarrollo-web blocked in robots.txt)"
+      }
+    ]
+  },
+  "offsite_entity": {
+    "canonical_name": "oito",
+    "alternate_names": ["oito.vee", "oitove"],
+    "profiles": [
+      {
+        "platform": "GBP",
+        "url": "",
+        "links_to_site": false,
+        "name_match": "Mismatch",
+        "facts_status": "Stale",
+        "notes": "docs/gbp-checklist.md has 7/7 items pending; not indexed in WebSearch."
+      },
+      {
+        "platform": "LinkedIn",
+        "url": "",
+        "links_to_site": false,
+        "name_match": "Mismatch",
+        "facts_status": "Stale",
+        "notes": "No indexed company profile; missing from sameAs."
+      },
+      {
+        "platform": "GitHub",
+        "url": "",
+        "links_to_site": false,
+        "name_match": "Mismatch",
+        "facts_status": "Stale",
+        "notes": "No indexed GitHub organization; missing from sameAs."
+      },
+      {
+        "platform": "YouTube",
+        "url": "",
+        "links_to_site": false,
+        "name_match": "Mismatch",
+        "facts_status": "Stale",
+        "notes": "No indexed channel (highest off-site correlation with AI citations)."
+      },
+      {
+        "platform": "Directory",
+        "url": "https://www.instagram.com/oito.vee/",
+        "links_to_site": false,
+        "name_match": "Split",
+        "facts_status": "Contradicts site",
+        "notes": "seo.ts, Footer.tsx, and llms.txt use instagram.com/oito.vee/ while LabFooter.tsx uses instagram.com/oitove."
+      }
+    ],
+    "fact_contradictions": [
+      "Instagram handle split: https://www.instagram.com/oito.vee/ (seo.ts, Footer.tsx, llms.txt) vs https://instagram.com/oitove (LabFooter.tsx:14).",
+      "FAQPage JSON-LD in src/lib/seo.ts uses 6 legacy questions (Faq.tsx) instead of 5 v2 questions (FAQ_ITEMS in oitoV2Data.ts).",
+      "oito recap cadence & claims: 'semanal' + '640 lectores' (LabNewsletter.tsx) vs 'Dos entregas al mes' (LabFooter.tsx) vs 'El diario #1 de IA en Venezuela' (RecapCover.tsx)."
+    ]
+  },
+  "fix_kit": {
+    "fixes_dir": "fixes/",
+    "unconfirmed_facts": [
+      "TO CONFIRM: Canonical Instagram handle (https://www.instagram.com/oito.vee/ vs https://instagram.com/oitove).",
+      "TO CONFIRM: Real oito recap cadence (semanal vs quincenal) and whether '640 lectores' / '#1 en Venezuela' are verified.",
+      "TO CONFIRM: Whether /links should be indexed (expand copy >=200w) or set to noindex, follow.",
+      "TO CONFIRM: AI training crawler policy (ai-train=yes vs disallow training while keeping OAI-SearchBot/Claude-SearchBot/PerplexityBot).",
+      "TO CONFIRM: foundingDate, USD priceRange, openingHoursSpecification, and named client approvals for case studies."
+    ],
+    "files": [
+      {
+        "filename": "01-organization-schema.jsonld",
+        "type": "jsonld",
+        "title": "ProfessionalService + OfferCatalog + WebSite + WebPage JSON-LD",
+        "target": "src/lib/seo.ts (Home <head>)",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "02-service-and-web-schema.jsonld",
+        "type": "jsonld",
+        "title": "Service + OfferCatalog + WebPage + BreadcrumbList JSON-LD",
+        "target": "src/app/desarrollo-web/page.tsx",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "03-robots-and-llms.txt",
+        "type": "txt",
+        "title": "Updated robots.ts directives & llmstxt.org v2 /llms.txt",
+        "target": "src/app/robots.ts and public/llms.txt",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "04-titles-and-descriptions.csv",
+        "type": "csv",
+        "title": "Validated titles & descriptions for current + planned routes",
+        "target": "page.tsx metadata exports",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "05-copy-and-offsite.md",
+        "type": "md",
+        "title": "H1/SSR rewrites, pricing FAQ draft, and off-site NAP/bio kit",
+        "target": "LabHero, LabSolutions, LabFaq, DesarrolloWebClient, Off-site profiles",
+        "impact": "High",
+        "effort": "Medium",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "README.md",
+        "type": "md",
+        "title": "Fix Kit deployment checklist and TO CONFIRM items",
+        "target": "Deployment review",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": false
+      }
+    ]
+  },
+  "supplementary": {
+    "backlinks": {
+      "tier": 0,
+      "health_score": null,
+      "health_score_label": "INSUFFICIENT DATA",
+      "domain_created": "2026-02-20",
+      "years_registered": 0.8,
+      "external_outbound_domains_on_home": ["wa.me", "www.instagram.com"]
+    },
+    "sxo": {
+      "live_score": 53,
+      "v5_home_score": 44,
+      "v5_desarrollo_web_score": 42,
+      "primary_mismatch": "Multi-service Landing Page vs 87.5%-100% SERP consensus for dedicated Service Pages + missing USD pricing/local proof."
+    },
+    "visual_mobile": {
+      "live_overflow": false,
+      "screenshots": [
+        "screenshots/desktop-atf.png",
+        "screenshots/mobile-atf.png",
+        "screenshots/oitove_com_desktop.png"
+      ],
+      "v5_critical_gaps": [
+        "nav4FloatingDock (390px wide) overflows 360-375px screens and floats at bottom: 84px on '/'.",
+        "nav4BrandCorner hidden below 960px removes oito logo from mobile ATF.",
+        "Input font-size ~15px (<16px) triggers iOS Safari auto-zoom; foot-8 links (~20px height) fail 24px WCAG target minimum."
+      ]
+    },
+    "local_seo": {
+      "score": 38,
+      "nap_status": "Canonical +584241344659 & info@oitove.com consistent; Instagram split; /desarrollo-web lacks Venezuela/Caracas geo signals; 7/7 GBP checklist items pending."
+    }
+  },
+  "limitations": [
+    "No Google Search Console, GA4, or GOOGLE_API_KEY (PSI/CrUX) credentials configured; traffic, clicks, and field Core Web Vitals are unmeasured.",
+    "No DataForSEO, Moz, or Bing Webmaster API keys configured; search volumes, keyword difficulties, exact ranks, and backlink DA/PA are set to null / INSUFFICIENT DATA.",
+    "Common Crawl Web Graph stream timed out (>10m) and CDX endpoints returned HTTP 504.",
+    "WebSearch Proxy hid live Google PAA boxes; questions are labeled inferred_question (question-mining fallback).",
+    "Production https://oitove.com/ currently serves v1 HTML while branch rediseno-v5 was audited directly from workspace source files."
+  ],
+  "recheck": {
+    "target_date": "2027-01-08",
+    "checks": [
+      "Re-run 6-query Search & Entity Grounding Check (WebSearch Proxy) after deploying rediseno-v5 + /blog + /agentes-ia-whatsapp.",
+      "Validate /, /desarrollo-web, and /blog JSON-LD in Google Rich Results Test.",
+      "Run transport_check.py and agentic_check.py against live /, /desarrollo-web, and /links after deploy.",
+      "Verify GSC indexation & PSI/CrUX Core Web Vitals once GOOGLE_API_KEY and Search Console are connected."
+    ]
+  },
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Pre-Deploy Critical Fixes (rediseno-v5 before merging to main)",
+        "timeframe": "Days 1-3",
+        "items": [
+          "Unblock /desarrollo-web in src/app/robots.ts, add OAI-SearchBot & Claude-SearchBot, and publish /, /desarrollo-web (+ /links if indexable) in src/app/sitemap.ts.",
+          "Move canonical & openGraph.url from src/app/layout.tsx to src/app/page.tsx; add noindex or prod notFound() to /comparativa-glass.",
+          "Sync src/lib/seo.ts schema with 01-organization-schema.jsonld and add 02-service-and-web-schema.jsonld to /desarrollo-web.",
+          "Fix Instagram handle split (oito.vee vs oitove), remove unverified '640 / #1' contradictions, and fix nav-4 mobile overflow/logo/16px inputs/touch targets."
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact SSR, Copy & Performance",
+        "timeframe": "Weeks 1-2",
+        "items": [
+          "Render all 4 LabSolutions cards and all LabFaq/DesarrolloWebClient FAQ answers in initial SSR HTML (CSS/native <details>, no unmounting).",
+          "Restore primary keywords ('Automatización con IA' + 'Venezuela') in LabHero H1 and add USD/WordPress-vs-Next.js clarity + Venezuela geo on /desarrollo-web.",
+          "Migrate raw <img> to next/image, downsize src/app/icon.png (3375x3375 -> 192x192), delete 7.7 MB of dead .png files, add security headers in next.config.ts, and lighten client bundles."
+        ]
+      },
+      {
+        "name": "Phase 3: Hub & Spoke Expansion (/blog + Dedicated Service Pages)",
+        "timeframe": "Weeks 3-6",
+        "items": [
+          "Build /blog & /blog/[slug] (MDX static generation + Article/BreadcrumbList schema + oito recap subscription) anchored by /blog/guia-ia-pymes-venezuela and high-intent BOFU/MOFU guides (costs, Pago Móvil/BCV, n8n vs Make).",
+          "Build dedicated service spokes /agentes-ia-whatsapp (Priority #1) and /automatizacion-procesos (Priority #2) linked from Home LabSolutions cards.",
+          "Optionally add /software-a-medida once the first two spokes and blog are live."
+        ]
+      },
+      {
+        "name": "Phase 4: Off-Site Authority, E-E-A-T & 30-Day Recheck",
+        "timeframe": "Ongoing (Recheck 2027-01-08)",
+        "items": [
+          "Complete docs/gbp-checklist.md for Google Business Profile (Caracas SAB), create LinkedIn, GitHub, and YouTube profiles, and update sameAs.",
+          "Re-enable LabAbout (about-6) and case studies once real team photos and client permissions are ready.",
+          "Connect GSC, Bing Webmaster (IndexNow), and GOOGLE_API_KEY; re-run WebSearch visibility & technical checks on 2027-01-08."
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/",
+    "fixes_dir": "fixes/"
+  }
+}

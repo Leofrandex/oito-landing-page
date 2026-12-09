@@ -6,12 +6,24 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/design-system", "/desarrollo-web"],
+        disallow: ["/design-system", "/comparativa-glass"],
       },
       {
-        userAgent: ["GPTBot", "ClaudeBot", "Claude-Web", "PerplexityBot", "Google-Extended"],
+        userAgent: [
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "Claude-SearchBot",
+          "Claude-User",
+          "PerplexityBot",
+          "Perplexity-User",
+        ],
         allow: "/",
-        disallow: ["/design-system", "/desarrollo-web"],
+        disallow: ["/design-system", "/comparativa-glass"],
+      },
+      {
+        userAgent: ["GPTBot", "ClaudeBot", "Google-Extended"],
+        allow: "/",
+        disallow: ["/design-system", "/comparativa-glass"],
       },
     ],
     sitemap: "https://oitove.com/sitemap.xml",

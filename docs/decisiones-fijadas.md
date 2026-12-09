@@ -73,3 +73,10 @@ Del mismo brainstorm: el hero deja UNA sola mención de "automatización" (la l�
 
 ## Pendientes marcados
 - **⚠️ `agents.md`:** su descripción "Automatización e IA" vuelve a ser casi correcta tras el pivote 2026-07-17; falta reflejar que desarrollo queda como capacidad congelada.
+
+## Auditoría SEO/GEO oitove.com (2026-12-09)
+
+- **✅ FIJADO — Instagram oficial:** `https://www.instagram.com/oito.ve/` (constante `INSTAGRAM_URL` en `src/lib/constants.ts`; `seo.ts`, footers, `llms.txt` y `gbp-checklist.md` alineados).
+- **✅ FIJADO — `/links`:** `noindex, follow` (hub de bio de redes; fuera del sitemap).
+- **✅ FIJADO — oito recap:** frecuencia **semanal** en todo el sitio. Se retira el contador "640 lectores" (no medido); se mantiene "El diario #1 de IA en Venezuela" en `RecapCover.tsx`.
+- **✅ FIJADO — Arquitectura hub & spoke:** `/` (hub) → `/agentes-ia-whatsapp`, `/automatizacion-procesos`, `/desarrollo-web` (plantilla común `src/components/service/ServicePage.tsx`) + `/blog` (posts en `src/content/blog/*.tsx`, registro en `src/lib/blog.ts`). Plan: `oitove.com-audit/ACTION-PLAN.md`.

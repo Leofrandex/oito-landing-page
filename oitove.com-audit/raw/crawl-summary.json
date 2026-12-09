@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "start_url": "https://oitove.com/",
+    "canonical_host": "oitove.com",
+    "pages_crawled": 1,
+    "max_pages": 100,
+    "robots_skipped": 0,
+    "robots_status": "ok",
+    "robots_http_status": 200,
+    "robots_error": null,
+    "crawl_blocked_reason": null,
+    "errors_count": 0,
+    "sitemap_urls_count": 1,
+    "depth_limited": false,
+    "rate_limited": false,
+    "truncated": false,
+    "crawl_complete": true
+  },
+  "summary": {
+    "status_counts": {
+      "200": 1
+    },
+    "duplicate_titles": [],
+    "duplicate_descriptions": [],
+    "duplicate_h1s": [],
+    "missing_titles": [],
+    "missing_descriptions": [],
+    "thin_pages_under_300w": [],
+    "redirect_chains": [],
+    "broken_internal_links": [],
+    "orphan_urls": [],
+    "orphans_verified": true,
+    "unverified_orphan_candidates": [],
+    "uncrawled_sitemap_urls": [],
+    "ai_directive_pages": [],
+    "top_linked_pages": [
+      {
+        "url": "https://oitove.com/",
+        "inlinks": 0
+      }
+    ],
+    "least_linked_pages": [
+      {
+        "url": "https://oitove.com/",
+        "inlinks": 0
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://oitove.com/",
+      "final_url": "https://oitove.com/",
+      "status": 200,
+      "depth": 0,
+      "redirect_hops": 0,
+      "title": "oito | Automatizaci\u00f3n con IA para pymes en Venezuela",
+      "title_len": 52,
+      "meta_description": "Automatizamos lo repetitivo de tu negocio (prospecci\u00f3n, CRM, soporte, reportes) con IA. Pymes en Venezuela, remoto y en espa\u00f1ol. Escr\u00edbenos por WhatsApp.",
+      "desc_len": 153,
+      "h1": [
+        "oitolo hace por tiAutomatizaci\u00f3n con IA para negocios en Venezuela"
+      ],
+      "h1_count": 1,
+      "word_count": 1237,
+      "canonical": "https://oitove.com",
+      "inlinks": 0,
+      "outlinks": 0,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "FAQPage",
+        "ProfessionalService",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    }
+  ]
+}

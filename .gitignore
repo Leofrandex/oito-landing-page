@@ -48,3 +48,6 @@ refs/
 
 # editor local
 .vscode/
+
+# assets retirados de public/ (no se sirven ni se versionan)
+/_unused-assets/

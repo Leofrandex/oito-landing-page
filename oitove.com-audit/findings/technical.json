@@ -1,0 +1,185 @@
+{
+  "target": "https://oitove.com/",
+  "audited_codebase": "rediseno-v5 (c:/Users/sebastian.castro/Documents/oito/Pagina web/landing page v5)",
+  "scores": {
+    "live_baseline": 74,
+    "pre_deploy_rediseno_v5": 58,
+    "measured_categories": 8,
+    "not_measured_categories": [
+      "Core Web Vitals (CrUX/PSI field data)"
+    ]
+  },
+  "categories": {
+    "crawlability": {
+      "status": "warn",
+      "score": 65,
+      "checks": [
+        "live robots.txt 200 OK; sitemap.xml 200 OK valid urlset (1 URL)",
+        "live HTML 238,367 bytes (under 2MB Googlebot fetch cap)",
+        "FAIL: robots.ts disallows /desarrollo-web while page sets index, follow",
+        "WARN: robots.ts omits OAI-SearchBot, ChatGPT-User, Claude-SearchBot (uses legacy Claude-Web)",
+        "WARN: /comparativa-glass and /preview-v2 not excluded; sitemap.ts omits /desarrollo-web and uses new Date()"
+      ]
+    },
+    "indexability": {
+      "status": "fail",
+      "score": 55,
+      "checks": [
+        "live page-checks.json: 45/45 checks passed, 0 findings, 1,310 words, self-canonical",
+        "FAIL: src/app/layout.tsx sets alternates.canonical: '/' and openGraph.url: '/', leaking to child routes",
+        "FAIL: src/app/comparativa-glass/page.tsx is 'use client' with zero metadata/noindex",
+        "FAIL: /desarrollo-web blocked by robots.ts despite canonical & index, follow",
+        "WARN: /preview-v2 & /preview-v2/recap-cover have noindex but inherit canonical: '/'",
+        "WARN: /links has 85-char description, inherits '/' OG url, omitted from sitemap.ts"
+      ]
+    },
+    "security": {
+      "status": "warn",
+      "score": 72,
+      "checks": [
+        "transport-check.json: TLSv1.3 Let's Encrypt valid (47 days to expiry)",
+        "redirects: HTTP->HTTPS 1-hop 308 permanent; www->apex same final URL, 0 TLS errors",
+        "no PHP/WordPress CVE-2026-109618/109619 stack exposure",
+        "WARN: 4 Low header findings (hsts-weak missing includeSubDomains, csp-missing, nosniff-missing, clickjacking-protection-missing)",
+        "INFO: 2 Info header findings (referrer-policy-missing, permissions-policy-missing); next.config.ts empty",
+        "INFO: apex TLS SAN omits www.oitove.com (covers_sibling: false)"
+      ]
+    },
+    "url_structure": {
+      "status": "pass",
+      "score": 90,
+      "checks": [
+        "clean lowercase hyphenated routes (/, /desarrollo-web, /links)",
+        "root URL length 19 chars, 0 query parameters, 0 redirect chains",
+        "WARN: internal/lab routes (/comparativa-glass, /preview-v2) publicly routable in production"
+      ]
+    },
+    "mobile": {
+      "status": "warn",
+      "score": 75,
+      "checks": [
+        "meta viewport width=device-width, initial-scale=1 present",
+        "responsive CSS grid and clamp() typography; 44x44px dock touch targets",
+        "WARN: nav4BrandCorner hidden (display: none) below 960px",
+        "WARN: nav4FloatingDock horizontal width (~334px) overflows 320px screens; hover-only tooltips",
+        "WARN: show-1 hides 3/4 solutions behind interactive tabs"
+      ]
+    },
+    "core_web_vitals": {
+      "status": "not_measured",
+      "score": null,
+      "field_data": {
+        "lcp": "not measured",
+        "inp": "not measured",
+        "cls": "not measured",
+        "telemetry": "@vercel/speed-insights installed in layout.tsx"
+      },
+      "source_risks": [
+        "Threads.tsx runs 31-line Perlin 2D WebGL shader in hero",
+        "All 8 homepage sections are 'use client' with framer-motion hydration",
+        "LabLiveCounter triggers 1Hz React re-renders via setInterval",
+        "LabSolutions, LabMethodology, DesarrolloWebClient use raw <img> without next/image (171-576 KB JPEGs)",
+        "Apollo tracker script loads with random ?nocache= query string"
+      ]
+    },
+    "structured_data": {
+      "status": "fail",
+      "score": 50,
+      "checks": [
+        "live homepage: 1 valid JSON-LD @graph (ProfessionalService, WebSite, FAQPage)",
+        "CRITICAL: src/lib/seo.ts imports deprecated FAQS (Faq.tsx) instead of FAQ_ITEMS (oitoV2Data.ts) shown in LabFaq",
+        "WARN: seo.ts sameAs Instagram (oito.vee) mismatches LabFooter.tsx (oitove)",
+        "INFO: /desarrollo-web lacks Service/BreadcrumbList JSON-LD"
+      ]
+    },
+    "js_rendering": {
+      "status": "fail",
+      "score": 55,
+      "checks": [
+        "live homepage: SSRs 1,310 words and native <details> FAQ",
+        "HIGH: LabSolutions (show-1) unmounts 3/4 solution bodies, bullets, images, and /desarrollo-web link from SSR HTML",
+        "HIGH: LabFaq (faq-2) unmounts 4/5 FAQ answers from initial HTML",
+        "HIGH: DesarrolloWebClient unmounts 3/4 FAQ answers from initial HTML",
+        "LabHero SSRs H1, lead copy, and CTAs; only Threads canvas is client-only"
+      ]
+    },
+    "indexnow": {
+      "status": "fail",
+      "score": 0,
+      "checks": [
+        "no IndexNow verification key file in public/",
+        "no IndexNow submission route or post-deploy ping"
+      ]
+    }
+  },
+  "top_issues": [
+    {
+      "id": "jsonld-faq-mismatch",
+      "severity": "Critical",
+      "location": "src/lib/seo.ts",
+      "summary": "buildJsonLd() imports legacy FAQS from src/components/Faq.tsx while home renders FAQ_ITEMS in LabFaq."
+    },
+    {
+      "id": "comparativa-glass-unprotected",
+      "severity": "Critical",
+      "location": "src/app/comparativa-glass/page.tsx",
+      "summary": "'use client' page lacks metadata/noindex, inherits root title & canonical '/', and is unblocked in robots.ts."
+    },
+    {
+      "id": "layout-canonical-leak",
+      "severity": "Critical",
+      "location": "src/app/layout.tsx",
+      "summary": "alternates.canonical: '/' and openGraph.url: '/' in root layout leak to child pages without explicit overrides."
+    },
+    {
+      "id": "robots-desarrollo-web-conflict",
+      "severity": "High",
+      "location": "src/app/robots.ts",
+      "summary": "Disallows /desarrollo-web while src/app/desarrollo-web/page.tsx declares index, follow and home links to it."
+    },
+    {
+      "id": "ssr-unmounted-tabs-faqs",
+      "severity": "High",
+      "location": "src/components/v2-lab/LabSolutions.tsx, LabFaq.tsx, src/app/desarrollo-web/DesarrolloWebClient.tsx",
+      "summary": "Inactive show-1 tabs (3/4) and closed faq-2/web FAQs are unmounted from initial SSR HTML."
+    },
+    {
+      "id": "security-headers-missing",
+      "severity": "High",
+      "location": "next.config.ts, raw/transport-check.json",
+      "summary": "Missing CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, and HSTS includeSubDomains."
+    },
+    {
+      "id": "cwv-image-and-client-hydration",
+      "severity": "High",
+      "location": "src/components/v2-lab/*, public/v2/*",
+      "summary": "Raw <img> on 171-576 KB JPEGs without next/image, 8 'use client' sections with framer-motion, 31-line WebGL shader, 1Hz LiveCounter."
+    },
+    {
+      "id": "ai-crawlers-and-llms-txt",
+      "severity": "Medium",
+      "location": "src/app/robots.ts, public/llms.txt",
+      "summary": "Omits OAI-SearchBot, ChatGPT-User, Claude-SearchBot; llms.txt references deprecated v1 landing."
+    },
+    {
+      "id": "indexnow-missing",
+      "severity": "Low",
+      "location": "public/, src/app/api/",
+      "summary": "No IndexNow key file or submission automation for Bing/Yandex/Naver."
+    }
+  ],
+  "upcoming_routes_readiness": {
+    "routes": [
+      "/blog",
+      "/agentes-ia-whatsapp",
+      "/automatizacion-procesos"
+    ],
+    "requirements": [
+      "Move canonical and openGraph out of src/app/layout.tsx into src/app/page.tsx",
+      "Use Server Components + unique metadata/canonical/OG per route and Service/BlogPosting/BreadcrumbList JSON-LD",
+      "Keep all primary copy and FAQ answers in SSR HTML (avoid conditional unmounting)",
+      "Use SSG/generateStaticParams for /blog/[slug], next/image for media, and skip WebGL hero shader on subpages",
+      "Update src/app/sitemap.ts with real updatedAt dates, update public/llms.txt, and add IndexNow ping on publish"
+    ]
+  }
+}

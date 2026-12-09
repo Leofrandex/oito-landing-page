@@ -1,0 +1,92 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://oitove.com/desarrollo-web#webpage",
+      "url": "https://oitove.com/desarrollo-web",
+      "name": "Desarrollo de páginas web a medida | oito",
+      "description": "Diseñamos y desarrollamos páginas web profesionales, rápidas y preparadas para SEO que convierten visitas en clientes por WhatsApp.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://oitove.com/#website"
+      },
+      "about": {
+        "@id": "https://oitove.com/desarrollo-web#service"
+      },
+      "breadcrumb": {
+        "@id": "https://oitove.com/desarrollo-web#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://oitove.com/desarrollo-web#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://oitove.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Desarrollo web",
+          "item": "https://oitove.com/desarrollo-web"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://oitove.com/desarrollo-web#service",
+      "name": "Desarrollo de páginas web a medida",
+      "serviceType": "Desarrollo web",
+      "description": "Diseñamos y desarrollamos páginas web profesionales, rápidas y preparadas para SEO que convierten visitas en clientes por WhatsApp.",
+      "url": "https://oitove.com/desarrollo-web",
+      "provider": {
+        "@id": "https://oitove.com/#org"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Venezuela"
+      },
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": "https://wa.me/584241344659",
+        "availableLanguage": [
+          "es"
+        ]
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Formatos de desarrollo web",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Landing page de alto impacto",
+              "description": "Una sola página enfocada en explicar tu propuesta en segundos y convertir visitas en conversaciones directas por WhatsApp."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sitio web corporativo a medida",
+              "description": "Arquitectura multipágina diseñada desde cero para proyectar autoridad, posicionar en Google y acompañar el crecimiento de tu empresa."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Web app y portales con IA",
+              "description": "Interfaces rápidas conectadas a tus datos, CRM, formularios inteligentes o asistentes de IA entrenados con tu negocio."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

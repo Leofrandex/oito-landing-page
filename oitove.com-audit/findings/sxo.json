@@ -1,0 +1,270 @@
+{
+  "audit_type": "seo-sxo",
+  "audited_at": "2026-12-09",
+  "targets": {
+    "live": "https://oitove.com/",
+    "redesign_v5": [
+      "/",
+      "/desarrollo-web",
+      "/links"
+    ]
+  },
+  "primary_finding": {
+    "severity": "CRITICAL",
+    "summary": "Core commercial queries in Venezuela reward dedicated single-intent Service/Product pages with pricing anchors, local payment/ERP workflows, and team/case proof. Live oitove.com and rediseno-v5 / are multi-service Landing Pages; WhatsApp AI Agents lack a dedicated URL (buried as 1 tab in show-1), and /desarrollo-web is explicitly disallowed in src/app/robots.ts."
+  },
+  "sxo_gap_scores": {
+    "live_homepage": {
+      "total": 53,
+      "rating": "Needs Work",
+      "dimensions": {
+        "page_type": 8,
+        "content_depth": 10,
+        "ux_signals": 9,
+        "schema": 10,
+        "media": 5,
+        "authority": 6,
+        "freshness": 5
+      }
+    },
+    "v5_home": {
+      "total": 44,
+      "rating": "Needs Work",
+      "dimensions": {
+        "page_type": 7,
+        "content_depth": 7,
+        "ux_signals": 7,
+        "schema": 8,
+        "media": 6,
+        "authority": 4,
+        "freshness": 5
+      }
+    },
+    "v5_desarrollo_web": {
+      "total": 42,
+      "rating": "Needs Work (Blocked in robots.ts)",
+      "dimensions": {
+        "page_type": 10,
+        "content_depth": 8,
+        "ux_signals": 9,
+        "schema": 2,
+        "media": 6,
+        "authority": 4,
+        "freshness": 3
+      }
+    }
+  },
+  "serp_analysis": [
+    {
+      "query": "automatizacion con ia para empresas venezuela",
+      "target_url": "https://oitove.com/ (and rediseno-v5 /)",
+      "target_page_type": "Landing Page",
+      "serp_dominant_type": "Service Page",
+      "serp_consensus_pct": 87.5,
+      "results_analyzed": 8,
+      "top_competitors": [
+        { "domain": "miraylabs.com", "type": "Service Page" },
+        { "domain": "estratekdata.com", "type": "Service Page" },
+        { "domain": "consein.com", "type": "Service Page" },
+        { "domain": "agenciadigitalvenezuela.com", "type": "Service Page" },
+        { "domain": "ovavisionagency.com", "type": "Service Page" },
+        { "domain": "tecnolink.net", "type": "Service Page" },
+        { "domain": "nodonetwork.com", "type": "Service Page" },
+        { "domain": "ey.com", "type": "Hybrid (Service + Content)" }
+      ],
+      "mismatch_severity": "HIGH"
+    },
+    {
+      "query": "agente ia whatsapp ventas",
+      "target_url": "None dedicated (tab inside show-1 on /)",
+      "target_page_type": "Landing Page (fragment)",
+      "serp_dominant_type": "Landing Page / Product Page (dedicated)",
+      "serp_consensus_pct": 100.0,
+      "results_analyzed": 8,
+      "top_competitors": [
+        { "domain": "answerforme.io", "type": "Hybrid (Service + Content)" },
+        { "domain": "solveitvzla.com", "type": "Service Page" },
+        { "domain": "altic.com.ve", "type": "Product Page" },
+        { "domain": "noebot.com", "type": "Product Page" },
+        { "domain": "sofias.guru", "type": "Landing Page" },
+        { "domain": "agentesve.com", "type": "Landing Page" },
+        { "domain": "hapwork.ai", "type": "Landing Page" },
+        { "domain": "tecnolink.net", "type": "Service Page" }
+      ],
+      "mismatch_severity": "CRITICAL"
+    },
+    {
+      "query": "desarrollo paginas web caracas",
+      "target_url": "rediseno-v5 /desarrollo-web",
+      "target_page_type": "Service Page",
+      "serp_dominant_type": "Local / Service Page",
+      "serp_consensus_pct": 100.0,
+      "results_analyzed": 8,
+      "top_competitors": [
+        { "domain": "grupomilos.com.ve", "type": "Local Page" },
+        { "domain": "xn--diseoweb-g3a.com.ve", "type": "Service Page" },
+        { "domain": "yellowagenciadigital.com", "type": "Service Page" },
+        { "domain": "caracas.tech", "type": "Local Page" },
+        { "domain": "gixlabs.com", "type": "Service Page" },
+        { "domain": "fenixwebcaracas.com", "type": "Local Page" },
+        { "domain": "desarrollowebworld.com", "type": "Blog Post" },
+        { "domain": "altacomdigital.com", "type": "Hybrid (Service + Content)" }
+      ],
+      "mismatch_severity": "CRITICAL"
+    }
+  ],
+  "serp_features_and_question_signals": {
+    "ai_overview": "Present on all 3 queries; synthesizes VE use cases, local payment rails, WordPress vs custom, and USD cost brackets. oitove.com not cited.",
+    "featured_snippet": "List and comparison table formats for costs, inclusions, and tool comparisons.",
+    "paa_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+    "question_signals": [
+      "¿Cómo funciona un agente de IA en WhatsApp (audios, WhatsApp Business API, derivación humana)?",
+      "¿Cuánto cuesta un agente de IA para WhatsApp en Venezuela (setup vs mensualidad vs Meta API)?",
+      "Agente de IA vs chatbot tradicional de botones vs equipo humano",
+      "¿Vale la pena la IA para una pyme con bajo volumen de mensajes o regateo?",
+      "¿Cuánto cuesta una página web en Caracas/Venezuela (landing vs corporativa vs e-commerce)?",
+      "¿Qué incluye el desarrollo web (dominio, hosting, SSL, autoadministración)?",
+      "¿Cuánto tiempo toma el desarrollo de una página web o automatización?",
+      "WordPress vs desarrollo a medida (Next.js/React): ¿qué conviene y qué pasa con la autogestión?"
+    ],
+    "video_image_packs": "Competitors show WhatsApp demos and portfolio previews; oitove.com uses generic images/placeholders.",
+    "local_pack": "Strong local pack intent on 'desarrollo paginas web caracas'; requires Caracas NAP/GBP + local signals.",
+    "discussions_forums": "Vendor lock-in on custom code, WhatsApp API bans, hosting/card payment friction in VE.",
+    "related_searches": [
+      "automatizacion ia empresas precio venezuela",
+      "agente ia whatsapp pago movil zelle",
+      "desarrollo paginas web caracas precios",
+      "wordpress vs codigo a medida venezuela"
+    ]
+  },
+  "user_stories": [
+    {
+      "persona": "Budget-Conscious Venezuelan PyME Owner",
+      "journey_stage": "Decision",
+      "story": "Wants ballpark USD pricing (setup vs monthly) and delivery timelines, blocked by removal of pricing FAQ in rediseno-v5 and zero price tiers on /desarrollo-web.",
+      "serp_signal": "Question-mining fallback: 'cuanto cuesta agente ia venezuela' ($250-$1500 + $40-$196/mo) and 'cuanto cuesta pagina web caracas' ($120-$650)"
+    },
+    {
+      "persona": "Sales Director (WhatsApp Conversion)",
+      "journey_stage": "Consideration",
+      "story": "Wants proof of audio handling, Pago Móvil/Zelle/Binance flows, CRM/ERP sync, and human escalation, blocked by hidden show-1 tabs and no dedicated WhatsApp AI page.",
+      "serp_signal": "solveitvzla.com, sofias.guru, altic.com.ve dedicated WhatsApp sales agent pages"
+    },
+    {
+      "persona": "Operations Manager",
+      "journey_stage": "Consideration",
+      "story": "Wants zero-disruption integration with Excel/WhatsApp backed by real production cases, blocked by removed case studies and hypothetical LabLiveCounter metrics.",
+      "serp_signal": "consein.com, miraylabs.com, nodonetwork.com diagnostic and backoffice ROI framing"
+    },
+    {
+      "persona": "Caracas Web Buyer",
+      "journey_stage": "Consideration",
+      "story": "Wants to compare Next.js vs WordPress on self-editing, cost, and lock-in with real portfolio examples, blocked by robots.ts disallow on /desarrollo-web and missing portfolio/comparison.",
+      "serp_signal": "Question-mining fallback: 'wordpress vs desarrollo a medida' and Agencia Wonder VE / Grupos Caracas packages"
+    },
+    {
+      "persona": "Skeptical B2B Evaluator",
+      "journey_stage": "Decision",
+      "story": "Wants visible founders, local credentials, and client proof before opening a WhatsApp chat, blocked by commented-out LabAbout and unsubstantiated '#1 en Venezuela' claim.",
+      "serp_signal": "ey.com, nodonetwork.com, grupomilos.com.ve trust/governance/agency proof signals"
+    }
+  ],
+  "persona_scores": [
+    {
+      "persona": "Caracas Web Buyer (/desarrollo-web)",
+      "relevance": 14,
+      "clarity": 13,
+      "trust": 8,
+      "action": 10,
+      "total": 45,
+      "rating": "Needs Work"
+    },
+    {
+      "persona": "Budget-Conscious PyME Owner (/)",
+      "relevance": 16,
+      "clarity": 11,
+      "trust": 9,
+      "action": 11,
+      "total": 47,
+      "rating": "Needs Work"
+    },
+    {
+      "persona": "Skeptical B2B Decision Maker (/)",
+      "relevance": 15,
+      "clarity": 14,
+      "trust": 6,
+      "action": 12,
+      "total": 47,
+      "rating": "Needs Work"
+    },
+    {
+      "persona": "Sales Director (/)",
+      "relevance": 17,
+      "clarity": 12,
+      "trust": 9,
+      "action": 12,
+      "total": 50,
+      "rating": "Needs Work"
+    },
+    {
+      "persona": "Operations Manager (/)",
+      "relevance": 17,
+      "clarity": 12,
+      "trust": 11,
+      "action": 12,
+      "total": 52,
+      "rating": "Needs Work"
+    }
+  ],
+  "codebase_ux_and_sxo_issues": [
+    {
+      "id": "robots-blocks-desarrollo-web",
+      "severity": "CRITICAL",
+      "location": "src/app/robots.ts & src/app/sitemap.ts",
+      "detail": "robots.ts disallows /desarrollo-web for all crawlers and AI bots, and sitemap.ts omits both /desarrollo-web and /links."
+    },
+    {
+      "id": "show1-unmounts-solutions",
+      "severity": "HIGH",
+      "location": "src/components/v2-lab/LabSolutions.tsx",
+      "detail": "show-1 uses AnimatePresence mode='wait' to render only 1 active SolutionVisualPanel; the other 3 solutions (including /desarrollo-web link and summaries) are absent from DOM until clicked/hovered."
+    },
+    {
+      "id": "nav4-icon-only-dock",
+      "severity": "HIGH",
+      "location": "src/components/v2-lab/LabNavigation.tsx & lab.module.css",
+      "detail": "nav-4 uses 44x44px icon-only buttons with hover-only tooltips; on mobile (<=900px) nav4BrandCorner is display:none and the dock sits at bottom:84px with 6 unlabeled icons."
+    },
+    {
+      "id": "about-hidden-trust-gap",
+      "severity": "HIGH",
+      "location": "src/app/page.tsx & src/components/v2-lab/oitoV2Data.ts",
+      "detail": "LabAbout and #nosotros nav/footer links are commented out despite team-1.jpg/team-2.jpg existing in public/v2/; case studies from live site were also removed."
+    },
+    {
+      "id": "whatsapp-only-cta-and-missing-pricing",
+      "severity": "HIGH",
+      "location": "src/components/v2-lab/oitoV2Data.ts & DesarrolloWebClient.tsx",
+      "detail": "FAQ_ITEMS drops '¿Cuánto cuesta?' present on live site; all CTAs point to plain wa.me URL without ?text= context pre-fill or alternative diagnostic form."
+    },
+    {
+      "id": "faq-jsonld-desync",
+      "severity": "MEDIUM",
+      "location": "src/lib/seo.ts vs src/components/v2-lab/LabFaq.tsx",
+      "detail": "buildJsonLd() imports legacy FAQS from src/components/Faq.tsx while Home renders FAQ_ITEMS from oitoV2Data.ts, causing visible FAQ vs FAQPage schema mismatch."
+    }
+  ],
+  "recommendations_prioritized": [
+    "1. Unblock /desarrollo-web in src/app/robots.ts, add it to sitemap.ts, add Caracas/Venezuela to title/H1, add USD price ranges, real portfolio previews, Next.js vs WordPress comparison, and Service + FAQPage schema.",
+    "2. Create dedicated commercial landing/service pages: /agentes-ia-whatsapp (Pago Móvil/Zelle/ERP/WhatsApp API + demo) and /automatizacion-procesos (n8n, OCR, CRM, human-in-the-loop).",
+    "3. Restore LabAbout (team + local Caracas/VE credibility) and real case studies on /; remove or substantiate '#1 de IA en Venezuela' and hardcoded '640 lectores' claims.",
+    "4. Restore pricing structure FAQ ('¿Cuánto cuesta?') on / and /desarrollo-web, sync src/lib/seo.ts FAQPage JSON-LD with FAQ_ITEMS, and add intent-specific WhatsApp ?text= pre-fills + a low-friction diagnostic form option.",
+    "5. Fix nav-4 discoverability (visible labels on desktop and mobile drawer/labeled bar) and render all 4 solution summaries + /desarrollo-web link in SSR DOM inside LabSolutions.",
+    "6. Launch /blog with Article/BlogPosting schema targeting Venezuelan PAA clusters (WhatsApp AI pricing, AI agent vs button bot, Pago Móvil automation, web pricing in Caracas)."
+  ],
+  "limitations": [
+    "No GSC, GA4, or DataForSEO connected; search volume, CTR, and positions are unmeasured.",
+    "WebSearch grounding summaries hid live Google PAA boxes; question signals come from targeted question-mining fallback queries.",
+    "rediseno-v5 evaluated from local source files (src/) while live oitove.com was evaluated from cached raw/homepage.html."
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://oitove.com/#org",
+      "name": "oito",
+      "url": "https://oitove.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://oitove.com/logo_oito.png"
+      },
+      "image": "https://oitove.com/logo_oito.png",
+      "description": "Estudio de automatización e IA para pymes en Venezuela. Automatizamos lo repetitivo de tu negocio para que tú te enfoques en crecer.",
+      "email": "info@oitove.com",
+      "telephone": "+584241344659",
+      "sameAs": [
+        "https://www.instagram.com/oito.vee/"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Caracas",
+        "addressCountry": "VE"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Venezuela"
+      },
+      "knowsLanguage": "es",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+584241344659",
+        "email": "info@oitove.com",
+        "url": "https://wa.me/584241344659",
+        "availableLanguage": [
+          "es"
+        ]
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Soluciones de IA, automatización y desarrollo web",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Agentes de IA para ventas y atención",
+              "serviceType": "Atención al cliente",
+              "description": "Asistentes entrenados con tu catálogo y reglas de negocio que responden por WhatsApp, califican prospectos y agendan reuniones con tu equipo.",
+              "url": "https://oitove.com/#soluciones",
+              "provider": {
+                "@id": "https://oitove.com/#org"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Automatización de procesos operativos",
+              "serviceType": "Operación diaria",
+              "description": "Conectamos tus herramientas actuales para eliminar tareas repetitivas en cotizaciones, cobranza, reportes y coordinación entre áreas.",
+              "url": "https://oitove.com/#soluciones",
+              "provider": {
+                "@id": "https://oitove.com/#org"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Plataformas y software a medida con IA",
+              "serviceType": "Producto digital",
+              "description": "Construimos herramientas internas, portales para clientes y aplicaciones web rápidas adaptadas a cómo opera realmente tu empresa.",
+              "url": "https://oitove.com/#soluciones",
+              "provider": {
+                "@id": "https://oitove.com/#org"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Desarrollo de páginas web",
+              "serviceType": "Presencia digital",
+              "description": "Diseñamos y desarrollamos páginas web profesionales, rápidas y preparadas para SEO que proyectan confianza y convierten visitas en clientes.",
+              "url": "https://oitove.com/desarrollo-web",
+              "provider": {
+                "@id": "https://oitove.com/#org"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://oitove.com/#website",
+      "url": "https://oitove.com",
+      "name": "oito",
+      "inLanguage": "es",
+      "publisher": {
+        "@id": "https://oitove.com/#org"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://oitove.com/#webpage",
+      "url": "https://oitove.com/",
+      "name": "oito | Automatización con IA para pymes en Venezuela",
+      "description": "Automatizamos lo repetitivo de tu negocio (prospección, CRM, soporte, reportes) con IA. Pymes en Venezuela, remoto y en español. Escríbenos por WhatsApp.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://oitove.com/#website"
+      },
+      "about": {
+        "@id": "https://oitove.com/#org"
+      }
+    }
+  ]
+}

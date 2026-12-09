@@ -1,7 +1,7 @@
 ---
 title: oitoweb — Inicio
 tags: [vault, oitoweb, moc]
-updated: 2026-10-21
+updated: 2026-12-08
 ---
 
 # oitoweb (landing de oito) — Inicio
@@ -10,11 +10,12 @@ updated: 2026-10-21
 > La documentación del proyecto **sigue en `docs/`** y no se movió: el `CLAUDE.md`, el subagente y el comando `design-review` y varios comentarios del código citan rutas `docs/...`. Esta carpeta solo agrega la entrada y la bitácora, y enlaza lo que ya existe. Reglas del proyecto: `CLAUDE.md` en la raíz. Estado agregado en la Bóveda: ficha `volt_brain/oito/interno/proyectos/oitoweb.md` (proyecto interno, no tiene tracker de cliente).
 
 ## Qué es
-La landing pública de **oito** (oitove.com): estudio de automatización e IA para pymes en Venezuela. Next.js + React + Tailwind, animación con GSAP/framer-motion/OGL/Lenis, deploy en Vercel desde `main`. Contacto solo por WhatsApp.
+La landing pública de **oito** (oitove.com): partner tecnológico de empresas con soluciones de Inteligencia Artificial en Venezuela. Next.js + React + Tailwind, animación con GSAP/framer-motion/OGL/Lenis, deploy en Vercel desde `main`. Contacto solo por WhatsApp.
 
-## Estado actual (de la ficha, 2026-08-09)
-- **En producción:** rediseño fusionado a `main` y publicado el 2026-07-20; enfoque Venezuela publicado el 2026-07-21.
-- **Rama `auditoria-taste-motion`:** tres de cuatro fases de la auditoría de diseño y animación implementadas; la cuarta (rediseño compositivo) quedó bloqueada esperando la dirección del CEO. El git log de `main` muestra después que la fase 4 y la fase 3 se revirtieron (`63fd8ff`, `8b0e373`); la ficha no lo registra todavía.
+## Estado actual (2026-12-08)
+- **En producción (`oitove.com`):** sin cambios aún desde julio 2026; `/links` se mantiene intacto.
+- **Rediseño v2 (en curso):** prototipo interactivo validado en `/preview-v2` (preview de Vercel) con estructura de 8 bloques, parámetros del Hero fijados, 4 pilares de solución y portada de **`oito recap`** aprobada.
+- **Siguiente paso:** redactar spec y plan de implementación definitiva de `/`, integrar fotos/bios reales del equipo y habilitar suscripción solo-correo para `oito recap`.
 - Lo vivo: ver **Pendientes** abajo.
 
 ## Mapa del vault (base común)

@@ -1,0 +1,276 @@
+{
+  "domain": "oitove.com",
+  "audit_date": "2026-12-09",
+  "recheck_date": "2027-01-08",
+  "codebase_branch_audited": "rediseno-v5",
+  "scores": {
+    "disclaimer": "Heuristic checklist score only; not a predicted AI citation rate.",
+    "live": {
+      "total": 54,
+      "dimensions": {
+        "citability": { "score": 62, "weight": 0.25 },
+        "structural_readability": { "score": 68, "weight": 0.20 },
+        "multi_modal_content": { "score": 20, "weight": 0.15 },
+        "authority_brand_signals": { "score": 42, "weight": 0.20 },
+        "technical_accessibility": { "score": 65, "weight": 0.20 }
+      }
+    },
+    "predeploy_rediseno_v5": {
+      "total": 49,
+      "dimensions": {
+        "citability": { "score": 42, "weight": 0.25 },
+        "structural_readability": { "score": 54, "weight": 0.20 },
+        "multi_modal_content": { "score": 55, "weight": 0.15 },
+        "authority_brand_signals": { "score": 38, "weight": 0.20 },
+        "technical_accessibility": { "score": 58, "weight": 0.20 }
+      }
+    }
+  },
+  "ai_crawler_access": {
+    "robots_txt_url": "https://oitove.com/robots.txt",
+    "rsl_1_0_present": false,
+    "disallowed_paths": ["/design-system", "/desarrollo-web"],
+    "search_citability_crawlers": {
+      "OAI-SearchBot": { "explicit": false, "fallback": "*", "root_access": "allowed", "desarrollo_web_access": "blocked", "governs": "ChatGPT Search citability" },
+      "Claude-SearchBot": { "explicit": false, "fallback": "*", "root_access": "allowed", "desarrollo_web_access": "blocked", "governs": "Claude Search citability" },
+      "PerplexityBot": { "explicit": true, "root_access": "allowed", "desarrollo_web_access": "blocked", "governs": "Perplexity Search & citations" },
+      "Googlebot": { "explicit": false, "fallback": "*", "root_access": "allowed", "desarrollo_web_access": "blocked", "governs": "Google Search, AI Overviews & AI Mode" },
+      "Applebot": { "explicit": false, "fallback": "*", "root_access": "allowed", "desarrollo_web_access": "blocked", "governs": "Siri, Spotlight & Safari discovery" }
+    },
+    "training_grounding_crawlers": {
+      "GPTBot": { "explicit": true, "root_access": "allowed", "desarrollo_web_access": "blocked", "governs": "OpenAI training (not ChatGPT Search)" },
+      "ClaudeBot": { "explicit": true, "root_access": "allowed", "desarrollo_web_access": "blocked", "governs": "Anthropic training (not Claude Search)" },
+      "Google-Extended": { "explicit": true, "root_access": "allowed", "desarrollo_web_access": "blocked", "governs": "Gemini/Vertex training & grounding (not AI Overviews)" },
+      "CCBot": { "explicit": false, "fallback": "*", "root_access": "allowed", "desarrollo_web_access": "blocked", "governs": "Common Crawl training" },
+      "Applebot-Extended": { "explicit": false, "fallback": "*", "root_access": "allowed", "desarrollo_web_access": "blocked", "governs": "Apple Intelligence training (not Siri/Spotlight)" },
+      "Claude-Web": { "explicit": true, "non_standard": true, "root_access": "allowed", "desarrollo_web_access": "blocked", "notes": "Legacy Anthropic token in src/app/robots.ts:12; replace with Claude-SearchBot" }
+    }
+  },
+  "llms_txt": {
+    "present": true,
+    "url": "https://oitove.com/llms.txt",
+    "status_code": 200,
+    "bytes": 1364,
+    "stale_vs_rediseno_v5": true,
+    "ai_gaming_directives_found": false,
+    "google_search_weight": 0,
+    "readiness_score_weight": 0,
+    "notes": "Ignored by Google Search per Google Generative AI Optimization Guide (May 2026). Stale content still calls site 'landing única' and omits /desarrollo-web, /links, oito recap, and the 4 v2 solutions."
+  },
+  "ssr_and_citability_findings": [
+    {
+      "surface": "rediseno-v5 Home (src/components/v2-lab/LabSolutions.tsx)",
+      "severity": "High",
+      "issue": "show-1 variant only mounts active solution (agentes-ia) in DOM via AnimatePresence; summaries and highlights of automatizacion, software-ia, and desarrollo-web are absent from SSR HTML."
+    },
+    {
+      "surface": "rediseno-v5 Home & /desarrollo-web (LabFaq.tsx, DesarrolloWebClient.tsx)",
+      "severity": "High",
+      "issue": "AnimatePresence unmounts closed FAQ answers from DOM (4/5 on Home, 3/4 on /desarrollo-web), regressing from live native <details>."
+    },
+    {
+      "surface": "rediseno-v5 Home (src/app/page.tsx & src/lib/seo.ts)",
+      "severity": "High",
+      "issue": "FAQPage JSON-LD imports old 6 FAQS from src/components/Faq.tsx while Home renders 5 different FAQ_ITEMS from oitoV2Data.ts."
+    },
+    {
+      "surface": "Live Home (Hero-module)",
+      "severity": "Medium",
+      "issue": "H1 splits 'oito' into 4 letter spans, extracting as 'o i t o lo hace por ti...'."
+    },
+    {
+      "surface": "rediseno-v5 Home (src/app/page.tsx)",
+      "severity": "Medium",
+      "issue": "LabAbout is commented out and live CasesShowcase case studies were removed, reducing concrete entity & proof text."
+    }
+  ],
+  "assistant_visibility": {
+    "label": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "is_live_assistant_scraper": false,
+    "disclaimer": "LLM and AI-search responses are non-deterministic, model-dependent, and vary by geography and session. This 6-query WebSearch proxy is directional evidence only; no numeric platform scores are claimed.",
+    "tested_date": "2026-12-09",
+    "recheck_date": "2027-01-08",
+    "queries": [
+      {
+        "query": "oitove.com",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": ["https://oitove.com"],
+        "factual_errors": "None observed (reflects live v1/v4 site)"
+      },
+      {
+        "query": "oito automatizacion venezuela",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": ["https://oitove.com"],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "oito lo hace por ti OR oito automatización con IA venezuela",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": ["https://oitove.com", "https://agenciagarvil.com"],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "agentes de ia whatsapp venezuela",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "answerforme.io",
+          "agentesve.com",
+          "solveitvzla.com",
+          "hapwork.ai",
+          "chabetech.com",
+          "solutions-em.com",
+          "noebot.com",
+          "altic.com.ve",
+          "estudioideas.com.br",
+          "digianalisis.com",
+          "bimsoluciones.com",
+          "liveconnect.chat"
+        ],
+        "factual_errors": "None observed (brand absent)"
+      },
+      {
+        "query": "automatizacion de procesos con ia pymes venezuela",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "gruposoluciones360.com",
+          "crececonbnc.com",
+          "g-talent.net",
+          "unisoftland.com",
+          "negociosgestionados.com",
+          "chabetech.com",
+          "miraylabs.com",
+          "consein.com",
+          "infoguia.com",
+          "nevox.pro",
+          "caf.com"
+        ],
+        "factual_errors": "None observed (brand absent)"
+      },
+      {
+        "query": "desarrollo web nextjs caracas venezuela",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "codesignve.com",
+          "workana.com",
+          "maxajans.com",
+          "devtop.io",
+          "innowise.com",
+          "somosmada.com",
+          "witrey.com",
+          "aitordominguez.com",
+          "wavect.io"
+        ],
+        "factual_errors": "None observed (/desarrollo-web blocked in robots.txt)"
+      }
+    ]
+  },
+  "offsite_entity": {
+    "entity_matrix": [
+      {
+        "platform": "Instagram (sameAs / llms.txt)",
+        "url": "https://www.instagram.com/oito.vee/",
+        "links_to_site": "unverified",
+        "name_match": "split (oito.vee vs oitove)",
+        "facts_status": "not_indexed",
+        "notes": "Declared in src/lib/seo.ts sameAs and public/llms.txt; 0 results in WebSearch."
+      },
+      {
+        "platform": "Instagram (LabFooter.tsx:14)",
+        "url": "https://instagram.com/oitove",
+        "links_to_site": "unverified",
+        "name_match": "mismatch",
+        "facts_status": "contradiction",
+        "notes": "rediseno-v5 footer links to /oitove while JSON-LD sameAs and llms.txt use /oito.vee/."
+      },
+      {
+        "platform": "LinkedIn",
+        "url": null,
+        "links_to_site": false,
+        "name_match": "missing",
+        "facts_status": "missing",
+        "notes": "No indexed company or founder profile; omitted from sameAs."
+      },
+      {
+        "platform": "GitHub",
+        "url": null,
+        "links_to_site": false,
+        "name_match": "missing",
+        "facts_status": "missing",
+        "notes": "No indexed organization/repo presence; omitted from sameAs."
+      },
+      {
+        "platform": "YouTube",
+        "url": null,
+        "links_to_site": false,
+        "name_match": "missing",
+        "facts_status": "missing",
+        "notes": "No indexed channel; highest-correlation off-site AI citation surface missing."
+      },
+      {
+        "platform": "Google Business Profile (GBP)",
+        "url": null,
+        "links_to_site": false,
+        "name_match": "unverified",
+        "facts_status": "missing_in_search",
+        "notes": "seo.ts comment mentions private GBP SAB in Caracas, VE; not surfaced in WebSearch."
+      },
+      {
+        "platform": "Directories / Knowledge Bases",
+        "url": null,
+        "links_to_site": false,
+        "name_match": "missing",
+        "facts_status": "missing",
+        "notes": "No Clutch, InfoGuia, Crunchbase, Wikidata, or Wikipedia entries found."
+      }
+    ],
+    "fact_contradictions": [
+      "Instagram handle mismatch: src/lib/seo.ts and public/llms.txt use https://www.instagram.com/oito.vee/, while src/components/v2-lab/LabFooter.tsx uses https://instagram.com/oitove.",
+      "FAQPage JSON-LD in src/lib/seo.ts serializes old FAQS (6 questions referencing removed case studies) instead of FAQ_ITEMS (5 questions) rendered on rediseno-v5 Home.",
+      "oito recap cadence & claim contradiction in rediseno-v5: LabNewsletter.tsx says 'Newsletter semanal' and 'Más de 640 lectores' (hardcoded initial state), LabFooter.tsx foot-9 says 'Dos entregas al mes', and RecapCover.tsx claims 'El diario #1 de IA en Venezuela'."
+    ]
+  },
+  "top_5_recommendations": [
+    {
+      "rank": 1,
+      "title": "Render all 4 LabSolutions items and all FAQ answers in SSR DOM",
+      "effort": "1-2 hours",
+      "surface": "Codebase/CMS"
+    },
+    {
+      "rank": 2,
+      "title": "Unblock /desarrollo-web in src/app/robots.ts, add OAI-SearchBot & Claude-SearchBot, and add /desarrollo-web + /links to src/app/sitemap.ts",
+      "effort": "20 minutes",
+      "surface": "Codebase/CMS"
+    },
+    {
+      "rank": 3,
+      "title": "Sync FAQPage JSON-LD with FAQ_ITEMS, unify Instagram handle (oito.vee vs oitove), and remove unsubstantiated #1/cadence contradictions",
+      "effort": "30 minutes",
+      "surface": "Codebase/CMS"
+    },
+    {
+      "rank": 4,
+      "title": "Create & index LinkedIn, GitHub, YouTube, GBP, and Venezuelan business directories with canonical https://oitove.com links and update sameAs",
+      "effort": "3-5 hours",
+      "surface": "Off-Site Accounts"
+    },
+    {
+      "rank": 5,
+      "title": "Retain concrete case-study outcomes on Home and add 100-150 word direct-answer blocks under question-based headings (+ refresh public/llms.txt)",
+      "effort": "2-3 hours",
+      "surface": "Codebase/CMS"
+    }
+  ]
+}

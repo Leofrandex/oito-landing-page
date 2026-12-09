@@ -1,0 +1,109 @@
+﻿{
+  "url": "https://oitove.com/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "oito | Automatizaci\u00f3n con IA para pymes en Venezuela",
+    "title_length": 52,
+    "title_count": 1,
+    "meta_description": "Automatizamos lo repetitivo de tu negocio (prospecci\u00f3n, CRM, soporte, reportes) con IA. Pymes en Venezuela, remoto y en espa\u00f1ol. Escr\u00edbenos por WhatsApp.",
+    "meta_description_length": 153,
+    "h1": [
+      "o i t o lo hace por ti Automatizaci\u00f3n con IA para negocios en Venezuela"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "https://oitove.com",
+    "canonical_status": "self",
+    "canonical_note": "differs from the page URL only by a trailing slash, treated as self-referencing",
+    "meta_robots": "robots: index, follow",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "es",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 0,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 22,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 19,
+      "query_params": []
+    },
+    "html_bytes": 238367,
+    "dom": {
+      "nodes": 972,
+      "max_depth": 15,
+      "max_children": 60,
+      "widest_element": "body"
+    },
+    "open_graph": {
+      "og:title": "oito | Automatizaci\u00f3n con IA para pymes en Venezuela",
+      "og:description": "Automatizamos lo repetitivo de tu negocio con IA. Pymes en Venezuela, remoto y en espa\u00f1ol.",
+      "og:url": "https://oitove.com",
+      "og:site_name": "oito",
+      "og:locale": "es_VE",
+      "og:image": "https://oitove.com/opengraph-image.png?opengraph-image.f0fd7599.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:alt": "oito, lo hace por ti: automatizaci\u00f3n con IA para tu negocio",
+      "og:type": "website"
+    },
+    "jsonld_blocks": 1,
+    "jsonld_invalid": 0,
+    "word_count": 1310,
+    "words_measured": true,
+    "title_relevance": 1.0,
+    "description_relevance": 1.0
+  },
+  "findings": [],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Low": 0,
+    "total": 0,
+    "checks_run": 45
+  }
+}

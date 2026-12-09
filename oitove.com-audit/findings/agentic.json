@@ -1,0 +1,154 @@
+{
+  "category": "AI Search Readiness",
+  "sub_discipline": "Agent Readiness (seo-agentic)",
+  "domain": "oitove.com",
+  "audit_date": "2026-12-09",
+  "targets": {
+    "live": "https://oitove.com/",
+    "live_secondary": ["https://oitove.com/links", "https://oitove.com/desarrollo-web"],
+    "predeploy_branch": "rediseno-v5"
+  },
+  "lighthouse_agentic": {
+    "status": "N/A",
+    "mobile": "N/A",
+    "desktop": "N/A",
+    "lighthouse_version_ref": "13.5.0",
+    "reason": "PSI v5 returned HTTP 429 daily quota exceeded (no Google API key configured); local Lighthouse CLI did not complete.",
+    "expected_counted_audits_note": "agentic_check.py deterministically flags llms-txt as fail (0 Markdown links) and ard-schema as N/A."
+  },
+  "agent_ux": {
+    "score": null,
+    "score_status": "unavailable",
+    "reason": "Chromium runtime accessibility-tree check timed out / Playwright profile locked.",
+    "html_only_fallback_live_home": {
+      "words_without_js": 1321,
+      "real_buttons": 1,
+      "real_anchors": 24,
+      "div_onclick_widgets": 0,
+      "semantic_landmarks": 24,
+      "inputs_without_label": 0,
+      "inputs_without_aria": 3,
+      "native_details_faq": 6
+    }
+  },
+  "access_policy": {
+    "training": "Allowed on / and /links; disallowed on /design-system and /desarrollo-web (GPTBot, ClaudeBot, Google-Extended in named group; Applebot-Extended, CCBot via *).",
+    "search": "Allowed on / and /links; disallowed on /design-system and /desarrollo-web (PerplexityBot in named group; OAI-SearchBot, Claude-SearchBot via *).",
+    "user_triggered": "Claude-User honours robots.txt (allowed on /, disallowed on /design-system and /desarrollo-web); ChatGPT-User ('may not apply'), Perplexity-User ('generally ignores'), and Google-Agent ('generally ignores') fall through to *.",
+    "content_signal_present": false,
+    "waf_ua_matrix": "Not tested (--ua-matrix not authorized)"
+  },
+  "discovery": {
+    "llms_txt": {
+      "status": 200,
+      "bytes": 1364,
+      "lighthouse": "fail",
+      "errors": ["contains no Markdown links"],
+      "format_note_counts": {
+        "empty-section": 3,
+        "item-without-link": 8,
+        "malformed-link": 2,
+        "no-link-list": 1
+      }
+    },
+    "markdown_delivery": {
+      "accept_text_markdown_supported": false,
+      "vary_accept": false,
+      "md_sibling_status": 404
+    },
+    "well_known": {
+      "ai_catalog_json": 404,
+      "api_catalog": 404,
+      "oauth_protected_resource": 404,
+      "oauth_authorization_server": 404,
+      "agent_card_json": 404,
+      "ucp": 404
+    },
+    "http_404_clean": true,
+    "webmcp": {
+      "registerTool_call_sites": 0,
+      "document_modelContext": false,
+      "navigator_modelContext": false,
+      "forms_live_home": 0,
+      "forms_live_links": 1,
+      "forms_annotated": 0
+    }
+  },
+  "standards_status": {
+    "facts_checked_on": "2026-09-23",
+    "stale_over_60_days": true,
+    "items": [
+      { "name": "llms.txt", "status": "Community proposal (llmstxt.org v2); ignored by Google Search", "checked": "2026-09-23" },
+      { "name": "Content-Signal", "status": "Cloudflare CC0 policy (2025-09-24); IETF draft expired 2026-04-04; ignored by Google", "checked": "2026-09-23" },
+      { "name": "WebMCP", "status": "W3C Community Group draft (Chrome OT M149-M156; WebKit opposes, Mozilla neutral)", "checked": "2026-09-23" },
+      { "name": "ai-catalog.json (ARD 1.0)", "status": "Community spec (ards-project/ard-spec)", "checked": "2026-09-23" },
+      { "name": "Web Bot Auth", "status": "IETF draft-ietf-webbotauth-httpsig-protocol-00 (2026-09-01)", "checked": "2026-09-23" },
+      { "name": "MCP Server Card", "status": "Open unmerged proposal SEP-2127 (2026-09-12)", "checked": "2026-09-23" }
+    ]
+  },
+  "findings": [
+    {
+      "title": "Pre-deploy robots.ts blocks /desarrollo-web despite indexable page promotion in rediseno-v5",
+      "severity": "Critical",
+      "description": "src/app/robots.ts (lines 9, 14) still sets Disallow: ['/design-system', '/desarrollo-web'], blocking GPTBot, ClaudeBot, PerplexityBot, Google-Extended, OAI-SearchBot, and Claude-SearchBot from crawling /desarrollo-web even though src/app/desarrollo-web/page.tsx sets robots index:true and LabNavigation, LabSolutions, LabFooter, and LinksClient link to it. Live /desarrollo-web currently redirects to /.",
+      "recommendation": "Remove '/desarrollo-web' from disallow in src/app/robots.ts before deploying rediseno-v5, replace legacy Claude-Web with Claude-SearchBot/Claude-User, and add /desarrollo-web + /links to src/app/sitemap.ts (and optionally disallow /preview-v2).",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Run agentic_check.py https://oitove.com/desarrollo-web --json post-deploy and confirm robots-ai-groups passes with /desarrollo-web allowed."
+    },
+    {
+      "title": "rediseno-v5 faq-2 and show-1 unmount answers and inactive solution panels from SSR DOM and accessibility tree",
+      "severity": "High",
+      "description": "Unlike live Home's native <details> FAQ (src/components/Faq.tsx), rediseno-v5 conditionally renders FAQ answers via AnimatePresence in LabFaq.tsx (lines 141-153, hiding 4/5 answers) and DesarrolloWebClient.tsx (lines 416-428, hiding 3/4 answers), while LabSolutions.tsx show-1 (lines 280-290) unmounts 3/4 solutions including the /desarrollo-web link and omits role='tablist'/'tab'/aria-selected. Furthermore, src/lib/seo.ts still serializes old 6 FAQS instead of FAQ_ITEMS.",
+      "recommendation": "Render all FAQ answers and solution panels in SSR HTML (native <details>/<summary> or hidden disclosure panels), add ARIA tablist/tab/tabpanel semantics to show-1, remove duplicate icon toggle buttons in LabFaq.tsx:130-138, and sync buildJsonLd() with FAQ_ITEMS.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "Inspect curl SSR HTML and browser accessibility tree on / and /desarrollo-web to confirm all FAQ answers and all 4 solutions are present without interaction."
+    },
+    {
+      "title": "Live and repo /llms.txt fails Lighthouse llms-txt check due to zero Markdown links",
+      "severity": "Medium",
+      "description": "https://oitove.com/llms.txt (public/llms.txt, 1,364 bytes) returns HTTP 200 but fails agentic_check.py's Lighthouse llms-txt rule ('contains no Markdown links') and triggers 14 llmstxt.org format_notes (2 malformed bare-URL links, 3 empty H2 sections, 8 unlinked bullets, 1 no-link-list) plus stale 'landing única' text.",
+      "recommendation": "Update public/llms.txt using oitove.com-audit/fixes/03-robots-and-llms.txt Part 2 (H1, blockquote summary, prose with email, and H2 sections with valid [name](url) links) after confirming the canonical Instagram handle (oito.vee vs oitove).",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Run agentic_check.py https://oitove.com/ --json and verify llms-txt status is pass with 0 format_notes."
+    },
+    {
+      "title": "oito recap forms omit HTML name attributes (and LabNewsletter lacks label/autoComplete/alert role)",
+      "severity": "Medium",
+      "description": "LinksClient.tsx (lines 85-144) binds <label htmlFor> properly on 4 controls but omits name attributes on all inputs/selects (confirmed live: agentic_fix.py webmcp https://oitove.com/links --json returned tools: []). LabNewsletter.tsx (lines 161-179) also omits name, autoComplete='email', visible/sr-only <label>, and role='alert' on validation errors.",
+      "recommendation": "Add name attributes (nombre, correo, empresa, interes) to every form control, add autoComplete='email' and role='alert'/aria-describedby to LabNewsletter.tsx, and keep external WhatsApp CTAs paired with an accessible on-site contact/email fallback.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Run agentic_fix.py webmcp https://oitove.com/links --json and confirm all 4 form fields are extracted into inputSchema."
+    },
+    {
+      "title": "nav-4 dock tooltips are hover-only and SiteChrome #contenido wraps navigation (skip-link broken)",
+      "severity": "Medium",
+      "description": "In LabNavigation.tsx (nav-4) and lab.module.css (lines 221-299), .nav4Tooltip only appears on :hover (invisible on keyboard focus and screenshot-only views) and lacks aria-hidden='true'. On 961-1260px viewports the fixed left dock can overlap container content. In SiteChrome.tsx (lines 18-23), <div id='contenido'> wraps LabNavigation, so layout.tsx's 'Saltar al contenido' link fails to skip navigation.",
+      "recommendation": "Reveal .nav4Tooltip on :focus-visible with aria-hidden='true' on the duplicate label, reserve left padding at 961-1260px viewports, and move id='contenido' target below LabNavigation.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Tab from top of page -> activate 'Saltar al contenido' -> verify focus lands on hero/main after nav-4, and Tab through dock items shows tooltips."
+    },
+    {
+      "title": "Live /links page has only 90 words without JS (server-rendered: warn)",
+      "severity": "Low",
+      "description": "agentic_check.py https://oitove.com/links --json flagged server-rendered as warn (90 words without JS < 200-word heuristic), though the newsletter form and nav links are present in SSR HTML.",
+      "recommendation": "Add concise server-rendered descriptive copy about oito recap cadence/topics and contact options on /links if the route is intended for standalone discovery.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Re-run agentic_check.py https://oitove.com/links --json and verify server-rendered passes (>= 200 words)."
+    },
+    {
+      "title": "Optional opportunities: Content-Signal, Markdown delivery, and WebMCP (draft/proposal specs)",
+      "severity": "Info",
+      "description": "Content-Signal headers/directives, Accept: text/markdown negotiation (Vary: Accept), and WebMCP imperative/declarative tools are absent on live and rediseno-v5. None affect Google Search ranking; WebMCP is a W3C CG draft (checked 2026-09-23) and Content-Signal's IETF draft expired 2026-04-04.",
+      "recommendation": "Optional: add Content-Signal to every robots.txt group once training policy (ai-train=yes vs no) is confirmed by the owner (drafted in fixes/03-robots-and-llms.txt). Defer WebMCP until form name attributes are added and mark newsletter/lead tools consequentialHint: true.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Re-run agentic_check.py https://oitove.com/ --json to verify Content-Signal parsing and group coverage."
+    }
+  ]
+}

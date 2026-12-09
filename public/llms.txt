@@ -1,24 +1,28 @@
 # oito
 
-> Estudio de automatización e IA para pymes en Venezuela. Automatizamos lo repetitivo de tu negocio (prospección, CRM, soporte, reportes) para que tú te enfoques en crecer. Lema: "oito lo hace por ti".
+> Partner tecnológico de automatización con Inteligencia Artificial, agentes y software a medida para empresas en Venezuela.
 
-Sitio: https://oitove.com (landing única, en español).
+Operamos en español de forma remota desde Venezuela (Caracas). Integramos soluciones prácticas con las herramientas actuales de cada empresa (WhatsApp, CRM, hojas de cálculo, flujos en n8n/Make, aplicaciones web con Next.js). Contacto por correo: info@oitove.com.
 
-## Servicios
+## Páginas principales
 
-- Automatización de procesos con IA: calificación y enrutamiento de leads, secuencias de venta personalizadas, prospección outbound B2B, soporte 24/7, CRM al día, control de stock, cobranza, reportes, reseñas y extracción de datos de documentos.
-- Metodología en 3 pasos: contacto y auditoría, construcción e implementación, monitoreo y mejora.
-- También construye páginas web y software a medida cuando un proyecto lo necesita.
+- [Inicio](https://oitove.com/): Propuesta principal, soluciones de IA y automatización, metodología en 3 pasos, newsletter semanal oito recap y preguntas frecuentes.
+- [Desarrollo de páginas web](https://oitove.com/desarrollo-web): Landing pages, sitios corporativos y web apps a medida con Next.js en Venezuela, optimizados para SEO y conversión por WhatsApp.
+- [Agentes de IA para WhatsApp](https://oitove.com/agentes-ia-whatsapp): Asistentes de ventas y atención en la API oficial de WhatsApp, entrenados con el catálogo de la empresa, con derivación a humano, tasa BCV y lectura de comprobantes de Pago Móvil.
+- [Automatización de procesos](https://oitove.com/automatizacion-procesos): Flujos con n8n e IA para cotizaciones, cobranza, CRM y reportes, sin cambiar las herramientas que la empresa ya usa.
+- [Blog](https://oitove.com/blog): Guías prácticas de IA y automatización para pymes en Venezuela.
 
-## Casos (anonimizados por sector)
+## Guías destacadas
 
-- Ciberseguridad: flujo en n8n que lee mensajes y adjuntos, califica leads con IA, los deduplica en el CRM y los reparte al equipo.
-- Logística B2B: agentes de IA con RAG que generan correos de venta personalizados desde el CRM.
-- Ciberseguridad: prospección outbound con investigación por agentes de IA y scoring de 0 a 100.
-- Distribución farmacéutica: app móvil + panel web para el equipo de ventas en campo (GPS, offline, verificación de visitas).
+- [Guía de IA y automatización para pymes en Venezuela](https://oitove.com/blog/guia-ia-pymes-venezuela)
+- [Cuánto cuesta automatizar con IA o un agente de WhatsApp](https://oitove.com/blog/cuanto-cuesta-automatizar-ia-whatsapp)
+- [WhatsApp, Pago Móvil y tasa BCV automatizados](https://oitove.com/blog/automatizar-whatsapp-pago-movil-bcv)
 
-## Contacto
+## Canales de contacto
 
-- WhatsApp: https://wa.me/584241344659 (canal único)
-- Email: info@oitove.com
-- Instagram: https://www.instagram.com/oito.vee/
+- [WhatsApp directo](https://wa.me/584241344659): Canal principal de atención y diagnóstico inicial.
+- [Hub de enlaces y oito recap](https://oitove.com/links): Suscripción al newsletter semanal de IA y accesos directos de contacto.
+
+## Optional
+
+- [Instagram oficial](https://www.instagram.com/oito.ve/): Perfil oficial de oito en Instagram (@oito.ve).

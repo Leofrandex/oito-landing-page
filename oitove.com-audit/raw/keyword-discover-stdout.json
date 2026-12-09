@@ -1,0 +1,783 @@
+﻿{
+  "data_source": "unmeasured_discovery",
+  "note": "Free discovery (on-site n-grams + optional autocomplete). Search volume and difficulty are unmeasured; connect GSC, DataForSEO, or Ahrefs for measured metrics.",
+  "autocomplete_status": "disabled",
+  "keywords": [
+    {
+      "keyword": "con ia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 8.75,
+      "cluster": "ia",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "en venezuela",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 8.75,
+      "cluster": "venezuela",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "con ia para",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "para",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "ia para",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.88,
+      "cluster": "para",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "pymes en venezuela",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.47,
+      "cluster": "venezuela",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "pymes en",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.62,
+      "cluster": "pymes",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "automatizaci\u00f3n con ia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "ia",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "ia para pymes",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "pymes",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "para pymes en",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "pymes",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "automatizaci\u00f3n con",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "con",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "para pymes",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "pymes",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "hace por tiautomatizaci\u00f3n",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.59,
+      "cluster": "tiautomatizaci\u00f3n",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "ia para negocios",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.59,
+      "cluster": "para",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "negocios en venezuela",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.59,
+      "cluster": "venezuela",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "oitolo hace por",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.59,
+      "cluster": "por",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "para negocios en",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.59,
+      "cluster": "para",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "por tiautomatizaci\u00f3n con",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.59,
+      "cluster": "tiautomatizaci\u00f3n",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "tiautomatizaci\u00f3n con ia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.59,
+      "cluster": "tiautomatizaci\u00f3n",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "hace por",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "por",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "negocios en",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "negocios",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "oitolo hace",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "oitolo",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "para negocios",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "para",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "por tiautomatizaci\u00f3n",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "tiautomatizaci\u00f3n",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "tiautomatizaci\u00f3n con",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "tiautomatizaci\u00f3n",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "automatizamos lo repetitivo",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "repetitivo",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "de tu negocio",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "tu",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "escr\u00edbenos por whatsapp",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "whatsapp",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "lo repetitivo de",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "repetitivo",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "remoto en espa\u00f1ol",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "remoto",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "repetitivo de tu",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "tu",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "reportes con ia",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "reportes",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "tu negocio prospecci\u00f3n",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "tu",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "automatizamos lo",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "lo",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "de tu",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "tu",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "en espa\u00f1ol",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "espa\u00f1ol",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "escr\u00edbenos por",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "por",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "lo repetitivo",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "repetitivo",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "negocio prospecci\u00f3n",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "prospecci\u00f3n",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "por whatsapp",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "whatsapp",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "remoto en",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "remoto",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "repetitivo de",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "repetitivo",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "reportes con",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "reportes",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "keyword": "tu negocio",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "tu",
+      "urls": [
+        "https://oitove.com/"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "How does automatizaci\u00f3n con ia work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "How does con ia para work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "How does con ia work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "How does en venezuela work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "How does ia para pymes work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "How does ia para work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "How does pymes en venezuela work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "How does pymes en work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "What is automatizaci\u00f3n con ia?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "What is con ia para?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "What is con ia?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "What is en venezuela?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "What is ia para pymes?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "What is ia para?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "What is pymes en venezuela?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    },
+    {
+      "question": "What is pymes en?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://oitove.com/"
+      ]
+    }
+  ],
+  "cannibalization_candidates": []
+}

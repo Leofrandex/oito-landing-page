@@ -1,0 +1,136 @@
+{
+  "target": "https://oitove.com/",
+  "domain": "oitove.com",
+  "audit_date": "2026-12-09",
+  "tier": 0,
+  "tier_description": "Basic (Common Crawl + Verify only)",
+  "health_score": "INSUFFICIENT DATA",
+  "health_score_numeric": null,
+  "factors_scored": 0,
+  "total_factors": 7,
+  "validation_status": "PASS",
+  "status": "complete",
+  "supplementary": {
+    "backlinks": {
+      "tier": 0,
+      "health_score": null,
+      "health_score_label": "INSUFFICIENT DATA",
+      "factors_scored": 0,
+      "total_factors": 7,
+      "sources_available": [
+        "commoncrawl (timed out)",
+        "verify_crawler",
+        "domain_history",
+        "parsed_html",
+        "crt_sh"
+      ],
+      "sources_missing": [
+        "moz",
+        "bing",
+        "keywordseverywhere",
+        "dataforseo"
+      ],
+      "common_crawl": {
+        "status": "timeout",
+        "release": "cc-main-2026-sep-oct-nov",
+        "confidence": 0.5,
+        "in_crawl": null,
+        "in_rankings": null,
+        "pagerank": null,
+        "pagerank_rank": null,
+        "harmonic_centrality": null,
+        "harmonic_centrality_rank": null,
+        "note": "Streaming 2.68 GB domain-ranks.txt.gz exceeded >10 min budget; CC CDX endpoints (CC-MAIN-2026-47, CC-MAIN-2026-39) returned HTTP 504."
+      },
+      "domain_history": {
+        "created": "2026-02-20",
+        "updated": "2026-02-20",
+        "expires": "2027-02-20",
+        "registrar": "Squarespace Domains LLC",
+        "years_registered": 0.8,
+        "whois_source": "fallback",
+        "confidence": 0.95
+      },
+      "verified_links": [
+        {
+          "source_url": "https://www.instagram.com/oito.vee/",
+          "target_url": "https://oitove.com/",
+          "status": "unverifiable_js",
+          "http_status": 200,
+          "page_nofollow": false,
+          "redirect_url": null
+        }
+      ],
+      "homepage_outbound_links": {
+        "total_external_links": 11,
+        "unique_external_domains": 2,
+        "domains": [
+          "wa.me",
+          "www.instagram.com"
+        ],
+        "rel_pattern": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      "subdomains_ct_logs": [
+        "demos.oitove.com",
+        "inst.oitove.com",
+        "n8n.oitove.com",
+        "oitove.com",
+        "www.oitove.com"
+      ],
+      "external_search_discovery": {
+        "status": "blocked_or_unavailable",
+        "notes": "Firecrawl blocked without API key on VPN/proxy IP; DuckDuckGo/Brave returned CAPTCHA/429; Bing raw HTML returned generic non-matching SERP; Playwright MCP locked by active browser session."
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "backlinks-insufficient-data",
+      "title": "Backlink Health Score: INSUFFICIENT DATA (0/7 factors scored)",
+      "severity": "Medium",
+      "source": "not-assessed",
+      "confidence": null,
+      "summary": "Tier 0 only (Moz API, Bing Webmaster, Keywords Everywhere, and DataForSEO are not configured). Referring domain count, DA/PA/DR, anchor text distribution, toxic link ratio, link velocity, follow/nofollow ratio, and geographic relevance are Not Assessed.",
+      "recommendation": "Configure free Moz API (MOZ_API_KEY) and Bing Webmaster API (BING_WEBMASTER_API_KEY) via /seo backlinks setup, or install DataForSEO extension for full profile scoring."
+    },
+    {
+      "id": "backlinks-cc-timeout",
+      "title": "Common Crawl web graph download exceeded timeout budget",
+      "severity": "Low",
+      "source": "commoncrawl",
+      "confidence": 0.5,
+      "summary": "Common Crawl graph lookup for release cc-main-2026-sep-oct-nov timed out after >10 minutes streaming the 2.68 GB domain-ranks file, and CC CDX endpoints (CC-MAIN-2026-47, CC-MAIN-2026-39) returned HTTP 504 Gateway Time-out. Domain-level PageRank and harmonic centrality remain unmeasured.",
+      "recommendation": "Re-run commoncrawl_graph.py oitove.com --json in a standalone session or configure Moz/Keywords Everywhere API for fast domain authority and referring-domain counts."
+    },
+    {
+      "id": "backlinks-young-domain",
+      "title": "Young domain age (0.8 years, registered 2026-02-20) limits organic link accrual",
+      "severity": "Medium",
+      "source": "domain_history",
+      "confidence": 0.95,
+      "summary": "WHOIS fallback shows oitove.com was registered on 2026-02-20 (Squarespace Domains LLC). Combined with a single-page sitemap (1 URL), the domain has a very narrow linkable asset surface.",
+      "recommendation": "Publish linkable assets (detailed case studies, Venezuela B2B automation benchmarks, open n8n/AI workflow templates) and pursue local/industry citations."
+    },
+    {
+      "id": "backlinks-narrow-entity-footprint",
+      "title": "Minimal external entity footprint in sameAs and outbound links",
+      "severity": "Medium",
+      "source": "parsed_html",
+      "confidence": 0.95,
+      "summary": "Homepage schema (ProfessionalService) declares only one sameAs profile (https://www.instagram.com/oito.vee/). Outbound links consist solely of 10 WhatsApp CTA links (wa.me/584241344659) and 1 Instagram profile link (all rel='noopener noreferrer').",
+      "recommendation": "Establish verified profiles on LinkedIn, Google Business Profile (Caracas, VE), GitHub, and YouTube, link to them from the footer, and add them to schema sameAs."
+    },
+    {
+      "id": "backlinks-social-profile-unverifiable-js",
+      "title": "Instagram profile backlink unverifiable via raw HTTP GET",
+      "severity": "Low",
+      "source": "verify_crawler",
+      "confidence": 0.95,
+      "summary": "verify_backlinks.py checked https://www.instagram.com/oito.vee/ (HTTP 200) and returned status 'unverifiable_js' because Instagram is JS-rendered.",
+      "recommendation": "Verify manually that https://oitove.com/ is linked in the @oito.vee Instagram bio."
+    }
+  ]
+}

@@ -88,7 +88,8 @@ Del mismo brainstorm: el hero deja UNA sola mención de "automatización" (la l�
 - Detalle: [inventario-produccion.md](inventario-produccion.md).
 
 ## Navegación del dock — ✅ FIJADO (2026-12-09)
-- El dock aparece en todas las páginas, así que no es solo navegación de la home. "Soluciones" abre un **submenú** con "Todas las soluciones" (`/#soluciones`) y las 4 soluciones (misma lista que la columna Soluciones del footer, `FOOTER_COLUMNS[0]`). Ninguna página de servicio va como ícono suelto.
+- **El dock navega entre páginas, no entre secciones de la home** (el sitio es multipágina y el dock está en todas). Contiene: **Soluciones · Blog · oito recap · WhatsApp**. Metodología y FAQ salen del dock (se llega por scroll y por el footer).
+- **Soluciones:** con hover o foco de teclado abre un **mini dock** de íconos con las 4 soluciones (`FOOTER_COLUMNS[0]`). El clic lleva a `/#soluciones`. En táctil, el primer toque abre el mini dock, con etiquetas visibles y "Todas las soluciones".
 - El enlace de cada tarjeta en Soluciones es un **botón** (`btnGhostPill`).
 - **Software a medida tendrá página propia**, pero antes se rediseña la plantilla `ServicePage` en una sesión aparte (el usuario trae referencias). Mientras tanto apunta a `/#soluciones`.
 - **Idea en evaluación:** "oito learning hub" que reúna el blog y el archivo del newsletter. Pendiente de brainstorming. Las URLs del blog conviene decidirlas antes del primer deploy.

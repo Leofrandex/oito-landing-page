@@ -1,35 +1,44 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { m as motion } from 'framer-motion'; // m + LazyMotion (SiteChrome)
-import { Layers, Workflow, Users, HelpCircle, MessageCircle, Mail } from 'lucide-react';
-import { FOOTER_COLUMNS, NAV_LINKS, OITO_WHATSAPP } from './oitoV2Data';
+import { Layers, Bot, Workflow, AppWindow, Laptop, BookOpen, MessageCircle, Mail, LayoutGrid } from 'lucide-react';
+import { FOOTER_COLUMNS, OITO_WHATSAPP } from './oitoV2Data';
 import styles from './lab.module.css';
 
-function getIcon(icon: (typeof NAV_LINKS)[number]['icon']) {
-  switch (icon) {
-    case 'workflow':
-      return <Workflow size={18} strokeWidth={1.5} />;
-    case 'users':
-      return <Users size={18} strokeWidth={1.5} />;
-    case 'help':
-      return <HelpCircle size={18} strokeWidth={1.5} />;
-  }
-}
+/* El dock navega entre páginas (decisión 2026-12-09). Soluciones: hover/foco abre el mini dock
+ * con las páginas de servicio; clic lleva a la sección de la home. En táctil el primer toque abre. */
+const SOLUTION_ICONS: Record<string, ComponentType<{ size?: number; strokeWidth?: number }>> = {
+  '/agentes-ia-whatsapp': Bot,
+  '/automatizacion-procesos': Workflow,
+  '/desarrollo-web': Laptop,
+};
+
+const spring = { type: 'spring', stiffness: 420, damping: 24 } as const;
 
 export default function LabNavigation({ basePath = '' }: { basePath?: string }) {
   const resolveHref = (href: string) => (basePath && href.startsWith('#') ? `${basePath}${href}` : href);
   const [open, setOpen] = useState(false);
+  const linkRef = useRef<HTMLAnchorElement>(null);
   const groupRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
 
-  // Cierra el submenú con Escape (devuelve el foco al botón) o al tocar fuera.
+  const show = () => {
+    window.clearTimeout(closeTimer.current);
+    setOpen(true);
+  };
+  // Pequeño margen para cruzar el hueco entre el dock y el mini dock sin que se cierre.
+  const hideSoon = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setOpen(false), 180);
+  };
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       setOpen(false);
-      buttonRef.current?.focus();
+      linkRef.current?.focus();
     };
     const onPointer = (e: PointerEvent) => {
       if (!groupRef.current?.contains(e.target as Node)) setOpen(false);
@@ -52,54 +61,70 @@ export default function LabNavigation({ basePath = '' }: { basePath?: string }) 
         <div
           ref={groupRef}
           className={styles.nav4Group}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && show()}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && hideSoon()}
+          onFocus={show}
           onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
           }}
         >
-          <motion.button
-            ref={buttonRef}
-            type="button"
+          <motion.a
+            ref={linkRef}
+            href={resolveHref('#soluciones')}
             whileHover={{ scale: 1.16 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+            transition={spring}
             className={styles.nav4DockItem}
             aria-label="Soluciones"
             aria-expanded={open}
             aria-controls="dock-soluciones"
-            onClick={() => setOpen((o) => !o)}
+            onClick={(e) => {
+              // Táctil: sin hover, el primer toque abre el mini dock.
+              if (!open && window.matchMedia('(hover: none)').matches) {
+                e.preventDefault();
+                setOpen(true);
+              } else {
+                setOpen(false);
+              }
+            }}
           >
             <Layers size={18} strokeWidth={1.5} />
             {!open && <span className={styles.nav4Tooltip}>Soluciones</span>}
-          </motion.button>
+          </motion.a>
+
           {open && (
-            <div id="dock-soluciones" className={styles.nav4Submenu}>
-              <a href={resolveHref('#soluciones')} className={styles.nav4SubmenuAll} onClick={() => setOpen(false)}>
-                Todas las soluciones
+            <div id="dock-soluciones" className={styles.nav4MiniDock}>
+              <a href={resolveHref('#soluciones')} className={`${styles.nav4DockItem} ${styles.nav4MiniAll}`} onClick={() => setOpen(false)}>
+                <LayoutGrid size={18} strokeWidth={1.5} />
+                <span className={styles.nav4Tooltip}>Todas las soluciones</span>
               </a>
-              {FOOTER_COLUMNS[0].links.map((link) => (
-                <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-                  {link.label}
-                </a>
-              ))}
+              {FOOTER_COLUMNS[0].links.map((link) => {
+                const Icon = SOLUTION_ICONS[link.href] ?? AppWindow;
+                return (
+                  <motion.a
+                    key={link.label}
+                    href={link.href}
+                    whileHover={{ scale: 1.12 }}
+                    transition={spring}
+                    className={styles.nav4DockItem}
+                    onClick={() => setOpen(false)}
+                  >
+                    <Icon size={18} strokeWidth={1.5} />
+                    <span className={styles.nav4Tooltip}>{link.label}</span>
+                  </motion.a>
+                );
+              })}
             </div>
           )}
         </div>
-        {NAV_LINKS.map((item) => (
-          <motion.a
-            key={item.href}
-            href={resolveHref(item.href)}
-            whileHover={{ scale: 1.16 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            className={styles.nav4DockItem}
-            aria-label={item.label}
-          >
-            {getIcon(item.icon)}
-            <span className={styles.nav4Tooltip}>{item.label}</span>
-          </motion.a>
-        ))}
+
+        <motion.a href="/blog" whileHover={{ scale: 1.16 }} transition={spring} className={styles.nav4DockItem} aria-label="Blog">
+          <BookOpen size={18} strokeWidth={1.5} />
+          <span className={styles.nav4Tooltip}>Blog</span>
+        </motion.a>
         <motion.a
           href={resolveHref('#newsletter')}
           whileHover={{ scale: 1.16 }}
-          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+          transition={spring}
           className={styles.nav4DockItem}
           aria-label="oito recap"
         >
@@ -113,7 +138,7 @@ export default function LabNavigation({ basePath = '' }: { basePath?: string }) 
           target="_blank"
           rel="noopener noreferrer"
           whileHover={{ scale: 1.16 }}
-          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+          transition={spring}
           className={styles.nav4DockItem}
           style={{ background: 'rgba(9, 188, 138, 0.16)', borderColor: 'rgba(9, 188, 138, 0.4)', color: '#00ffaa' }}
           aria-label="WhatsApp directo"

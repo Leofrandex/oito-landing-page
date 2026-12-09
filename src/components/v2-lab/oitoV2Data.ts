@@ -56,15 +56,6 @@ export interface FaqItem {
 
 export const OITO_WHATSAPP = WHATSAPP_URL;
 
-export type NavIconName = 'workflow' | 'users' | 'help';
-
-/* "Soluciones" no está aquí: en el dock es un submenú con FOOTER_COLUMNS[0].links (ver LabNavigation). */
-export const NAV_LINKS: Array<{ href: string; label: string; icon: NavIconName }> = [
-  { href: '/#metodologia', label: 'Metodología', icon: 'workflow' },
-  // { href: '#nosotros', label: 'Nosotros', icon: 'users' }, // Oculto hasta tener material del equipo
-  { href: '#faq', label: 'FAQ', icon: 'help' },
-];
-
 export const SOCIAL_PROOF_ITEMS: SocialTechItem[] = [
   { name: 'OpenAI', category: 'IA & Agentes', tag: 'Modelos LLM' },
   { name: 'Claude', category: 'IA & Agentes', tag: 'Razonamiento' },

@@ -111,48 +111,34 @@
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-/* Submenú de Soluciones: sale a la derecha del dock (abajo, en móvil, hacia arriba). */
+/* Mini dock de Soluciones: columna al lado del dock (en móvil, sobre él). */
 .nav4Group {
   position: relative;
 }
 
-.nav4Submenu {
+.nav4MiniDock {
   position: absolute;
   left: calc(100% + 18px);
   top: -10px;
-  min-width: 210px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px;
-  border-radius: 16px;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 22px;
   background: rgba(0, 26, 28, 0.97);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
-.nav4Submenu a {
-  padding: 10px 12px;
-  border-radius: 10px;
-  color: #eafff6;
-  font-size: 0.88rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color 160ms ease, color 160ms ease;
+/* "Todas las soluciones" solo hace falta en táctil: con mouse, el clic en Soluciones ya lleva ahí. */
+.nav4MiniAll {
+  display: none;
 }
 
-.nav4Submenu a:hover {
-  background: rgba(9, 188, 138, 0.18);
-  color: #00ffaa;
-}
-
-.nav4Submenu .nav4SubmenuAll {
-  margin-bottom: 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px 10px 0 0;
-  color: #9fc9bd;
-  font-size: 0.78rem;
-  font-weight: 600;
+@media (hover: none) {
+  .nav4MiniAll {
+    display: flex;
+  }
 }
 
 .nav4DockItem:hover,
@@ -179,7 +165,8 @@
   transition: opacity 160ms ease, transform 160ms ease;
 }
 
-.nav4DockItem:hover .nav4Tooltip {
+.nav4DockItem:hover .nav4Tooltip,
+.nav4DockItem:focus-visible .nav4Tooltip {
   opacity: 1;
   transform: translateX(0);
 }
@@ -638,10 +625,12 @@
     gap: 6px;
     padding: 6px;
   }
-  .nav4Submenu {
+  .nav4MiniDock {
     left: -6px;
     top: auto;
     bottom: calc(100% + 16px);
+    padding: 6px;
+    gap: 6px;
   }
   /* Reserva el alto del dock fijo para que no tape el final del footer. */
   .labPage {
@@ -650,6 +639,13 @@
   /* Sin hover en táctil: el tooltip solo desbordaba el viewport. */
   .nav4Tooltip {
     display: none;
+  }
+  /* En el mini dock táctil la etiqueta queda siempre visible a la derecha del ícono. */
+  .nav4MiniDock .nav4Tooltip {
+    display: block;
+    opacity: 1;
+    transform: none;
+    left: 52px;
   }
   .nav4BrandCorner {
     left: 12px;

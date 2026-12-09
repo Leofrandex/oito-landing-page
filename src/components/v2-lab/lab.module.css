@@ -128,6 +128,7 @@
   background: rgba(0, 26, 28, 0.97);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  transform-origin: 0 32px; /* crece desde el ícono de Soluciones */
 }
 
 /* "Todas las soluciones" solo hace falta en táctil: con mouse, el clic en Soluciones ya lleva ahí. */
@@ -631,6 +632,7 @@
     bottom: calc(100% + 16px);
     padding: 6px;
     gap: 6px;
+    transform-origin: 28px 100%;
   }
   /* Reserva el alto del dock fijo para que no tape el final del footer. */
   .labPage {

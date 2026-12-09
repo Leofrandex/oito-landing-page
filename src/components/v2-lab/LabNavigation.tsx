@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ComponentType } from 'react';
-import { m as motion } from 'framer-motion'; // m + LazyMotion (SiteChrome)
+import { AnimatePresence, m as motion, useReducedMotion, type Variants } from 'framer-motion'; // m + LazyMotion (SiteChrome)
 import { Layers, Bot, Workflow, AppWindow, Laptop, BookOpen, MessageCircle, Mail, LayoutGrid } from 'lucide-react';
 import { FOOTER_COLUMNS, OITO_WHATSAPP } from './oitoV2Data';
 import styles from './lab.module.css';
@@ -16,9 +16,30 @@ const SOLUTION_ICONS: Record<string, ComponentType<{ size?: number; strokeWidth?
 
 const spring = { type: 'spring', stiffness: 420, damping: 24 } as const;
 
+// Entrada: el panel crece desde el ícono de Soluciones y los íconos aparecen en cascada.
+// Salida: más corta y en orden inverso. Con reduced-motion solo hay fundido.
+const miniDockVariants = (reduce: boolean): Variants => ({
+  hidden: {
+    opacity: 0,
+    scale: reduce ? 1 : 0.9,
+    transition: { duration: 0.14, ease: 'easeIn', staggerChildren: 0.02, staggerDirection: -1 },
+  },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { type: 'spring', stiffness: 520, damping: 34, staggerChildren: 0.035, delayChildren: 0.03 },
+  },
+});
+
+const miniItemVariants = (reduce: boolean): Variants => ({
+  hidden: { opacity: 0, scale: reduce ? 1 : 0.6, transition: { duration: 0.1 } },
+  visible: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 600, damping: 30 } },
+});
+
 export default function LabNavigation({ basePath = '' }: { basePath?: string }) {
   const resolveHref = (href: string) => (basePath && href.startsWith('#') ? `${basePath}${href}` : href);
   const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion() ?? false;
   const linkRef = useRef<HTMLAnchorElement>(null);
   const groupRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
@@ -91,20 +112,33 @@ export default function LabNavigation({ basePath = '' }: { basePath?: string }) 
             {!open && <span className={styles.nav4Tooltip}>Soluciones</span>}
           </motion.a>
 
+          <AnimatePresence>
           {open && (
-            <div id="dock-soluciones" className={styles.nav4MiniDock}>
-              <a href={resolveHref('#soluciones')} className={`${styles.nav4DockItem} ${styles.nav4MiniAll}`} onClick={() => setOpen(false)}>
+            <motion.div
+              id="dock-soluciones"
+              className={styles.nav4MiniDock}
+              variants={miniDockVariants(reduce)}
+              initial="hidden"
+              animate="visible"
+              exit="hidden"
+            >
+              <motion.a
+                href={resolveHref('#soluciones')}
+                variants={miniItemVariants(reduce)}
+                className={`${styles.nav4DockItem} ${styles.nav4MiniAll}`}
+                onClick={() => setOpen(false)}
+              >
                 <LayoutGrid size={18} strokeWidth={1.5} />
                 <span className={styles.nav4Tooltip}>Todas las soluciones</span>
-              </a>
+              </motion.a>
               {FOOTER_COLUMNS[0].links.map((link) => {
                 const Icon = SOLUTION_ICONS[link.href] ?? AppWindow;
                 return (
                   <motion.a
                     key={link.label}
                     href={link.href}
+                    variants={miniItemVariants(reduce)}
                     whileHover={{ scale: 1.12 }}
-                    transition={spring}
                     className={styles.nav4DockItem}
                     onClick={() => setOpen(false)}
                   >
@@ -113,8 +147,9 @@ export default function LabNavigation({ basePath = '' }: { basePath?: string }) 
                   </motion.a>
                 );
               })}
-            </div>
+            </motion.div>
           )}
+          </AnimatePresence>
         </div>
 
         <motion.a href="/blog" whileHover={{ scale: 1.16 }} transition={spring} className={styles.nav4DockItem} aria-label="Blog">

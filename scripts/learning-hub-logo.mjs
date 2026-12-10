@@ -1,5 +1,6 @@
 // Réplica en SVG de la propuesta NB 2: "oito learning hub" en una línea, con los puntos de las dos "i"
-// en mint y unidos por un arco fino. Texto trazado (Outfit 500 y una variante en Varela Round).
+// en mint y unidos por un arco fino. Texto trazado: "oito" en Varela Round; "learning hub" en Outfit 500
+// (o todo en Varela Round en la variante -varela).
 // Uso: npm i --no-save opentype.js@1 @fontsource/outfit @fontsource/varela-round
 //      node scripts/learning-hub-logo.mjs public/learning-hub/logos
 import fs from 'fs';
@@ -35,12 +36,20 @@ function subpathBoxes(p) {
   return boxes;
 }
 
+/** Altura de la "x" de una fuente a un tamaño dado. */
+const xHeight = (font, size) => font.getPath('x', 0, 0, size).getBoundingBox().y2 - font.getPath('x', 0, 0, size).getBoundingBox().y1;
+
+// "oito" siempre en Varela Round (el wordmark de la marca); "learning hub" en la fuente que se pida.
+// El tamaño de "oito" se ajusta para que su altura de x coincida con la del resto.
 function build({ bg, ink, font }) {
   const size = 120;
   const pad = 70;
   const baseline = 230;
-  const str = 'oito learning hub';
-  const glyphPaths = font.getPaths(str, pad, baseline, size, { letterSpacing: -0.01 });
+  const oitoSize = (size * xHeight(font, size)) / xHeight(FONTS.varela, size);
+  const oitoPaths = FONTS.varela.getPaths('oito', pad, baseline, oitoSize);
+  const restX = pad + FONTS.varela.getAdvanceWidth('oito ', oitoSize);
+  const str = 'oitolearning hub';
+  const glyphPaths = [...oitoPaths, ...font.getPaths('learning hub', restX, baseline, size, { letterSpacing: -0.01 })];
 
   // Puntos de las "i": el subpath más alto de cada glifo "i".
   const dots = [];
@@ -64,7 +73,7 @@ function build({ bg, ink, font }) {
 
   // Solo las "i" de "oito" y de "learning" (las dos primeras).
   const [a, b] = dots;
-  const r = a.r * 1.15; // el punto mint tapa el punto original del glifo
+  const r = Math.max(a.r, b.r) * 1.15; // el punto mint tapa el punto original del glifo
   const lift = 44; // altura del arco sobre los puntos
   const arc = `M${a.cx.toFixed(1)} ${a.cy.toFixed(1)} Q${((a.cx + b.cx) / 2).toFixed(1)} ${(a.cy - lift * 2).toFixed(1)} ${b.cx.toFixed(1)} ${b.cy.toFixed(1)}`;
 

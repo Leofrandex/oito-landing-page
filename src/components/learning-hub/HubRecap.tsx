@@ -346,9 +346,16 @@ function MailPreview(props: { correo: string; nombre: string; intro: string; sta
         <p>
           Hola <Field value={props.nombre} fallback="…" />,
         </p>
-        <p style={{ margin: '6px 0 16px' }}>
-          <Field value={props.intro} fallback="Elige qué te interesa y aquí verás cómo empieza tu edición." />
-        </p>
+        {props.intro ? (
+          <p style={{ margin: '6px 0 16px' }}>
+            <Field value={props.intro} fallback="" />
+          </p>
+        ) : (
+          <div className={h.mailSkeleton} aria-hidden="true">
+            <span style={{ width: '90%' }} />
+            <span style={{ width: '62%' }} />
+          </div>
+        )}
         <RecapCover />
       </motion.div>
     </div>

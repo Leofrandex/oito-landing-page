@@ -75,7 +75,7 @@ export default function PreviewHubClient({
   heroImage: string;
   purposeImages: string[];
 }) {
-  const [logo, setLogo] = useState('logo-svg-4-arco');
+  const [logo, setLogo] = useState('logo-svg-3-bloque');
   const [hero, setHero] = useState<HeroVariantId>('hero-10');
   const [purpose, setPurpose] = useState<PurposeVariantId>('about-12');
   const [articles, setArticles] = useState<ArticlesVariantId>('blog-10');

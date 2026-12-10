@@ -96,4 +96,5 @@ Del mismo brainstorm: el hero deja UNA sola mención de "automatización" (la l�
   - Nombre: **oito learning hub**. Slug: **`/learning-hub`** (reemplaza `/blog`, que nunca se publicó en `main`). Los artículos viven en `/learning-hub/<slug>`; `/blog` redirige al hub.
   - Secciones, en orden: 1) Hero (qué es el learning hub) · 2) Propósito (sección breve) · 3) Artículo destacado + lista de artículos · 4) CTA a oito recap.
   - Sin archivo de ediciones pasadas del recap por ahora.
+  - Logotipo **✅ FIJADO (2026-12-10):** propuesta **SVG 3 · Bloque**: etiqueta mint con "oito" en Varela Round (el wordmark) sobre "learning hub" apilado en Outfit 800, cerrado con un punto mint. Archivo: `public/learning-hub/logos/logo-svg-3-bloque.svg` (texto trazado, sin dependencia de fuentes).
   - Pendiente: el recap va con formulario en la página o con botón a `/links`. El diseño de cada sección se define con referencias del usuario, sección por sección.

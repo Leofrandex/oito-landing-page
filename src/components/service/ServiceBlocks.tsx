@@ -19,6 +19,9 @@ import {
   MessageCircle,
   Mail,
   Paperclip,
+  MapPin,
+  Wrench,
+  Package,
 } from 'lucide-react';
 import styles from '@/components/v2-lab/lab.module.css';
 import s from './service.module.css';
@@ -249,6 +252,71 @@ const MOCKS: Record<string, ReactNode[]> = {
           <span className={st === 'Listo' ? v.stagePill : v.chip}>{n}</span>
         </div>
       ))}
+    </div>,
+  ],
+
+  /* Software a medida · Proyectos que hemos construido */
+  proyectos: [
+    <div key="ruta" className={v.mockStack}>
+      <div className={v.mockHead}>
+        <span>
+          <MapPin size={14} strokeWidth={1.75} /> Ruta de hoy
+        </span>
+        <span className={`${v.chip} ${v.chipSynced}`}>
+          <Check size={11} strokeWidth={2.5} /> En vivo
+        </span>
+      </div>
+      <div className={v.mockRow}>
+        <span className={v.muted}>9:00</span>Visita 1 · Farmacia Centro
+      </div>
+      <div className={v.mockRow}>
+        <span className={v.muted}>10:30</span>Visita 2 · Farmacia Este
+      </div>
+      <div className={v.mockRow}>
+        <span className={v.muted}>Foto</span>Tomada en vivo <b>✓</b>
+      </div>
+    </div>,
+    <div key="orden" className={v.mockStack}>
+      <div className={v.mockHead}>
+        <span>
+          <Wrench size={14} strokeWidth={1.75} /> Orden de servicio
+        </span>
+        <span className={v.chip}>Preventiva</span>
+      </div>
+      <div className={v.mockRow}>
+        <span className={v.muted}>Equipo</span>Monitor · Sala 2
+      </div>
+      <div className={v.mockRow}>
+        <span className={v.muted}>Técnico</span>Luis
+      </div>
+      <div className={v.mockRow}>
+        <span className={v.muted}>Estado</span>
+        <span className={v.stagePill}>En curso</span>
+      </div>
+      <div className={v.mockRow}>
+        <span className={v.muted}>Firma</span>Del cliente <b>✓</b>
+      </div>
+    </div>,
+    <div key="contenedor" className={v.mockStack}>
+      <div className={v.mockHead}>
+        <span>
+          <Package size={14} strokeWidth={1.75} /> Contenedor
+        </span>
+        <span className={v.chip}>En ruta</span>
+      </div>
+      <div className={v.mockRow}>
+        <span className={v.muted}>Peso bruto</span>18,4 kg
+      </div>
+      <div className={v.mockRow}>
+        <span className={v.muted}>Tara</span>1,2 kg
+      </div>
+      <div className={v.mockRow}>
+        <span className={v.muted}>Peso neto</span>
+        <b>17,2 kg</b>
+      </div>
+      <div className={v.mockRow}>
+        <FileText size={14} strokeWidth={1.75} color="#09bc8a" /> Reporte PDF generado <b>✓</b>
+      </div>
     </div>,
   ],
 };

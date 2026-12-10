@@ -1,10 +1,9 @@
 import styles from '@/components/v2-lab/lab.module.css';
 import h from './hub.module.css';
-import type { HubPost } from './types';
 
-export default function HubPurpose({ posts, purposeImages }: { posts: HubPost[]; purposeImages: string[] }) {
+export default function HubPurpose({ purposeImages }: { purposeImages: string[] }) {
   // dos filas de fotos en movimiento con la cita y el propósito intercalados (desfasados entre filas)
-  const covers = purposeImages.length ? purposeImages : posts.map((p) => p.cover);
+  const covers = purposeImages;
   const rowA = [covers[0], 'quote', covers[1], covers[2]];
   const rowB = [covers[3], covers[4], 'text', covers[5] ?? covers[0]];
   const renderCard = (src: string, key: number, hidden: boolean) => {

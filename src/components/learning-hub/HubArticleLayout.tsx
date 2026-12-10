@@ -68,7 +68,6 @@ export default function HubArticleLayout({ post, answer, toc, children }: Props)
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={post.cover} alt="" className={h.cover} />
             </div>
-            <p className={h.b13Caption}>Imagen de portada provisional.</p>
             {children}
           </article>
         </div>

@@ -63,7 +63,7 @@ export default function LearningHubPage() {
       <LabNavigation basePath="/" />
       <HubHero posts={posts} />
       <section id="proposito">
-        <HubPurpose posts={posts} purposeImages={PURPOSE_IMAGES} />
+        <HubPurpose purposeImages={PURPOSE_IMAGES} />
       </section>
       <section id="articulos">
         <HubArticles posts={posts} />

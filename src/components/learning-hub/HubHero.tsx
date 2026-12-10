@@ -12,7 +12,7 @@ function Copy({ posts }: { posts: HubPost[] }) {
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/learning-hub/logo.svg" alt="oito learning hub" width={212} height={140} style={{ height: 'clamp(104px, 11vw, 140px)', width: 'auto', display: 'block', margin: '0 auto 8px' }} />
+      <img src="/learning-hub/logo.svg" alt="oito learning hub" width={212} height={140} className={h.h10Logo} />
       <h1 className={`${styles.heading} ${h.heroTitle}`}>
         Aprende a poner tu empresa en <span style={{ color: '#09bc8a' }}>automático</span>
       </h1>

@@ -5,7 +5,7 @@ import LabSocialProof from '@/components/v2-lab/LabSocialProof';
 import LabSolutions from '@/components/v2-lab/LabSolutions';
 import LabMethodology from '@/components/v2-lab/LabMethodology';
 // import LabAbout from '@/components/v2-lab/LabAbout'; // Oculto temporalmente hasta conseguir el material del equipo
-import LabNewsletter from '@/components/v2-lab/LabNewsletter';
+import HubRecap from '@/components/learning-hub/HubRecap';
 import LabFaq from '@/components/v2-lab/LabFaq';
 import LabFooter from '@/components/v2-lab/LabFooter';
 import styles from '@/components/v2-lab/lab.module.css';
@@ -60,7 +60,11 @@ export default function Home() {
       {/* <section id="nosotros"><LabAbout /></section> */}
 
       <section id="newsletter">
-        <LabNewsletter />
+        <HubRecap
+          lead="Suscríbete a"
+          description="Recibe cada semana las noticias más relevantes de IA, tips prácticos y tendencias aplicables a tu empresa, directo en tu correo. Te das de baja en un clic."
+          origen="oitove.com"
+        />
       </section>
 
       <section id="faq">

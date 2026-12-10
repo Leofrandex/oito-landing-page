@@ -93,6 +93,16 @@
   padding-top: 128px;
 }
 
+/* El logo flota en el relleno superior del hero: no suma altura. */
+.h10Logo {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 96px;
+  width: auto;
+}
+
 .h10 .heroLead {
   margin-left: auto;
   margin-right: auto;

@@ -45,7 +45,19 @@ function useMeasuredHeight<T extends HTMLElement>() {
   return [ref, height] as const;
 }
 
-export default function HubRecap() {
+type Props = {
+  /** Texto antes del wordmark en el h2. */
+  lead?: string;
+  description?: string;
+  /** Se guarda con la suscripción para saber de qué página vino. */
+  origen?: string;
+};
+
+export default function HubRecap({
+  lead = 'Lo mejor de la semana, en',
+  description = 'Cada semana, las noticias de IA que importan, tips prácticos y lo nuevo del learning hub, directo en tu correo. Te das de baja en un clic.',
+  origen = 'oitove.com/learning-hub',
+}: Props = {}) {
   const reduce = useReducedMotion() ?? false;
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
@@ -84,7 +96,7 @@ export default function HubRecap() {
           correo: correo.trim().toLowerCase(),
           nombre: nombre.trim(),
           interes,
-          origen: 'oitove.com/learning-hub',
+          origen,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -120,15 +132,14 @@ export default function HubRecap() {
               className={styles.heading}
               style={{ fontSize: 'clamp(2.1rem, 4vw, 3.1rem)', fontWeight: 700, lineHeight: 1.06, marginBottom: 14 }}
             >
-              Lo mejor de la semana, en{' '}
+              {lead}{' '}
               <span style={{ color: '#09bc8a' }}>
                 <span className={styles.wordmark}>oito</span> recap
               </span>
               .
             </h2>
             <p className={styles.mutedText} style={{ marginBottom: 28, maxWidth: 480 }}>
-              Cada semana, las noticias de IA que importan, tips prácticos y lo nuevo del learning hub, directo en tu
-              correo. Te das de baja en un clic.
+              {description}
             </p>
 
             <motion.div

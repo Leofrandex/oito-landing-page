@@ -11,8 +11,8 @@ export default function HubPurpose({ purposeImages }: { purposeImages: string[] 
         <figure key={key} className={`${h.a5Text} ${h.a5Quote}`} aria-hidden={hidden || undefined}>
           <blockquote>“Una empresa se automatiza bien cuando entiende qué está automatizando.”</blockquote>
           <figcaption className={h.a12Author}>
-            {/* Iniciales hasta tener la foto real de Sebastián */}
-            <span className={h.a12Avatar}>SC</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/learning-hub/sebastian-castro.webp" alt="" width={40} height={40} loading="lazy" className={h.a12Avatar} style={{ objectFit: 'cover' }} />
             <span>
               <strong style={{ display: 'block', color: '#f4fcf9' }}>Sebastián Castro</strong>
               <span className={styles.mutedText}>oito</span>

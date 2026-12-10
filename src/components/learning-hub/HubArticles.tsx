@@ -18,7 +18,7 @@ function Meta({ p }: { p: HubPost }) {
 
 function Cover({ p }: { p: HubPost }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={p.cover} alt="" className={h.cover} loading="lazy" />;
+  return <img src={p.cover} alt="" width={1600} height={1067} className={h.cover} loading="lazy" decoding="async" />;
 }
 
 const href = (p: HubPost) => `${HUB_BASE}/${p.slug}`;

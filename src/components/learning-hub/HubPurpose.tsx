@@ -30,7 +30,7 @@ export default function HubPurpose({ purposeImages }: { purposeImages: string[] 
     return (
       <div key={key} className={h.a5Item}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" className={h.cover} />
+        <img src={src} alt="" width={1600} height={900} className={h.cover} loading="lazy" decoding="async" />
       </div>
     );
   };

@@ -87,7 +87,7 @@ export default function HubArticleLayout({ post, answer, toc, children }: Props)
             </details>
             <div className={h.b13Cover}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={post.cover} alt="" className={h.cover} fetchPriority="high" />
+              <img src={post.cover} alt="" width={1600} height={1067} className={h.cover} fetchPriority="high" />
             </div>
             {children}
           </article>

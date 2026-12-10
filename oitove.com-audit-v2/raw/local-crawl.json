@@ -1,0 +1,650 @@
+{
+ "sitemap_status": 200,
+ "sitemap_paths": [
+  "/",
+  "/desarrollo-web",
+  "/agentes-ia-whatsapp",
+  "/automatizacion-procesos",
+  "/software-a-medida",
+  "/learning-hub",
+  "/learning-hub/guia-ia-pymes-venezuela",
+  "/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp",
+  "/learning-hub/automatizar-whatsapp-pago-movil-bcv",
+  "/learning-hub/ia-sin-cambiar-crm-n8n",
+  "/learning-hub/whatsapp-business-app-vs-api-ia",
+  "/learning-hub/n8n-vs-make-zapier-pymes"
+ ],
+ "security_headers": {},
+ "pages": {
+  "/": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "oito | Automatización e IA para Empresas en Venezuela",
+   "title_len": 53,
+   "desc_len": 142,
+   "canonical": "https://oitove.com",
+   "og_url": "https://oitove.com",
+   "og_image": true,
+   "h1": [
+    "Tu empresa opera con inteligencia real.Automatización con IA para empresas en Venezuela"
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 4,
+    "h3": 3
+   },
+   "words_ssr": 829,
+   "jsonld": [
+    "ProfessionalService",
+    "WebSite",
+    "WebPage",
+    "FAQPage"
+   ],
+   "imgs_no_alt": 0,
+   "imgs": 7,
+   "raw_img_tags": 0,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/desarrollo-web": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "Desarrollo de Páginas Web a Medida en Venezuela | oito",
+   "title_len": 54,
+   "desc_len": 150,
+   "canonical": "https://oitove.com/desarrollo-web",
+   "og_url": "https://oitove.com/desarrollo-web",
+   "og_image": false,
+   "h1": [
+    "Páginas web rápidas, a medida y hechas para convertir."
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 8,
+    "h3": 10
+   },
+   "words_ssr": 1238,
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "imgs_no_alt": 0,
+   "imgs": 1,
+   "raw_img_tags": 0,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/agentes-ia-whatsapp": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "Agentes de IA para WhatsApp y Ventas | oito Venezuela",
+   "title_len": 53,
+   "desc_len": 149,
+   "canonical": "https://oitove.com/agentes-ia-whatsapp",
+   "og_url": "https://oitove.com/agentes-ia-whatsapp",
+   "og_image": false,
+   "h1": [
+    "Agentes de IA para WhatsApp que atienden, califican y venden por ti."
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 9,
+    "h3": 10
+   },
+   "words_ssr": 1685,
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "imgs_no_alt": 0,
+   "imgs": 1,
+   "raw_img_tags": 0,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/learning-hub/automatizar-whatsapp-pago-movil-bcv",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/automatizacion-procesos": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "Automatización de Procesos Operativos con IA | oito",
+   "title_len": 51,
+   "desc_len": 136,
+   "canonical": "https://oitove.com/automatizacion-procesos",
+   "og_url": "https://oitove.com/automatizacion-procesos",
+   "og_image": false,
+   "h1": [
+    "Automatización de procesos con IA, sin cambiar las herramientas que ya usas."
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 9,
+    "h3": 10
+   },
+   "words_ssr": 1533,
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "imgs_no_alt": 0,
+   "imgs": 1,
+   "raw_img_tags": 0,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/learning-hub/ia-sin-cambiar-crm-n8n",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/software-a-medida": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "Software a Medida en Venezuela | oito",
+   "title_len": 37,
+   "desc_len": 151,
+   "canonical": "https://oitove.com/software-a-medida",
+   "og_url": "https://oitove.com/software-a-medida",
+   "og_image": false,
+   "h1": [
+    "Software a medida para empresas en Venezuela, hecho para cómo operas hoy."
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 8,
+    "h3": 9
+   },
+   "words_ssr": 1311,
+   "jsonld": [
+    "WebPage",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "imgs_no_alt": 0,
+   "imgs": 1,
+   "raw_img_tags": 0,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/learning-hub": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "oito learning hub: guías de IA y automatización para pymes",
+   "title_len": 58,
+   "desc_len": 146,
+   "canonical": "https://oitove.com/learning-hub",
+   "og_url": "https://oitove.com/learning-hub",
+   "og_image": true,
+   "h1": [
+    "Aprende a poner tu empresa en automático"
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 4,
+    "h3": 6
+   },
+   "words_ssr": 627,
+   "jsonld": [
+    "Blog",
+    "BreadcrumbList"
+   ],
+   "imgs_no_alt": 23,
+   "imgs": 24,
+   "raw_img_tags": 24,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/learning-hub/automatizar-whatsapp-pago-movil-bcv",
+    "/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp",
+    "/learning-hub/guia-ia-pymes-venezuela",
+    "/learning-hub/ia-sin-cambiar-crm-n8n",
+    "/learning-hub/n8n-vs-make-zapier-pymes",
+    "/learning-hub/whatsapp-business-app-vs-api-ia",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/learning-hub/guia-ia-pymes-venezuela": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "IA para pymes en Venezuela: guía práctica para empezar",
+   "title_len": 54,
+   "desc_len": 140,
+   "canonical": "https://oitove.com/learning-hub/guia-ia-pymes-venezuela",
+   "og_url": "https://oitove.com/learning-hub/guia-ia-pymes-venezuela",
+   "og_image": true,
+   "h1": [
+    "Guía práctica de Inteligencia Artificial y automatización para pymes en Venezuela"
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 11,
+    "h3": 25
+   },
+   "words_ssr": 3389,
+   "jsonld": [
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs_no_alt": 1,
+   "imgs": 1,
+   "raw_img_tags": 1,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/learning-hub/automatizar-whatsapp-pago-movil-bcv",
+    "/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp",
+    "/learning-hub/ia-sin-cambiar-crm-n8n",
+    "/learning-hub/n8n-vs-make-zapier-pymes",
+    "/learning-hub/whatsapp-business-app-vs-api-ia",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "Cuánto cuesta automatizar con IA y un chatbot de WhatsApp",
+   "title_len": 57,
+   "desc_len": 150,
+   "canonical": "https://oitove.com/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp",
+   "og_url": "https://oitove.com/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp",
+   "og_image": true,
+   "h1": [
+    "¿Cuánto cuesta automatizar procesos con IA o un chatbot de WhatsApp?"
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 11,
+    "h3": 1
+   },
+   "words_ssr": 1977,
+   "jsonld": [
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs_no_alt": 1,
+   "imgs": 1,
+   "raw_img_tags": 1,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/learning-hub/automatizar-whatsapp-pago-movil-bcv",
+    "/learning-hub/guia-ia-pymes-venezuela",
+    "/learning-hub/ia-sin-cambiar-crm-n8n",
+    "/learning-hub/whatsapp-business-app-vs-api-ia",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/learning-hub/automatizar-whatsapp-pago-movil-bcv": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "Automatizar WhatsApp con IA: Pago Móvil y tasa BCV",
+   "title_len": 50,
+   "desc_len": 153,
+   "canonical": "https://oitove.com/learning-hub/automatizar-whatsapp-pago-movil-bcv",
+   "og_url": "https://oitove.com/learning-hub/automatizar-whatsapp-pago-movil-bcv",
+   "og_image": true,
+   "h1": [
+    "Cómo automatizar las ventas por WhatsApp con IA, Pago Móvil y tasa BCV"
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 10
+   },
+   "words_ssr": 1787,
+   "jsonld": [
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs_no_alt": 1,
+   "imgs": 1,
+   "raw_img_tags": 1,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp",
+    "/learning-hub/guia-ia-pymes-venezuela",
+    "/learning-hub/ia-sin-cambiar-crm-n8n",
+    "/learning-hub/whatsapp-business-app-vs-api-ia",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/learning-hub/ia-sin-cambiar-crm-n8n": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "Cómo implementar IA sin cambiar de CRM: n8n como capa",
+   "title_len": 53,
+   "desc_len": 143,
+   "canonical": "https://oitove.com/learning-hub/ia-sin-cambiar-crm-n8n",
+   "og_url": "https://oitove.com/learning-hub/ia-sin-cambiar-crm-n8n",
+   "og_image": true,
+   "h1": [
+    "Cómo implementar IA sin cambiar de CRM: n8n como capa entre tus herramientas"
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 9,
+    "h3": 9
+   },
+   "words_ssr": 1878,
+   "jsonld": [
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs_no_alt": 1,
+   "imgs": 1,
+   "raw_img_tags": 1,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/learning-hub/automatizar-whatsapp-pago-movil-bcv",
+    "/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp",
+    "/learning-hub/guia-ia-pymes-venezuela",
+    "/learning-hub/n8n-vs-make-zapier-pymes",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/learning-hub/whatsapp-business-app-vs-api-ia": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "WhatsApp Business App vs API oficial para IA",
+   "title_len": 44,
+   "desc_len": 151,
+   "canonical": "https://oitove.com/learning-hub/whatsapp-business-app-vs-api-ia",
+   "og_url": "https://oitove.com/learning-hub/whatsapp-business-app-vs-api-ia",
+   "og_image": true,
+   "h1": [
+    "WhatsApp Business App vs API oficial: qué necesitas para poner IA en tu WhatsApp"
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 9,
+    "h3": 3
+   },
+   "words_ssr": 1654,
+   "jsonld": [
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs_no_alt": 1,
+   "imgs": 1,
+   "raw_img_tags": 1,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/learning-hub/automatizar-whatsapp-pago-movil-bcv",
+    "/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp",
+    "/learning-hub/guia-ia-pymes-venezuela",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/learning-hub/n8n-vs-make-zapier-pymes": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "n8n vs Make vs Zapier: cuál conviene a tu empresa",
+   "title_len": 49,
+   "desc_len": 154,
+   "canonical": "https://oitove.com/learning-hub/n8n-vs-make-zapier-pymes",
+   "og_url": "https://oitove.com/learning-hub/n8n-vs-make-zapier-pymes",
+   "og_image": true,
+   "h1": [
+    "n8n vs Make vs Zapier: cuál conviene a una pyme para automatizar con IA"
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 10,
+    "h3": 8
+   },
+   "words_ssr": 1696,
+   "jsonld": [
+    "BlogPosting",
+    "BreadcrumbList"
+   ],
+   "imgs_no_alt": 1,
+   "imgs": 1,
+   "raw_img_tags": 1,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/learning-hub/automatizar-whatsapp-pago-movil-bcv",
+    "/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp",
+    "/learning-hub/guia-ia-pymes-venezuela",
+    "/learning-hub/ia-sin-cambiar-crm-n8n",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/links": {
+   "status": 200,
+   "final_robots": "noindex, follow",
+   "lang": "es",
+   "title": "Links Oficiales y Newsletter oito recap | oito",
+   "title_len": 46,
+   "desc_len": 145,
+   "canonical": "https://oitove.com/links",
+   "og_url": null,
+   "og_image": true,
+   "h1": [
+    "Noticias, tips prácticos y tendencias de IA cada semana."
+   ],
+   "headings": {
+    "h1": 1
+   },
+   "words_ssr": 68,
+   "jsonld": [],
+   "imgs_no_alt": 0,
+   "imgs": 0,
+   "raw_img_tags": 0,
+   "internal_links": [
+    "/",
+    "/desarrollo-web"
+   ]
+  },
+  "/preview-servicios": {
+   "status": 404,
+   "final_robots": null,
+   "lang": null,
+   "title": "",
+   "title_len": 0,
+   "desc_len": 0,
+   "canonical": null,
+   "og_url": null,
+   "og_image": false,
+   "h1": [],
+   "headings": {},
+   "words_ssr": 0,
+   "jsonld": [],
+   "imgs_no_alt": 0,
+   "imgs": 0,
+   "raw_img_tags": 0,
+   "internal_links": []
+  },
+  "/comparativa-glass": {
+   "status": 404,
+   "final_robots": null,
+   "lang": null,
+   "title": "",
+   "title_len": 0,
+   "desc_len": 0,
+   "canonical": null,
+   "og_url": null,
+   "og_image": false,
+   "h1": [],
+   "headings": {},
+   "words_ssr": 0,
+   "jsonld": [],
+   "imgs_no_alt": 0,
+   "imgs": 0,
+   "raw_img_tags": 0,
+   "internal_links": []
+  },
+  "/preview-v2": {
+   "status": 404,
+   "final_robots": null,
+   "lang": null,
+   "title": "",
+   "title_len": 0,
+   "desc_len": 0,
+   "canonical": null,
+   "og_url": null,
+   "og_image": false,
+   "h1": [],
+   "headings": {},
+   "words_ssr": 0,
+   "jsonld": [],
+   "imgs_no_alt": 0,
+   "imgs": 0,
+   "raw_img_tags": 0,
+   "internal_links": []
+  },
+  "/blog": {
+   "status": 200,
+   "final_robots": "index, follow",
+   "lang": "es",
+   "title": "oito learning hub: guías de IA y automatización para pymes",
+   "title_len": 58,
+   "desc_len": 146,
+   "canonical": "https://oitove.com/learning-hub",
+   "og_url": "https://oitove.com/learning-hub",
+   "og_image": true,
+   "h1": [
+    "Aprende a poner tu empresa en automático"
+   ],
+   "headings": {
+    "h1": 1,
+    "h2": 4,
+    "h3": 6
+   },
+   "words_ssr": 627,
+   "jsonld": [
+    "Blog",
+    "BreadcrumbList"
+   ],
+   "imgs_no_alt": 23,
+   "imgs": 24,
+   "raw_img_tags": 24,
+   "internal_links": [
+    "/",
+    "/agentes-ia-whatsapp",
+    "/automatizacion-procesos",
+    "/desarrollo-web",
+    "/learning-hub",
+    "/learning-hub/automatizar-whatsapp-pago-movil-bcv",
+    "/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp",
+    "/learning-hub/guia-ia-pymes-venezuela",
+    "/learning-hub/ia-sin-cambiar-crm-n8n",
+    "/learning-hub/n8n-vs-make-zapier-pymes",
+    "/learning-hub/whatsapp-business-app-vs-api-ia",
+    "/links",
+    "/software-a-medida"
+   ]
+  },
+  "/llms.txt": {
+   "status": 200,
+   "bytes": 2143,
+   "md_links": 11
+  },
+  "/no-existe-xyz": {
+   "status": 404,
+   "final_robots": null,
+   "lang": null,
+   "title": "",
+   "title_len": 0,
+   "desc_len": 0,
+   "canonical": null,
+   "og_url": null,
+   "og_image": false,
+   "h1": [],
+   "headings": {},
+   "words_ssr": 0,
+   "jsonld": [],
+   "imgs_no_alt": 0,
+   "imgs": 0,
+   "raw_img_tags": 0,
+   "internal_links": []
+  }
+ },
+ "home_headers": {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  "Content-Security-Policy": null,
+  "Strict-Transport-Security": "max-age=63072000; includeSubDomains"
+ }
+}

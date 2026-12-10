@@ -58,7 +58,7 @@ export default function HubHero({ posts }: { posts: HubPost[] }) {
           >
             <Link href={`${HUB_BASE}/${p.slug}`} aria-label={p.h1}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.cover} alt="" className={h.cover} />
+              <img src={p.cover} alt="" width={1600} height={1067} className={h.cover} />
               <span className={h.h10Chip}>{p.h1}</span>
             </Link>
           </motion.div>

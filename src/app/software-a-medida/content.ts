@@ -14,7 +14,7 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
   ctaLabel: 'Hablar de mi sistema',
   image: {
     src: '/v2/sol-3.jpg',
-    alt: 'Sistema de software a medida con panel de control, app móvil y portal de clientes para una empresa en Venezuela',
+    alt: 'Panel de control de un sistema a medida en un monitor y una tablet',
     caption: ['Apps · Paneles · Portales de clientes', 'Alcance y tiempos según tu operación'],
   },
   answer: {
@@ -53,7 +53,7 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
       id: 'proyectos',
       title: 'Proyectos que hemos construido',
       intro:
-        'Sistemas en uso en empresas reales. Omitimos los nombres de los clientes por confidencialidad.',
+        'Proyectos reales del equipo. Omitimos los nombres de los clientes por confidencialidad.',
       cards: [
         {
           tag: 'Distribución farmacéutica',
@@ -67,7 +67,7 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
         },
         {
           tag: 'Salud',
-          title: 'PWA de trazabilidad de desechos peligrosos',
+          title: 'App web de trazabilidad de desechos hospitalarios',
           desc: 'Una planta de tratamiento rastreaba todo a mano, con datos de la balanza en Excel y fotos pegadas en PDF. Construimos una PWA que sigue cada contenedor por puntos de control, calcula el peso neto facturable, guarda evidencia y firmas electrónicas, y genera los reportes PDF que exige la regulación.',
         },
       ],
@@ -80,7 +80,7 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
       paragraphs: [
         'Las apps de campo no pueden depender de que haya internet. Por eso construimos con enfoque offline-first: la app guarda lo que se registra en el sitio y lo sincroniza cuando vuelve la conexión, sin perder datos ni obligar a repetir el trabajo.',
         'Tampoco te pedimos empezar de cero. Integramos el sistema con lo que ya usas: importamos datos desde SAP o Excel y enviamos avisos por WhatsApp, para que el equipo no tenga que aprender todo de nuevo ni migrar su historial a mano.',
-        'El código, la base de datos y las cuentas quedan a nombre de tu empresa, no atadas a nosotros. Trabajamos de forma remota desde Caracas con empresas de toda Venezuela y equipos hispanohablantes en otros países.',
+        'El código, la base de datos y las cuentas quedan a nombre de tu empresa, sin quedar atados a nosotros. Trabajamos de forma remota desde Caracas con empresas de toda Venezuela y equipos hispanohablantes en otros países.',
       ],
     },
   ],
@@ -93,14 +93,14 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
       ['Operación', 3],
       ['Control', 3],
     ],
-    otherStatus: ['parcial', 'no', 'no', 'no', 'parcial', 'no'],
+    otherStatus: ['parcial', 'no', 'no', 'no', 'no', 'no'],
     rows: [
       ['Encaje con tu proceso', 'Se diseña alrededor de cómo trabaja tu equipo', 'Se adapta a base de parches y archivos duplicados'],
       ['Trabajo en campo', 'Apps que funcionan sin conexión y sincronizan después', 'Notas en papel o fotos por WhatsApp que se transcriben luego'],
       ['Información en tiempo real', 'Paneles actualizados con lo que ocurre en la operación', 'Se consolida a mano al final del día o la semana'],
       ['Integraciones', 'Conectado con SAP, Excel y WhatsApp', 'Copiar y pegar entre archivos y sistemas'],
       ['Accesos y permisos', 'Accesos y vistas según el rol de cada persona', 'Quien tiene el archivo, tiene todo el acceso'],
-      ['Propiedad del código y datos', 'Código y datos a nombre de tu empresa', 'La información depende de archivos y de las personas que los manejan'],
+      ['Historial y respaldo', 'Todo queda registrado y respaldado en un solo sistema', 'La información depende de archivos y de las personas que los manejan'],
     ],
   },
   steps: {
@@ -143,7 +143,7 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
       a: 'Sí. Importamos datos desde SAP y Excel y enviamos avisos por WhatsApp. Revisamos tus herramientas en el diagnóstico para definir qué conviene conectar.',
     },
     {
-      q: '¿De quién es el código y los datos?',
+      q: '¿De quién son el código y los datos?',
       a: 'Tuyos. El código, la base de datos y las cuentas quedan a nombre de tu empresa, así que no quedas atado a nosotros.',
     },
   ],

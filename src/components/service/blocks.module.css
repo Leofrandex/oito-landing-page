@@ -46,8 +46,11 @@
   }
 }
 .card {
-  display: flex;
-  flex-direction: column;
+  /* subgrid: maqueta (fila 1) y texto (fila 2) alinean entre tarjetas de la misma fila */
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: 0;
   padding: 10px;
   border-radius: 24px;
   background: #001c1f;
@@ -67,6 +70,7 @@
   max-width: 380px;
 }
 .body {
+  grid-row: 2;
   padding: 20px 16px 16px;
 }
 .body h3 {

@@ -40,7 +40,7 @@ export default function Post() {
         más delicado: confirmar que el dinero realmente llegó. En este artículo te explicamos cómo
         se arma, paso a paso, y qué partes conviene dejar en manos humanas. Si buscas un panorama
         más general primero, revisa la{' '}
-        <Link href="/blog/guia-ia-pymes-venezuela">guía de IA para pymes en Venezuela</Link>.
+        <Link href="/learning-hub/guia-ia-pymes-venezuela">guía de IA para pymes en Venezuela</Link>.
       </p>
 
       <h2 id="el-flujo-de-venta-tipico">El flujo de venta típico en Venezuela</h2>
@@ -176,7 +176,7 @@ export default function Post() {
           <strong>API oficial de WhatsApp:</strong> recibe y envía los mensajes desde tu número de
           negocio. Para automatizar con IA de forma estable se necesita la API, no la app; te lo
           explicamos en{' '}
-          <Link href="/blog/whatsapp-business-app-vs-api-ia">
+          <Link href="/learning-hub/whatsapp-business-app-vs-api-ia">
             WhatsApp Business App vs API para usar IA
           </Link>
           .
@@ -205,7 +205,7 @@ export default function Post() {
         proveedor de IA, n8n, Google) quedan a nombre de tu empresa: en oito el código y las cuentas
         son del cliente. Si quieres conocer qué componentes generan costos recurrentes, lo
         detallamos en{' '}
-        <Link href="/blog/cuanto-cuesta-automatizar-ia-whatsapp">
+        <Link href="/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp">
           cuánto cuesta automatizar con IA y un chatbot de WhatsApp
         </Link>
         .

@@ -155,8 +155,8 @@ export const DESARROLLO_WEB: ServicePageContent = {
       desc: 'Lleva cada lead de tu web directo al CRM, sin copiar y pegar.',
     },
     {
-      href: '/blog',
-      label: 'Blog de IA y automatización',
+      href: '/learning-hub',
+      label: 'oito learning hub',
       desc: 'Guías prácticas para empresas en Venezuela.',
     },
   ],

@@ -41,7 +41,7 @@ export default function Post() {
         que vale la pena pensarlo al principio. Esta comparación está escrita desde la experiencia
         de construir automatizaciones para pymes en Venezuela. Usamos n8n y Make en proyectos
         reales, así que intentamos ser justos con las tres. Si estás empezando con IA en general,
-        la <Link href="/blog/guia-ia-pymes-venezuela">guía de IA para pymes en Venezuela</Link> te
+        la <Link href="/learning-hub/guia-ia-pymes-venezuela">guía de IA para pymes en Venezuela</Link> te
         da el contexto previo.
       </p>
 
@@ -124,7 +124,7 @@ export default function Post() {
       <p>
         Un ejemplo de este tipo de flujo es conectar WhatsApp, correo y tu CRM con un paso de IA en
         el medio, algo que explicamos en{' '}
-        <Link href="/blog/ia-sin-cambiar-crm-n8n">cómo implementar IA sin cambiar de CRM</Link>.
+        <Link href="/learning-hub/ia-sin-cambiar-crm-n8n">cómo implementar IA sin cambiar de CRM</Link>.
       </p>
 
       <h2 id="uso-dia-a-dia">Curva de aprendizaje, integraciones y código</h2>

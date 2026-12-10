@@ -275,7 +275,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Metodología', href: '/#metodologia' },
       // { label: 'Quiénes somos', href: '#nosotros' }, // Oculto hasta tener material del equipo
       { label: 'Preguntas frecuentes', href: '/#faq' },
-      { label: 'Blog', href: '/blog' },
+      { label: 'Learning hub', href: '/learning-hub' },
       { label: 'Hub de enlaces', href: '/links' },
     ],
   },

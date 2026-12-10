@@ -47,7 +47,7 @@ export default function Post() {
         automatización que conecta aplicaciones mediante flujos visuales, permite escribir código
         cuando hace falta y se puede instalar en tu propio servidor. Si quieres el contexto general
         de por dónde empezar con IA en tu empresa, revisa la{' '}
-        <Link href="/blog/guia-ia-pymes-venezuela">guía de IA para pymes en Venezuela</Link>.
+        <Link href="/learning-hub/guia-ia-pymes-venezuela">guía de IA para pymes en Venezuela</Link>.
       </p>
 
       <h2 id="arquitectura">La arquitectura: n8n como capa intermedia</h2>
@@ -205,7 +205,7 @@ export default function Post() {
         ejecución. A cambio, alguien tiene que mantener ese servidor: actualizaciones, respaldos y
         monitoreo. Si prefieres no administrar infraestructura, n8n también ofrece una versión en
         la nube. Comparamos esta y otras diferencias en{' '}
-        <Link href="/blog/n8n-vs-make-zapier-pymes">n8n vs Make vs Zapier para pymes</Link>.
+        <Link href="/learning-hub/n8n-vs-make-zapier-pymes">n8n vs Make vs Zapier para pymes</Link>.
       </p>
       <h3>Credenciales</h3>
       <p>

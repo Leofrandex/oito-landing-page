@@ -52,7 +52,7 @@ export default function Post() {
       <p>
         Veamos qué ofrece cada una y en qué casos tiene sentido. Si todavía estás definiendo por
         dónde empezar con IA en tu empresa, la{' '}
-        <Link href="/blog/guia-ia-pymes-venezuela">guía de IA para pymes en Venezuela</Link> te da
+        <Link href="/learning-hub/guia-ia-pymes-venezuela">guía de IA para pymes en Venezuela</Link> te da
         el panorama general.
       </p>
 
@@ -135,7 +135,7 @@ export default function Post() {
       <p>
         Si quieres una idea de cómo se arma el costo total, incluyendo mensajes, modelo de IA y
         desarrollo, lo explicamos en{' '}
-        <Link href="/blog/cuanto-cuesta-automatizar-ia-whatsapp">
+        <Link href="/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp">
           cuánto cuesta automatizar WhatsApp con IA
         </Link>
         .

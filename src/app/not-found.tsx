@@ -17,7 +17,7 @@ export default function NotFound() {
           <p className={b.byline}>Puede que el enlace esté viejo o mal escrito.</p>
           <p style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
             <Link href="/" className={styles.btnPrimaryPill}>Volver al inicio</Link>
-            <Link href="/blog" className={styles.btnGhostPill}>Ver el blog</Link>
+            <Link href="/learning-hub" className={styles.btnGhostPill}>Ir al learning hub</Link>
           </p>
         </div>
       </section>

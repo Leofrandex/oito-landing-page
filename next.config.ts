@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["react-icons", "lucide-react"],
   },
+  async redirects() {
+    return [
+      { source: "/blog", destination: "/learning-hub", permanent: true },
+      { source: "/blog/:slug", destination: "/learning-hub/:slug", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

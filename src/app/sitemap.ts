@@ -9,12 +9,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/desarrollo-web", "2026-12-09"],
     ["/agentes-ia-whatsapp", "2026-12-09"],
     ["/automatizacion-procesos", "2026-12-09"],
-    ["/blog", "2026-12-09"],
+    ["/learning-hub", "2026-12-09"],
   ];
   return [
     ...pages.map(([path, date]) => ({ url: `${SITE_URL}${path}`, lastModified: new Date(date) })),
     ...POSTS.map(({ meta }) => ({
-      url: `${SITE_URL}/blog/${meta.slug}`,
+      url: `${SITE_URL}/learning-hub/${meta.slug}`,
       lastModified: new Date(meta.updated ?? meta.date),
     })),
   ];

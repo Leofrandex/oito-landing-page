@@ -152,9 +152,9 @@ export default function LabNavigation({ basePath = '' }: { basePath?: string }) 
           </AnimatePresence>
         </div>
 
-        <motion.a href="/blog" whileHover={{ scale: 1.16 }} transition={spring} className={styles.nav4DockItem} aria-label="Blog">
+        <motion.a href="/learning-hub" whileHover={{ scale: 1.16 }} transition={spring} className={styles.nav4DockItem} aria-label="Learning hub">
           <BookOpen size={18} strokeWidth={1.5} />
-          <span className={styles.nav4Tooltip}>Blog</span>
+          <span className={styles.nav4Tooltip}>Learning hub</span>
         </motion.a>
         <motion.a
           href={resolveHref('#newsletter')}

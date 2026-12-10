@@ -163,7 +163,7 @@ export default function Post() {
         que elegir bien la infraestructura: la app de WhatsApp Business que usas en el teléfono no está pensada para
         conectarse a sistemas automáticos, y hacerlo con herramientas no oficiales expone el número a un bloqueo. Lo
         explicamos en detalle en{' '}
-        <Link href="/blog/whatsapp-business-app-vs-api-ia">WhatsApp Business App vs. API para usar IA</Link>.
+        <Link href="/learning-hub/whatsapp-business-app-vs-api-ia">WhatsApp Business App vs. API para usar IA</Link>.
       </p>
 
       <h3>Precios en dólares y en bolívares</h3>
@@ -184,7 +184,7 @@ export default function Post() {
         pantalla enviada por WhatsApp. La IA puede leer esa imagen, extraer referencia, monto y fecha, compararlos con
         lo que se esperaba y dejar el pago listo para que alguien de administración lo confirme contra el banco. Es uno
         de los flujos que más horas libera; lo desarrollamos paso a paso en{' '}
-        <Link href="/blog/automatizar-whatsapp-pago-movil-bcv">
+        <Link href="/learning-hub/automatizar-whatsapp-pago-movil-bcv">
           cómo automatizar WhatsApp con Pago Móvil y la tasa BCV
         </Link>
         .
@@ -231,9 +231,9 @@ export default function Post() {
       <p>
         Tu equipo sigue trabajando con las mismas herramientas; la diferencia es que una parte del trabajo ya llega
         hecha. Si quieres ver el enfoque con más detalle, lee{' '}
-        <Link href="/blog/ia-sin-cambiar-crm-n8n">cómo agregar IA sin cambiar tu CRM usando n8n</Link>. Y si estás
+        <Link href="/learning-hub/ia-sin-cambiar-crm-n8n">cómo agregar IA sin cambiar tu CRM usando n8n</Link>. Y si estás
         evaluando plataformas, comparamos opciones en{' '}
-        <Link href="/blog/n8n-vs-make-zapier-pymes">n8n vs. Make vs. Zapier para pymes</Link>.
+        <Link href="/learning-hub/n8n-vs-make-zapier-pymes">n8n vs. Make vs. Zapier para pymes</Link>.
       </p>
       <blockquote>
         <p>
@@ -377,7 +377,7 @@ export default function Post() {
       </ul>
       <p>
         Desglosamos cada componente y cómo estimarlo para tu caso en{' '}
-        <Link href="/blog/cuanto-cuesta-automatizar-ia-whatsapp">cuánto cuesta automatizar con IA en WhatsApp</Link>.
+        <Link href="/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp">cuánto cuesta automatizar con IA en WhatsApp</Link>.
       </p>
 
       <h2 id="riesgos">Riesgos y cómo evitarlos</h2>
@@ -483,7 +483,7 @@ export default function Post() {
         Para automatizar con la API oficial, el número se conecta a la plataforma de WhatsApp Business de Meta en lugar
         de la app del teléfono. Tu equipo sigue atendiendo desde una bandeja compartida y el cliente no nota el cambio
         de canal: sigue escribiendo al mismo lugar. Revisa las diferencias en{' '}
-        <Link href="/blog/whatsapp-business-app-vs-api-ia">app vs. API de WhatsApp Business</Link>.
+        <Link href="/learning-hub/whatsapp-business-app-vs-api-ia">app vs. API de WhatsApp Business</Link>.
       </p>
 
       <h3>¿La IA puede confirmar pagos sola?</h3>

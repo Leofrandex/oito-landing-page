@@ -174,7 +174,7 @@ export const AUTOMATIZACION_PROCESOS: ServicePageContent = {
       desc: 'Una web rápida que envía cada lead directo a tus flujos.',
     },
     {
-      href: '/blog/ia-sin-cambiar-crm-n8n',
+      href: '/learning-hub/ia-sin-cambiar-crm-n8n',
       label: 'Guía: IA sin cambiar tu CRM',
       desc: 'Cómo sumar IA a tu operación con n8n y las herramientas que ya tienes.',
     },

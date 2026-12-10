@@ -169,7 +169,7 @@ export const AGENTES_IA_WHATSAPP: ServicePageContent = {
       desc: 'Una web rápida que lleva a tus visitantes directo a tu agente.',
     },
     {
-      href: '/blog/automatizar-whatsapp-pago-movil-bcv',
+      href: '/learning-hub/automatizar-whatsapp-pago-movil-bcv',
       label: 'Guía: WhatsApp, Pago Móvil y tasa BCV',
       desc: 'Cómo automatizar la venta por WhatsApp con pagos locales.',
     },

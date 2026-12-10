@@ -42,7 +42,7 @@ export default function Post() {
         varían según el alcance y porque algunos (como las tarifas de Meta) cambian con el tiempo.
         Lo que sí te llevas es un método para estimar si te conviene. Si todavía estás ubicándote
         en el tema, empieza por la{' '}
-        <Link href="/blog/guia-ia-pymes-venezuela">guía de IA para pymes en Venezuela</Link>.
+        <Link href="/learning-hub/guia-ia-pymes-venezuela">guía de IA para pymes en Venezuela</Link>.
       </p>
 
       <h2 id="por-que-no-hay-precio-unico">Por qué no hay un precio único</h2>
@@ -126,7 +126,7 @@ export default function Post() {
           página oficial de precios de WhatsApp Business Platform
         </a>{' '}
         antes de proyectar. Si aún no tienes claro si necesitas la API o te basta la app, lee{' '}
-        <Link href="/blog/whatsapp-business-app-vs-api-ia">
+        <Link href="/learning-hub/whatsapp-business-app-vs-api-ia">
           WhatsApp Business App vs API para usar IA
         </Link>
         .

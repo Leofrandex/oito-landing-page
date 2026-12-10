@@ -110,7 +110,7 @@ html {
 html,
 body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip; /* clip (no hidden): recorta sin volver al body contenedor de scroll, así position: sticky funciona */
     font-family: var(--font-dm-sans), system-ui, sans-serif;
     /* Dark base: where the fixed threads canvas is transparent, this shows through */
     background-color: var(--forest-deep);

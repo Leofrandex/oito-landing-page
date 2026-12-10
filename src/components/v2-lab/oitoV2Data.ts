@@ -112,6 +112,8 @@ export const SOLUTIONS_ITEMS: SolutionItem[] = [
     summary:
       'Construimos herramientas internas, portales para clientes y aplicaciones web rápidas adaptadas a cómo opera realmente tu empresa.',
     image: '/v2/sol-3.jpg',
+    href: '/software-a-medida',
+    hrefLabel: 'Ver software a medida',
     highlights: [
       'Interfaces limpias y fáciles de usar para todo tu equipo',
       'Inteligencia Artificial integrada para buscar y resumir información',
@@ -265,7 +267,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: 'Agentes de IA', href: '/agentes-ia-whatsapp' },
       { label: 'Automatización', href: '/automatizacion-procesos' },
-      { label: 'Software a medida', href: '/#soluciones' },
+      { label: 'Software a medida', href: '/software-a-medida' },
       { label: 'Páginas web', href: '/desarrollo-web' },
     ],
   },
@@ -275,7 +277,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Metodología', href: '/#metodologia' },
       // { label: 'Quiénes somos', href: '#nosotros' }, // Oculto hasta tener material del equipo
       { label: 'Preguntas frecuentes', href: '/#faq' },
-      { label: 'Blog', href: '/blog' },
+      { label: 'Learning hub', href: '/learning-hub' },
       { label: 'Hub de enlaces', href: '/links' },
     ],
   },

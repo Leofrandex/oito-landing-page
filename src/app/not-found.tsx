@@ -3,7 +3,7 @@ import Link from 'next/link';
 import LabNavigation from '@/components/v2-lab/LabNavigation';
 import LabFooter from '@/components/v2-lab/LabFooter';
 import styles from '@/components/v2-lab/lab.module.css';
-import b from './blog/blog.module.css';
+import b from './learning-hub/blog.module.css';
 
 export const metadata: Metadata = { title: 'Página no encontrada | oito' };
 
@@ -17,7 +17,7 @@ export default function NotFound() {
           <p className={b.byline}>Puede que el enlace esté viejo o mal escrito.</p>
           <p style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
             <Link href="/" className={styles.btnPrimaryPill}>Volver al inicio</Link>
-            <Link href="/blog" className={styles.btnGhostPill}>Ver el blog</Link>
+            <Link href="/learning-hub" className={styles.btnGhostPill}>Ir al learning hub</Link>
           </p>
         </div>
       </section>

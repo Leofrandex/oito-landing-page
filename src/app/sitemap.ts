@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/desarrollo-web", "2026-12-09"],
     ["/agentes-ia-whatsapp", "2026-12-09"],
     ["/automatizacion-procesos", "2026-12-09"],
+    ["/software-a-medida", "2026-12-10"],
     ["/blog", "2026-12-09"],
   ];
   return [

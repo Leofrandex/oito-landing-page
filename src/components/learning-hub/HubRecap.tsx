@@ -192,6 +192,8 @@ export default function HubRecap() {
                             autoComplete="email"
                             placeholder="tu@empresa.com"
                             aria-label="Correo electrónico"
+                            aria-invalid={!!error}
+                            aria-describedby={error ? 'recap-error' : undefined}
                             value={correo}
                             onChange={(e) => setCorreo(e.target.value)}
                           />
@@ -207,6 +209,8 @@ export default function HubRecap() {
                             autoComplete="name"
                             placeholder="Tu nombre"
                             aria-label="Nombre"
+                            aria-invalid={!!error}
+                            aria-describedby={error ? 'recap-error' : undefined}
                             value={nombre}
                             onChange={(e) => setNombre(e.target.value)}
                           />
@@ -255,7 +259,7 @@ export default function HubRecap() {
                     </motion.div>
                   </AnimatePresence>
                   {error && (
-                    <p className={h.stepError} role="alert">
+                    <p id="recap-error" className={h.stepError} role="alert">
                       {error}
                     </p>
                   )}

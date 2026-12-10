@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: ['/learning-hub/hub-hero.webp'],
   },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/learning-hub/hub-hero.webp'] },
 };
 
 const PURPOSE_IMAGES = [1, 2, 3, 4, 5, 6].map((n) => `/learning-hub/hub-${n}.webp`);

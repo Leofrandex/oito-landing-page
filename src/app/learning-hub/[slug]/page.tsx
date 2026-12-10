@@ -39,6 +39,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: meta.updated ?? meta.date,
       images: [`${SITE_URL}${COVERS[meta.slug]}`],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: meta.title,
+      description: meta.description,
+      images: [`${SITE_URL}${COVERS[meta.slug]}`],
+    },
   };
 }
 

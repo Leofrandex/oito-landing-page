@@ -3,9 +3,8 @@ import h from './hub.module.css';
 
 export default function HubPurpose({ purposeImages }: { purposeImages: string[] }) {
   // dos filas de fotos en movimiento con la cita y el propósito intercalados (desfasados entre filas)
-  const covers = purposeImages;
-  const rowA = [covers[0], 'quote', covers[1], covers[2]];
-  const rowB = [covers[3], covers[4], 'text', covers[5] ?? covers[0]];
+  const rowA = [purposeImages[0], 'quote', purposeImages[1], purposeImages[2]];
+  const rowB = [purposeImages[3], purposeImages[4], 'text', purposeImages[5] ?? purposeImages[0]];
   const renderCard = (src: string, key: number, hidden: boolean) => {
     if (src === 'quote')
       return (

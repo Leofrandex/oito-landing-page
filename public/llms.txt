@@ -10,13 +10,13 @@ Operamos en español de forma remota desde Venezuela (Caracas). Integramos soluc
 - [Desarrollo de páginas web](https://oitove.com/desarrollo-web): Landing pages, sitios corporativos y web apps a medida con Next.js en Venezuela, optimizados para SEO y conversión por WhatsApp.
 - [Agentes de IA para WhatsApp](https://oitove.com/agentes-ia-whatsapp): Asistentes de ventas y atención en la API oficial de WhatsApp, entrenados con el catálogo de la empresa, con derivación a humano, tasa BCV y lectura de comprobantes de Pago Móvil.
 - [Automatización de procesos](https://oitove.com/automatizacion-procesos): Flujos con n8n e IA para cotizaciones, cobranza, CRM y reportes, sin cambiar las herramientas que la empresa ya usa.
-- [Blog](https://oitove.com/blog): Guías prácticas de IA y automatización para pymes en Venezuela.
+- [oito learning hub](https://oitove.com/learning-hub): Guías prácticas de IA y automatización para pymes en Venezuela.
 
 ## Guías destacadas
 
-- [Guía de IA y automatización para pymes en Venezuela](https://oitove.com/blog/guia-ia-pymes-venezuela)
-- [Cuánto cuesta automatizar con IA o un agente de WhatsApp](https://oitove.com/blog/cuanto-cuesta-automatizar-ia-whatsapp)
-- [WhatsApp, Pago Móvil y tasa BCV automatizados](https://oitove.com/blog/automatizar-whatsapp-pago-movil-bcv)
+- [Guía de IA y automatización para pymes en Venezuela](https://oitove.com/learning-hub/guia-ia-pymes-venezuela)
+- [Cuánto cuesta automatizar con IA o un agente de WhatsApp](https://oitove.com/learning-hub/cuanto-cuesta-automatizar-ia-whatsapp)
+- [WhatsApp, Pago Móvil y tasa BCV automatizados](https://oitove.com/learning-hub/automatizar-whatsapp-pago-movil-bcv)
 
 ## Canales de contacto
 

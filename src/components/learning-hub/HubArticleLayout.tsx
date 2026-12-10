@@ -43,21 +43,25 @@ export default function HubArticleLayout({ post, answer, toc, children }: Props)
     };
   }, [toc]);
 
+  const tocList = (
+    <ol>
+      {toc.map((t) => (
+        <li key={t.id}>
+          <a href={`#${t.id}`} aria-current={active === t.id ? 'true' : undefined}>
+            {t.label}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+
   return (
     <div className={styles.sectionPad}>
       <div className={styles.container}>
         <div className={h.b13Grid}>
           <nav className={h.b13Toc} aria-label="Contenido del artículo">
             <p>En este artículo</p>
-            <ol>
-              {toc.map((t) => (
-                <li key={t.id}>
-                  <a href={`#${t.id}`} aria-current={active === t.id ? 'true' : undefined}>
-                    {t.label}
-                  </a>
-                </li>
-              ))}
-            </ol>
+            {tocList}
             <p className={styles.mutedText} style={{ fontWeight: 400, marginTop: 18 }}>
               {post.readingMinutes} min de lectura
             </p>
@@ -77,9 +81,13 @@ export default function HubArticleLayout({ post, answer, toc, children }: Props)
                 {post.category} · <time dateTime={post.date}>{post.dateLabel}</time> · {post.readingMinutes} min
               </span>
             </div>
+            <details className={h.b13TocMobile}>
+              <summary>En este artículo</summary>
+              {tocList}
+            </details>
             <div className={h.b13Cover}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={post.cover} alt="" className={h.cover} />
+              <img src={post.cover} alt="" className={h.cover} fetchPriority="high" />
             </div>
             {children}
           </article>

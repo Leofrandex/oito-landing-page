@@ -645,6 +645,10 @@
   border-left-color: #09bc8a;
 }
 
+.b13TocMobile {
+  display: none;
+}
+
 .b13Title {
   font-size: clamp(2.2rem, 4.4vw, 3.4rem);
   font-weight: 700;
@@ -689,7 +693,47 @@
     gap: 32px;
   }
   .b13Toc {
-    position: static;
+    display: none;
+  }
+  .b13TocMobile {
+    display: block;
+    margin: 0 0 24px;
+    border: 1px solid rgba(9, 188, 138, 0.28);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0 18px;
+  }
+  .b13TocMobile summary {
+    cursor: pointer;
+    padding: 14px 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f4fcf9;
+    list-style-position: inside;
+  }
+  .b13TocMobile summary::marker {
+    color: #09bc8a;
+  }
+  .b13TocMobile ol {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+    border-left: 2px solid rgba(255, 255, 255, 0.08);
+  }
+  .b13TocMobile a {
+    display: block;
+    padding: 8px 0 8px 18px;
+    margin-left: -2px;
+    border-left: 2px solid transparent;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    color: rgba(234, 255, 246, 0.6);
+    text-decoration: none;
+  }
+  .b13TocMobile a[aria-current='true'] {
+    color: #f4fcf9;
+    font-weight: 600;
+    border-left-color: #09bc8a;
   }
   .b2Row {
     grid-template-columns: 96px minmax(0, 1fr);

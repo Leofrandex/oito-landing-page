@@ -16,6 +16,8 @@ const LOGOS = [
   { id: 'logo-svg-1-sello', label: 'SVG 1 (Sello)', hint: 'oito + barra mint + learning/hub apilado', src: '/learning-hub/logos/logo-svg-1-sello.svg' },
   { id: 'logo-svg-2-ruta', label: 'SVG 2 (Ruta)', hint: 'Una línea con trazo de progreso entre dos nodos', src: '/learning-hub/logos/logo-svg-2-ruta.svg' },
   { id: 'logo-svg-3-bloque', label: 'SVG 3 (Bloque)', hint: 'learning/hub en bloque con etiqueta oito', src: '/learning-hub/logos/logo-svg-3-bloque.svg' },
+  { id: 'logo-svg-4-arco', label: 'SVG 4 (Arco · Outfit)', hint: 'Réplica de NB 2 en SVG, Outfit 500', src: '/learning-hub/logos/logo-svg-4-arco.svg' },
+  { id: 'logo-svg-4-arco-varela', label: 'SVG 4b (Arco · Varela)', hint: 'Réplica de NB 2 con Varela Round, la fuente del wordmark de oito', src: '/learning-hub/logos/logo-svg-4-arco-varela.svg' },
   { id: 'logo-nb-1', label: 'NB 1', hint: 'Nano Banana 3: oito grande y learning hub debajo', src: '/learning-hub/logos/logo-nb-1.webp' },
   { id: 'logo-nb-2', label: 'NB 2', hint: 'Nano Banana 3: una línea con puntos de la i conectados', src: '/learning-hub/logos/logo-nb-2.webp' },
   { id: 'logo-nb-3', label: 'NB 3', hint: 'Nano Banana 3: bloque editorial con oito como etiqueta', src: '/learning-hub/logos/logo-nb-3.webp' },
@@ -73,7 +75,7 @@ export default function PreviewHubClient({
   heroImage: string;
   purposeImages: string[];
 }) {
-  const [logo, setLogo] = useState('logo-svg-1-sello');
+  const [logo, setLogo] = useState('logo-svg-4-arco');
   const [hero, setHero] = useState<HeroVariantId>('hero-10');
   const [purpose, setPurpose] = useState<PurposeVariantId>('about-12');
   const [articles, setArticles] = useState<ArticlesVariantId>('blog-10');

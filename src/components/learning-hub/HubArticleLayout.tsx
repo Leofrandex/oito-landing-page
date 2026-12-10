@@ -19,15 +19,28 @@ export default function HubArticleLayout({ post, answer, toc, children }: Props)
 
   useEffect(() => {
     const els = toc.map((t) => document.getElementById(t.id)).filter((el): el is HTMLElement => !!el);
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: '0px 0px -70% 0px' },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    if (!els.length) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const limit = window.innerHeight * 0.35;
+      let current = els[0].id;
+      for (const el of els) {
+        if (el.getBoundingClientRect().top <= limit) current = el.id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, [toc]);
 
   return (

@@ -37,7 +37,7 @@ Umbrales de Google: LCP bueno < 2,5 s · TBT bueno < 200 ms · CLS bueno < 0,1.
    - Agentes → cuánto cuesta, Pago Móvil/BCV, App vs API
    - Automatización → IA sin cambiar de CRM, n8n vs Make
    - Software y Web → guía pilar
-3. **Tracker de Apollo (Baja · 5 min).** Hoy carga con `afterInteractive` y un `nocache` aleatorio que impide el caché del navegador. Pasarlo a `lazyOnload` y quitar el `nocache` saca trabajo del arranque.
+3. ~~**Tracker de Apollo.**~~ ✅ Eliminado de la página (2026-12-10): ya no carga ningún script de terceros fuera de Vercel.
 4. **Fuente Varela Round sin preload (Baja · 2 min).** Solo se usa en el wordmark "oito"; no necesita competir con el texto del hero.
 
 ### Necesita tu decisión

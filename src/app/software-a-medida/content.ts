@@ -39,13 +39,13 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
           tag: 'Clientes',
           title: 'Portales para clientes',
           desc: 'Un espacio donde tus clientes consultan sus pedidos, documentos y estados de cuenta sin escribirte cada vez, conectado a los datos de tu operación.',
-          bullets: ['Acceso seguro por cliente', 'Seguimiento de pedidos y servicios', 'Documentos y firmas digitales'],
+          bullets: ['Acceso seguro por cliente', 'Seguimiento de pedidos y servicios', 'Consulta de pedidos y servicios'],
         },
         {
           tag: 'Campo',
           title: 'Apps móviles',
           desc: 'Apps para tu equipo en la calle o en planta: registran visitas, evidencia y datos en el sitio, incluso sin señal, y se sincronizan cuando vuelve la conexión.',
-          bullets: ['Funcionamiento sin conexión', 'Fotos, GPS y firmas en el sitio', 'Sincronización con tu panel'],
+          bullets: ['Funcionamiento sin conexión', 'Fotos y GPS verificados en el sitio', 'Sincronización con tu panel'],
         },
       ],
     },
@@ -99,7 +99,7 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
       ['Trabajo en campo', 'Apps que funcionan sin conexión y sincronizan después', 'Notas en papel o fotos por WhatsApp que se transcriben luego'],
       ['Información en tiempo real', 'Paneles actualizados con lo que ocurre en la operación', 'Se consolida a mano al final del día o la semana'],
       ['Integraciones', 'Conectado con SAP, Excel y WhatsApp', 'Copiar y pegar entre archivos y sistemas'],
-      ['Accesos y permisos', 'Roles por área y registro de quién hizo qué', 'Quien tiene el archivo, tiene todo el acceso'],
+      ['Accesos y permisos', 'Accesos y vistas según el rol de cada persona', 'Quien tiene el archivo, tiene todo el acceso'],
       ['Propiedad del código y datos', 'Código y datos a nombre de tu empresa', 'La información depende de archivos y de las personas que los manejan'],
     ],
   },
@@ -117,7 +117,7 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
       },
       {
         title: 'Lanzamiento y soporte',
-        desc: 'Ponemos el sistema en producción, capacitamos a tu equipo y seguimos dando soporte y mejoras a medida que cambia tu operación.',
+        desc: 'Ponemos el sistema en producción y te acompañamos con soporte a medida que cambia tu operación.',
       },
     ],
   },
@@ -144,7 +144,7 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
     },
     {
       q: '¿De quién es el código y los datos?',
-      a: 'Tuyos. El código, la base de datos y las cuentas quedan a nombre de tu empresa, y te entregamos la documentación necesaria para que no dependas de nosotros.',
+      a: 'Tuyos. El código, la base de datos y las cuentas quedan a nombre de tu empresa, así que no quedas atado a nosotros.',
     },
   ],
   related: [

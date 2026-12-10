@@ -92,4 +92,8 @@ Del mismo brainstorm: el hero deja UNA sola mención de "automatización" (la l�
 - **Soluciones:** con hover o foco de teclado abre un **mini dock** de íconos con las 4 soluciones (`FOOTER_COLUMNS[0]`). El clic lleva a `/#soluciones`. En táctil, el primer toque abre el mini dock, con etiquetas visibles y "Todas las soluciones".
 - El enlace de cada tarjeta en Soluciones es un **botón** (`btnGhostPill`).
 - **Software a medida tendrá página propia**, pero antes se rediseña la plantilla `ServicePage` en una sesión aparte (el usuario trae referencias). Mientras tanto apunta a `/#soluciones`.
-- **Idea en evaluación:** "oito learning hub" que reúna el blog y el archivo del newsletter. Pendiente de brainstorming. Las URLs del blog conviene decidirlas antes del primer deploy.
+- **oito learning hub — nombre y estructura ✅ FIJADO (2026-12-09):**
+  - Nombre: **oito learning hub**. Slug: **`/learning-hub`** (reemplaza `/blog`, que nunca se publicó en `main`). Los artículos viven en `/learning-hub/<slug>`; `/blog` redirige al hub.
+  - Secciones, en orden: 1) Hero (qué es el learning hub) · 2) Propósito (sección breve) · 3) Artículo destacado + lista de artículos · 4) CTA a oito recap.
+  - Sin archivo de ediciones pasadas del recap por ahora.
+  - Pendiente: el recap va con formulario en la página o con botón a `/links`. El diseño de cada sección se define con referencias del usuario, sección por sección.

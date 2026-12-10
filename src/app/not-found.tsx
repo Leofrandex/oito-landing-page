@@ -3,7 +3,7 @@ import Link from 'next/link';
 import LabNavigation from '@/components/v2-lab/LabNavigation';
 import LabFooter from '@/components/v2-lab/LabFooter';
 import styles from '@/components/v2-lab/lab.module.css';
-import b from './blog/blog.module.css';
+import b from './learning-hub/blog.module.css';
 
 export const metadata: Metadata = { title: 'Página no encontrada | oito' };
 

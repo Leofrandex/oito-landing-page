@@ -19,12 +19,16 @@ const INTERESES = [
 
 const STEPS = ['Correo', 'Nombre', 'Intereses', 'Enviar'];
 
-// Cómo se completa la frase del correo de muestra: "aquí tienes tu newsletter para …"
-const PARA: Record<string, string> = {
-  optimizar_procesos: 'optimizar los procesos de tu empresa',
-  dia_a_dia: 'aplicar la IA en tu día a día',
-  educacion: 'aprender y enseñar con IA',
-  otros: 'estar al día con la IA',
+// Primer párrafo del correo de muestra según el interés elegido en el paso 3.
+const INTRO: Record<string, string> = {
+  optimizar_procesos:
+    'Esta semana te traemos ideas concretas para quitarle tareas repetitivas a tu equipo y que tu empresa rinda más con el mismo esfuerzo.',
+  dia_a_dia:
+    'Esta semana te traemos herramientas de IA que puedes usar hoy mismo para ganar tiempo en tu trabajo y en tu día a día.',
+  educacion:
+    'Esta semana te traemos recursos para aprender IA desde cero y explicarla con claridad, en un salón de clases o en tu equipo.',
+  otros:
+    'Esta semana te traemos lo más importante del mundo de la IA, contado sin tecnicismos para que siempre estés al día.',
 };
 
 /** Alto del contenido medido en vivo, para animar el contenedor en vez de saltar. */
@@ -279,7 +283,7 @@ export default function HubRecap() {
           <MailPreview
             correo={step > 0 ? correo.trim() : ''}
             nombre={step > 1 ? nombre.trim().split(' ')[0] : ''}
-            para={step > 2 ? PARA[interes] ?? '' : ''}
+            intro={step > 2 ? INTRO[interes] ?? '' : ''}
             state={status === 'success' ? 'sent' : status === 'loading' ? 'sending' : step === 3 ? 'ready' : 'draft'}
           />
         </div>
@@ -314,7 +318,7 @@ function Field({ value, fallback }: { value: string; fallback: string }) {
 }
 
 /** Correo de muestra que se completa con lo que la persona va confirmando en cada paso. */
-function MailPreview(props: { correo: string; nombre: string; para: string; state: keyof typeof STATE_LABEL }) {
+function MailPreview(props: { correo: string; nombre: string; intro: string; state: keyof typeof STATE_LABEL }) {
   const sent = props.state === 'sent';
 
   return (
@@ -342,14 +346,9 @@ function MailPreview(props: { correo: string; nombre: string; para: string; stat
         <p>
           Hola <Field value={props.nombre} fallback="…" />,
         </p>
-        <p>
-          aquí tienes tu newsletter para <Field value={props.para} fallback="…" />.
+        <p style={{ margin: '6px 0 16px' }}>
+          <Field value={props.intro} fallback="Elige qué te interesa y aquí verás cómo empieza tu edición." />
         </p>
-        <div className={h.mailSkeleton} aria-hidden="true">
-          <span style={{ width: '92%' }} />
-          <span style={{ width: '78%' }} />
-          <span style={{ width: '85%' }} />
-        </div>
         <RecapCover />
       </motion.div>
     </div>

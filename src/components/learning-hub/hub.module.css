@@ -1068,19 +1068,6 @@
   color: rgba(234, 255, 246, 0.82);
 }
 
-.mailSkeleton {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 14px 0 16px;
-}
-
-.mailSkeleton span {
-  height: 7px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.07);
-}
-
 /* ===== Página de artículo · Blog 13: índice lateral con progreso ===== */
 .b13Grid {
   display: grid;

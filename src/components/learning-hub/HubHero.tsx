@@ -41,7 +41,7 @@ const FAN = [
   { x: '8%', y: 46, rotate: 9 },
 ];
 
-export default function HubHero({ variant, posts }: { variant: HeroVariantId; posts: HubPost[] }) {
+export default function HubHero({ variant, posts, image }: { variant: HeroVariantId; posts: HubPost[]; image: string }) {
   const [pillar] = posts;
 
   if (variant === 'hero-10') {
@@ -81,7 +81,7 @@ export default function HubHero({ variant, posts }: { variant: HeroVariantId; po
       <div className={h.h43}>
         <div className={h.h43Media} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={pillar.cover} alt="" className={h.cover} />
+          <img src={image} alt="" className={h.cover} />
         </div>
         <div className={styles.container}>
           <div className={h.h43Text}>
@@ -112,7 +112,7 @@ export default function HubHero({ variant, posts }: { variant: HeroVariantId; po
       <div className={h.h47Frame}>
         <div className={h.h47Media} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={pillar.cover} alt="" className={h.cover} />
+          <img src={image} alt="" className={h.cover} />
         </div>
         <div className={h.h47Panel}>
           <Copy posts={posts} />

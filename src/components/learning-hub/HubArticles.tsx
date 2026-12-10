@@ -159,10 +159,17 @@ export default function HubArticles({ variant, posts }: { variant: ArticlesVaria
                 <div>
                   <h3 className={styles.heading}>{p.h1}</h3>
                   <p className={styles.mutedText}>{p.description}</p>
+                  <span className={`${h.meta} ${h.b2MetaSm}`} style={{ marginTop: 8 }}>
+                    <strong>{p.category}</strong>
+                    <span className={h.dot} />
+                    {p.readingMinutes} min de lectura
+                  </span>
                 </div>
-                <time dateTime={p.date} className={h.b2Date}>
-                  {p.dateLabel}
-                </time>
+                <span className={h.b2Date}>
+                  <time dateTime={p.date}>{p.dateLabel}</time>
+                  <br />
+                  {p.readingMinutes} min de lectura
+                </span>
               </Link>
             </li>
           ))}

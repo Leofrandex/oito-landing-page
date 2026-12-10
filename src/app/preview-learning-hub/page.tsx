@@ -11,8 +11,18 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// Portadas provisionales (fotos del home) hasta que cada artículo tenga la suya.
-const COVERS = ['/v2/sol-1.jpg', '/v2/method-2.jpg', '/v2/sol-3.jpg', '/v2/method-1.jpg', '/v2/sol-2.jpg', '/v2/method-3.jpg'];
+// Portadas generadas para cada artículo (Nano Banana 3), en el orden de POSTS.
+const COVERS = [
+  'art-guia-ia-pymes',
+  'art-cuanto-cuesta',
+  'art-pago-movil-bcv',
+  'art-ia-sin-crm',
+  'art-whatsapp-app-vs-api',
+  'art-n8n-make-zapier',
+].map((n) => `/learning-hub/${n}.webp`);
+
+const HUB_HERO = '/learning-hub/hub-hero.webp';
+const PURPOSE_IMAGES = [1, 2, 3, 4, 5, 6].map((n) => `/learning-hub/hub-${n}.webp`);
 
 export default function PreviewLearningHubPage() {
   const posts: HubPost[] = POSTS.map(({ meta }, i) => ({
@@ -30,8 +40,10 @@ export default function PreviewLearningHubPage() {
   return (
     <PreviewHubClient
       posts={posts}
+      heroImage={HUB_HERO}
+      purposeImages={PURPOSE_IMAGES}
       article={
-        <HubArticleLayout post={posts[0]} answer={meta.answer} toc={meta.toc}>
+        <HubArticleLayout key="articulo" post={posts[0]} answer={meta.answer} toc={meta.toc}>
           <div className={b.prose}>
             <Body />
           </div>

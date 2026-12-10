@@ -1,8 +1,8 @@
-﻿'use client';
+'use client';
 
-import { Fragment, useRef, useState, type FormEvent } from 'react';
+import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'; // m + LazyMotion (SiteChrome)
-import { Check, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Check, CheckCircle2, ArrowRight, Send } from 'lucide-react';
 import RecapCover from '@/components/v2-lab/RecapCover';
 import styles from '@/components/v2-lab/lab.module.css';
 import h from './hub.module.css';
@@ -19,6 +19,28 @@ const INTERESES = [
 
 const STEPS = ['Correo', 'Nombre', 'Intereses', 'Enviar'];
 
+// Cómo se completa la frase del correo de muestra: "aquí tienes tu newsletter para …"
+const PARA: Record<string, string> = {
+  optimizar_procesos: 'optimizar los procesos de tu empresa',
+  dia_a_dia: 'aplicar la IA en tu día a día',
+  educacion: 'aprender y enseñar con IA',
+  otros: 'estar al día con la IA',
+};
+
+/** Alto del contenido medido en vivo, para animar el contenedor en vez de saltar. */
+function useMeasuredHeight<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [height, setHeight] = useState<number | 'auto'>('auto');
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setHeight(entry.borderBoxSize?.[0]?.blockSize ?? el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, height] as const;
+}
+
 export default function HubRecap() {
   const reduce = useReducedMotion() ?? false;
   const [step, setStep] = useState(0);
@@ -30,6 +52,7 @@ export default function HubRecap() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
 
   const bodyRef = useRef<HTMLDivElement>(null);
+  const [measureRef, boxHeight] = useMeasuredHeight<HTMLDivElement>();
   const touched = useRef(false);
 
   const go = (to: number) => {
@@ -104,6 +127,12 @@ export default function HubRecap() {
               correo. Te das de baja en un clic.
             </p>
 
+            <motion.div
+              animate={{ height: typeof boxHeight === 'number' ? boxHeight + 80 : 'auto' }}
+              transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 32 }}
+              style={{ overflow: 'hidden', margin: -40, padding: 40 }}
+            >
+            <div ref={measureRef}>
             {status === 'success' ? (
               <div className={h.stepper} role="status">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, color: '#00ffaa', marginBottom: 6 }}>
@@ -243,13 +272,86 @@ export default function HubRecap() {
                 </div>
               </form>
             )}
+            </div>
+            </motion.div>
           </div>
 
-          <div className={styles.previewCard} style={{ padding: '18px 16px', width: '100%' }}>
-            <RecapCover />
-          </div>
+          <MailPreview
+            correo={step > 0 ? correo.trim() : ''}
+            nombre={step > 1 ? nombre.trim().split(' ')[0] : ''}
+            para={step > 2 ? PARA[interes] ?? '' : ''}
+            state={status === 'success' ? 'sent' : status === 'loading' ? 'sending' : step === 3 ? 'ready' : 'draft'}
+          />
         </div>
       </div>
+    </div>
+  );
+}
+
+
+const STATE_LABEL = {
+  draft: 'Borrador',
+  ready: 'Listo para enviar',
+  sending: 'Enviando…',
+  sent: 'Entregado',
+} as const;
+
+function Field({ value, fallback }: { value: string; fallback: string }) {
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.span
+        key={value || 'empty'}
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -6 }}
+        transition={{ duration: 0.25 }}
+        className={value ? h.mailFilled : h.mailEmpty}
+      >
+        {value || fallback}
+      </motion.span>
+    </AnimatePresence>
+  );
+}
+
+/** Correo de muestra que se completa con lo que la persona va confirmando en cada paso. */
+function MailPreview(props: { correo: string; nombre: string; para: string; state: keyof typeof STATE_LABEL }) {
+  const sent = props.state === 'sent';
+
+  return (
+    <div className={`${styles.previewCard} ${h.mail}`} aria-label="Vista previa de tu correo">
+      <div className={h.mailTop}>
+        <strong style={{ color: '#09bc8a' }}>
+          <span className={styles.wordmark}>oito</span> recap
+        </strong>
+        <span className={`${h.mailState} ${sent ? h.mailStateSent : ''}`}>
+          {sent ? <Check size={13} strokeWidth={2.5} /> : props.state === 'sending' ? <Send size={12} /> : null}
+          {STATE_LABEL[props.state]}
+        </span>
+      </div>
+      <div className={h.mailRow}>
+        <span>Para</span> <Field value={props.correo} fallback="tu@empresa.com" />
+      </div>
+      <div className={h.mailRow}>
+        <span>Asunto</span> <span className={h.mailFilled}>Tu oito recap de esta semana</span>
+      </div>
+      <motion.div
+        className={h.mailBody}
+        animate={sent ? { y: [0, -6, 0] } : { y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <p>
+          Hola <Field value={props.nombre} fallback="…" />,
+        </p>
+        <p>
+          aquí tienes tu newsletter para <Field value={props.para} fallback="…" />.
+        </p>
+        <div className={h.mailSkeleton} aria-hidden="true">
+          <span style={{ width: '92%' }} />
+          <span style={{ width: '78%' }} />
+          <span style={{ width: '85%' }} />
+        </div>
+        <RecapCover />
+      </motion.div>
     </div>
   );
 }

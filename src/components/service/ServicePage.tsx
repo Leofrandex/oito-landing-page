@@ -6,6 +6,7 @@ import LabFooter from '@/components/v2-lab/LabFooter';
 import { FaqDetailsList } from '@/components/v2-lab/LabFaq';
 import { OITO_WHATSAPP } from '@/components/v2-lab/oitoV2Data';
 import { buildServiceJsonLd, jsonLdHtml } from '@/lib/seo';
+import { AnswerBlock, ComparisonBlock, FeatureSection, type Comparison } from './ServiceBlocks';
 import styles from '@/components/v2-lab/lab.module.css';
 import s from './service.module.css';
 
@@ -33,12 +34,7 @@ export type ServicePageContent = {
   }[];
   /** Bloque de prosa opcional (contexto local, arquitectura…). */
   prose?: { id: string; title: string; paragraphs: string[] }[];
-  comparison?: {
-    title: string;
-    intro: string;
-    columns: [string, string, string];
-    rows: [string, string, string][];
-  };
+  comparison?: Comparison;
   steps: { title: string; intro: string; items: { title: string; desc: string }[] };
   faqs: { q: string; a: string }[];
   related: { href: string; label: string; desc: string }[];
@@ -105,18 +101,17 @@ export default function ServicePage({ c }: { c: ServicePageContent }) {
       </section>
 
       {/* Respuesta directa */}
-      <section className={styles.sectionPad} style={{ paddingTop: 24, paddingBottom: 24 }}>
+      <section id="respuesta" className={styles.sectionPad} style={{ paddingTop: 24, paddingBottom: 24 }}>
         <div className={styles.container}>
-          <div className={s.answer}>
-            <h2 className={styles.heading}>{c.answer.question}</h2>
-            <p>{c.answer.text}</p>
-          </div>
+          <AnswerBlock q={c.answer.question} a={c.answer.text} />
         </div>
       </section>
 
       {c.sections.map((sec) => (
         <section key={sec.id} id={sec.id} className={styles.sectionPad} style={{ paddingTop: 32 }}>
           <div className={styles.container}>
+            {sec.cards.some((card) => card.bullets) ? (
+              <>
             <div style={{ maxWidth: 660, marginBottom: 34 }}>
               <h2 className={`${styles.heading} ${s.h2}`}>{sec.title}</h2>
               <p className={styles.mutedText}>{sec.intro}</p>
@@ -146,6 +141,10 @@ export default function ServicePage({ c }: { c: ServicePageContent }) {
                 </div>
               ))}
             </div>
+              </>
+            ) : (
+              <FeatureSection sec={sec} />
+            )}
           </div>
         </section>
       ))}
@@ -164,34 +163,9 @@ export default function ServicePage({ c }: { c: ServicePageContent }) {
       ))}
 
       {c.comparison && (
-        <section className={styles.sectionPad} style={{ paddingTop: 32 }}>
+        <section id="comparacion" className={styles.sectionPad} style={{ paddingTop: 32 }}>
           <div className={styles.container}>
-            <div style={{ maxWidth: 660, marginBottom: 28 }}>
-              <h2 className={`${styles.heading} ${s.h2}`}>{c.comparison.title}</h2>
-              <p className={styles.mutedText}>{c.comparison.intro}</p>
-            </div>
-            <div className={s.tableWrap}>
-              <table className={s.table}>
-                <thead>
-                  <tr>
-                    {c.comparison.columns.map((col) => (
-                      <th key={col} scope="col">
-                        {col}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {c.comparison.rows.map(([label, a, b]) => (
-                    <tr key={label}>
-                      <th scope="row">{label}</th>
-                      <td>{a}</td>
-                      <td>{b}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ComparisonBlock c={c.comparison} />
           </div>
         </section>
       )}
@@ -243,8 +217,11 @@ export default function ServicePage({ c }: { c: ServicePageContent }) {
           <div className={s.cardGrid}>
             {c.related.map((r) => (
               <Link key={r.href} href={r.href} className={`${styles.previewCard} ${s.relatedCard}`}>
-                <span className={styles.heading} style={{ fontSize: '1.08rem', fontWeight: 700 }}>
-                  {r.label} <ArrowUpRight size={15} strokeWidth={1.75} color="#09bc8a" />
+                <span className={s.relatedHead}>
+                  <span className={styles.heading} style={{ fontSize: '1.08rem', fontWeight: 700 }}>
+                    {r.label}
+                  </span>
+                  <ArrowUpRight size={18} strokeWidth={1.75} color="#09bc8a" style={{ flexShrink: 0 }} aria-hidden="true" />
                 </span>
                 <span className={styles.mutedText} style={{ fontSize: '0.9rem' }}>
                   {r.desc}

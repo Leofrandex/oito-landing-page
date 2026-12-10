@@ -95,10 +95,15 @@ export const AGENTES_IA_WHATSAPP: ServicePageContent = {
     },
   ],
   comparison: {
-    title: 'Agente de IA a medida vs. bot de botones o menú',
+    title: 'Agente de IA a medida vs. bot conversacional',
     intro:
-      'Un bot de menú sirve para dirigir consultas simples, pero se queda corto cuando el cliente escribe como habla. Así se comparan:',
-    columns: ['Criterio', 'Agente de IA a medida (oito)', 'Bot de botones o menú'],
+      'Un bot conversacional de reglas sirve para dirigir consultas simples, pero se queda corto cuando el cliente escribe como habla. Así se comparan:',
+    columns: ['Criterio', 'Agente de IA a medida (oito)', 'Bot conversacional'],
+    groups: [
+      ['Conversación', 3],
+      ['Operación', 3],
+    ],
+    otherStatus: ['no', 'parcial', 'no', 'parcial', 'parcial', 'no'],
     rows: [
       ['Texto libre y audios', 'Entiende mensajes escritos a su manera y notas de voz', 'Solo reconoce opciones numeradas o palabras exactas'],
       ['Respuestas sobre tu catálogo', 'Consulta tu catálogo, precios y políticas en cada respuesta', 'Respuestas fijas que hay que reescribir con cada cambio'],

@@ -104,6 +104,11 @@ export const AUTOMATIZACION_PROCESOS: ServicePageContent = {
     intro:
       'Lo que cambia en el día a día cuando un proceso repetitivo pasa de depender de personas copiando datos a un flujo automatizado:',
     columns: ['Criterio', 'Automatizado con n8n + IA (oito)', 'Proceso manual'],
+    groups: [
+      ['Entrada de datos', 3],
+      ['Seguimiento', 3],
+    ],
+    otherStatus: ['parcial', 'parcial', 'parcial', 'parcial', 'parcial', 'no'],
     rows: [
       ['Captura de solicitudes', 'Se leen y registran solas, vengan por correo, WhatsApp o web', 'Alguien revisa cada canal y copia los datos'],
       ['Documentos y adjuntos', 'La IA extrae los datos de PDF, Excel e imágenes', 'Se transcriben a mano, con riesgo de errores'],

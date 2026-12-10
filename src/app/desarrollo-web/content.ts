@@ -90,6 +90,12 @@ export const DESARROLLO_WEB: ServicePageContent = {
     intro:
       'WordPress funciona para muchos sitios, pero cuando la velocidad, la seguridad y la integración con IA importan, una web a medida en Next.js rinde mejor. Así se comparan en lo que más pesa para una empresa:',
     columns: ['Criterio', 'Next.js a medida (oito)', 'WordPress con plantilla'],
+    groups: [
+      ['Rendimiento', 2],
+      ['Producto', 2],
+      ['Operación', 2],
+    ],
+    otherStatus: ['parcial', 'parcial', 'parcial', 'parcial', 'no', 'parcial'],
     rows: [
       ['Velocidad en móvil', 'Páginas pre-renderizadas e imágenes optimizadas por defecto', 'Depende del tema y de cuántos plugins se acumulen'],
       ['Seguridad', 'Sin plugins de terceros ni panel de administración expuesto', 'Requiere actualizar núcleo y plugins para cerrar vulnerabilidades'],

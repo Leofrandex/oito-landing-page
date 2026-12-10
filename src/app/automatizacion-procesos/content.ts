@@ -162,6 +162,7 @@ export const AUTOMATIZACION_PROCESOS: ServicePageContent = {
       a: 'Los flujos registran cada ejecución y avisan cuando algo no sale como debe. Después de la entrega seguimos dando soporte para corregir y ajustar el flujo cuando cambien tus reglas de negocio.',
     },
   ],
+  guides: ['ia-sin-cambiar-crm-n8n', 'n8n-vs-make-zapier-pymes', 'guia-ia-pymes-venezuela'],
   related: [
     {
       href: '/agentes-ia-whatsapp',

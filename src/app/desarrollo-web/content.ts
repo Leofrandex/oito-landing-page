@@ -149,6 +149,7 @@ export const DESARROLLO_WEB: ServicePageContent = {
       a: 'Sí. Trabajamos de forma remota con empresas de toda Venezuela y con equipos hispanohablantes en otros países. Todo el proceso se coordina por WhatsApp y videollamada.',
     },
   ],
+  guides: ['guia-ia-pymes-venezuela', 'whatsapp-business-app-vs-api-ia'],
   related: [
     {
       href: '/agentes-ia-whatsapp',

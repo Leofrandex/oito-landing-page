@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { getPost } from '@/lib/blog';
+import { HUB_BASE } from '@/components/learning-hub/types';
 import LabNavigation from '@/components/v2-lab/LabNavigation';
 import LabFooter from '@/components/v2-lab/LabFooter';
 import { FaqDetailsList } from '@/components/v2-lab/LabFaq';
@@ -38,6 +40,8 @@ export type ServicePageContent = {
   steps: { title: string; intro: string; items: { title: string; desc: string }[] };
   faqs: { q: string; a: string }[];
   related: { href: string; label: string; desc: string }[];
+  /** Slugs de guías del learning hub sobre el mismo tema (enlazado servicio ↔ guía). */
+  guides?: string[];
 };
 
 export default function ServicePage({ c }: { c: ServicePageContent }) {
@@ -199,6 +203,32 @@ export default function ServicePage({ c }: { c: ServicePageContent }) {
               </Link>
             ))}
           </div>
+          {c.guides && c.guides.length > 0 && (
+            <>
+              <h3 className={styles.heading} style={{ fontSize: '1.15rem', fontWeight: 700, margin: '34px 0 16px' }}>
+                Guías relacionadas
+              </h3>
+              <div className={s.cardGrid}>
+                {c.guides.filter((slug) => !c.related.some((r) => r.href === `${HUB_BASE}/${slug}`)).map((slug) => {
+                  const post = getPost(slug);
+                  if (!post) return null;
+                  return (
+                    <Link key={slug} href={`${HUB_BASE}/${slug}`} className={`${styles.previewCard} ${s.relatedCard}`}>
+                      <span className={s.relatedHead}>
+                        <span className={styles.heading} style={{ fontSize: '1.02rem', fontWeight: 700 }}>
+                          {post.meta.h1}
+                        </span>
+                        <ArrowUpRight size={18} strokeWidth={1.75} color="#09bc8a" style={{ flexShrink: 0 }} aria-hidden="true" />
+                      </span>
+                      <span className={styles.mutedText} style={{ fontSize: '0.9rem' }}>
+                        {post.meta.description}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </div>
       </section>
 

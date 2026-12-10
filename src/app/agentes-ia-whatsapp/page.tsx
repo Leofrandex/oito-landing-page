@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/agentes-ia-whatsapp' },
-  openGraph: { type: 'website', locale: 'es_VE', siteName: 'oito', url: '/agentes-ia-whatsapp', title: TITLE, description: DESCRIPTION },
+  openGraph: { type: 'website', locale: 'es_VE', siteName: 'oito', url: '/agentes-ia-whatsapp', title: TITLE, description: DESCRIPTION, images: [{ url: AGENTES_IA_WHATSAPP.image.src, alt: AGENTES_IA_WHATSAPP.image.alt }] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [AGENTES_IA_WHATSAPP.image.src] },
   robots: { index: true, follow: true },
 };
 

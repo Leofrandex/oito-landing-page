@@ -147,6 +147,7 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
       a: 'Tuyos. El código, la base de datos y las cuentas quedan a nombre de tu empresa, así que no quedas atado a nosotros.',
     },
   ],
+  guides: ['guia-ia-pymes-venezuela', 'ia-sin-cambiar-crm-n8n'],
   related: [
     {
       href: '/automatizacion-procesos',

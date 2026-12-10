@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/software-a-medida' },
-  openGraph: { type: 'website', locale: 'es_VE', siteName: 'oito', url: '/software-a-medida', title: TITLE, description: DESCRIPTION },
+  openGraph: { type: 'website', locale: 'es_VE', siteName: 'oito', url: '/software-a-medida', title: TITLE, description: DESCRIPTION, images: [{ url: SOFTWARE_A_MEDIDA.image.src, alt: SOFTWARE_A_MEDIDA.image.alt }] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [SOFTWARE_A_MEDIDA.image.src] },
   robots: { index: true, follow: true },
 };
 

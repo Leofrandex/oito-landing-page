@@ -157,6 +157,7 @@ export const AGENTES_IA_WHATSAPP: ServicePageContent = {
       a: 'Los primeros agentes suelen estar en producción entre 2 y 4 semanas, según la cantidad de información a cargar y las integraciones. Desde la primera semana pruebas conversaciones reales.',
     },
   ],
+  guides: ['cuanto-cuesta-automatizar-ia-whatsapp', 'automatizar-whatsapp-pago-movil-bcv', 'whatsapp-business-app-vs-api-ia'],
   related: [
     {
       href: '/automatizacion-procesos',

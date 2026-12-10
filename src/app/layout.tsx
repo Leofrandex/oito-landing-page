@@ -10,6 +10,7 @@ const varelaRound = Varela_Round({
   weight: ["400"],
   subsets: ["latin"],
   variable: "--font-varela-round",
+  preload: false, // solo el wordmark "oito": no compite con el texto del hero
 });
 
 const dmSans = DM_Sans({

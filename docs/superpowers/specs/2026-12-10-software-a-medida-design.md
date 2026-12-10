@@ -1,6 +1,6 @@
 # Página de servicio: Software a medida — diseño corto
 
-**Fecha:** 2026-12-10 · **Rama:** `servicios-plantilla` · **Estado:** pendiente de aprobación
+**Fecha:** 2026-12-10 · **Rama:** `servicios-plantilla` · **Estado:** implementado (2026-12-10)
 
 ## Intención
 Dar a "Software a medida" su página propia (decisión fijada 2026-12-09: hoy apunta a `/#soluciones`). Debe atraer a pymes en Venezuela que necesitan **portales para clientes, apps móviles o sistemas internos**, y probar capacidad con proyectos reales.

@@ -4,6 +4,7 @@
 import type { ReactNode } from 'react';
 import {
   Check,
+  CheckCircle2,
   Minus,
   X,
   Mic,
@@ -272,6 +273,47 @@ export function FeatureSection({ sec }: { sec: Section }) {
               <h3 className={styles.heading}>{card.title}</h3>
               <p>{card.desc}</p>
             </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/* ───────────── Tarjetas con viñetas (grilla simétrica) ───────────── */
+
+type BulletCard = { title: string; desc: string; tag?: string; bullets?: string[] };
+
+export function CardsSection({ sec }: { sec: { title: string; intro: string; cards: BulletCard[] } }) {
+  return (
+    <>
+      <div style={{ maxWidth: 660, marginBottom: 34 }}>
+        <h2 className={`${styles.heading} ${s.h2}`}>{sec.title}</h2>
+        <p className={styles.mutedText}>{sec.intro}</p>
+      </div>
+      {/* 3 tarjetas → 3 columnas; 2 o 4 → 2×2. Siempre simétrico. */}
+      <div className={sec.cards.length % 3 === 0 ? v.grid3 : v.grid2}>
+        {sec.cards.map((card) => (
+          <div key={card.title} className={`${styles.previewCard} ${s.card}`}>
+            <div>
+              {card.tag && <div className={s.tag}>{card.tag}</div>}
+              <h3 className={styles.heading} style={{ fontSize: '1.22rem', fontWeight: 700, marginBottom: 10 }}>
+                {card.title}
+              </h3>
+              <p className={styles.mutedText} style={{ fontSize: '0.93rem' }}>
+                {card.desc}
+              </p>
+            </div>
+            {card.bullets && (
+              <ul className={s.bullets}>
+                {card.bullets.map((b) => (
+                  <li key={b}>
+                    <CheckCircle2 size={15} strokeWidth={1.75} color="#09bc8a" style={{ flexShrink: 0 }} />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         ))}
       </div>

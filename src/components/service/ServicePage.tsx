@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import LabNavigation from '@/components/v2-lab/LabNavigation';
 import LabFooter from '@/components/v2-lab/LabFooter';
 import { FaqDetailsList } from '@/components/v2-lab/LabFaq';
 import { OITO_WHATSAPP } from '@/components/v2-lab/oitoV2Data';
 import { buildServiceJsonLd, jsonLdHtml } from '@/lib/seo';
-import { AnswerBlock, ComparisonBlock, FeatureSection, type Comparison } from './ServiceBlocks';
+import { AnswerBlock, CardsSection, ComparisonBlock, FeatureSection, type Comparison } from './ServiceBlocks';
 import styles from '@/components/v2-lab/lab.module.css';
 import s from './service.module.css';
 
@@ -111,37 +111,7 @@ export default function ServicePage({ c }: { c: ServicePageContent }) {
         <section key={sec.id} id={sec.id} className={styles.sectionPad} style={{ paddingTop: 32 }}>
           <div className={styles.container}>
             {sec.cards.some((card) => card.bullets) ? (
-              <>
-            <div style={{ maxWidth: 660, marginBottom: 34 }}>
-              <h2 className={`${styles.heading} ${s.h2}`}>{sec.title}</h2>
-              <p className={styles.mutedText}>{sec.intro}</p>
-            </div>
-            <div className={s.cardGrid}>
-              {sec.cards.map((card) => (
-                <div key={card.title} className={`${styles.previewCard} ${s.card}`}>
-                  <div>
-                    {card.tag && <div className={s.tag}>{card.tag}</div>}
-                    <h3 className={styles.heading} style={{ fontSize: '1.22rem', fontWeight: 700, marginBottom: 10 }}>
-                      {card.title}
-                    </h3>
-                    <p className={styles.mutedText} style={{ fontSize: '0.93rem' }}>
-                      {card.desc}
-                    </p>
-                  </div>
-                  {card.bullets && (
-                    <ul className={s.bullets}>
-                      {card.bullets.map((b) => (
-                        <li key={b}>
-                          <CheckCircle2 size={15} strokeWidth={1.75} color="#09bc8a" style={{ flexShrink: 0 }} />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
-              </>
+              <CardsSection sec={sec} />
             ) : (
               <FeatureSection sec={sec} />
             )}

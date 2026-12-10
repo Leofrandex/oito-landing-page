@@ -39,7 +39,7 @@ export const SOFTWARE_A_MEDIDA: ServicePageContent = {
           tag: 'Clientes',
           title: 'Portales para clientes',
           desc: 'Un espacio donde tus clientes consultan sus pedidos, documentos y estados de cuenta sin escribirte cada vez, conectado a los datos de tu operación.',
-          bullets: ['Acceso seguro por cliente', 'Seguimiento de pedidos y servicios', 'Consulta de pedidos y servicios'],
+          bullets: ['Acceso seguro por cliente', 'Seguimiento de pedidos y servicios', 'Acceso desde cualquier dispositivo'],
         },
         {
           tag: 'Campo',

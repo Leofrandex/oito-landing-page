@@ -8,17 +8,9 @@
 
 Landing page de **oito**, un estudio de automatización e IA para **pymes en Venezuela** (decisión geo 2026-07-21, ver decisiones fijadas). Rediseño publicado en `main`.
 
-**Stack:**
-- Next.js 16 (App Router) + React 19 + TypeScript
-- Tailwind CSS 3 + CSS Modules por componente
-- Animación: GSAP, framer-motion, OGL (shader de hilos), Lenis (smooth scroll)
+Stack y comandos: ver `package.json`. Dos cosas que ese archivo no dice:
 - Contacto: solo WhatsApp (ver decisiones fijadas)
 - Deploy: Vercel (Analytics + Speed Insights)
-
-**Comandos:**
-- `npm run dev` — desarrollo
-- `npm run build` — build de producción
-- `npm run lint` — eslint
 
 ---
 
@@ -53,6 +45,7 @@ Landing page de **oito**, un estudio de automatización e IA para **pymes en Ven
 - Cada iniciativa: brainstorming → spec aprobado → plan → implementación → verificación.
 - Ejecución de planes con **subagent-driven-development** (implementer + reviewer por tarea).
 - **Gate de revisión UX/diseño (2026-07-05):** usar `ui-ux-pro-max` + `frontend-design` como **lente de revisión/crítica** (no de generación — la dirección la fija `docs/design-system.md`) al cierre de cada fase Visual y como catch-up de lo ya construido. Auditar estados de interacción, accesibilidad (contraste/targets/foco), jerarquía de CTAs y consistencia; triar hallazgos contra el design-system.
+  - **Cómo se ejecuta (2026-08-08):** `/design-review <url>` → subagente `design-review` (7 fases sobre navegador real vía `claude-in-chrome`, viewports 375→1920, WCAG 2.1 AA). Alternativa headless/CI: `node scripts/design-audit.mjs --url <url>` (opt-in, requiere `npm i -D playwright`).
 - No fusionar a `main` sin aprobación explícita.
 
 ---

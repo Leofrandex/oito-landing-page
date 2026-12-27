@@ -1,3 +1,8 @@
+---
+name: threads-generator
+description: Design principles, generation prompt, shader logic, and strict resizing rules for the Oito Threads background and its generator.
+---
+
 # 🧵 Threads Background Visual Directive
 
 This directive outlines the specific visual and technical requirements to reproduce the signature "Threads" background used in the **oito** brand identity. Use this to maintain 100% consistency across sales proposals, websites, and marketing materials.
@@ -40,6 +45,11 @@ const vec3 ACCENT_COLOR = vec3(0.035, 0.737, 0.541); // #09bc8a
 - **Movement**: Time-based horizontal translation (`iTime`).
 - **Amplitude**: Modulated by `smoothstep` to fade lines in/out at the edges.
 - **Distance**: Vertical separation between threads should be varied to avoid a perfect grid.
+
+### **Important: High-Resolution Export Rule**
+Whenever modifying the local generator (`threads-screenshot.html`) to output a specific dimension (e.g. 1800x600, 1200x350), **you MUST always include a supersampling scale multiplier in the renderer**. Do not export at 1x resolution. 
+- Example: `const scale = 4; renderer.setSize(width * scale, height * scale);`
+- Always maintain the requested aspect ratio visually, but multiply the background canvas generation to ensure a crisp, high-quality, unpixelated transparent PNG is produced.
 
 ---
 

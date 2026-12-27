@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Threads 1200x2000 Exact Port</title>
+    <title>Threads 1200x350 Exact Port</title>
     <style>
         body,
         html {
@@ -24,7 +24,7 @@
 
         #container {
             width: 1200px;
-            height: 2000px;
+            height: 350px;
             background: rgba(0, 67, 70, 0.5);
             /* Optional: semi-transparent teal just for preview */
             position: relative;
@@ -76,13 +76,13 @@
 
 <body>
     <div class="desc">
-        <strong>Exact Threads Port (1200x2000)</strong><br>
+        <strong>Exact Threads Port (1200x350 Aspect)</strong><br>
         Ported directly from <code>Threads.tsx</code>.<br>
         Background: Transparent.<br>
-        Format: 1200px x 2000px.
+        Output: High-Resolution (2x supersampling).
     </div>
     <div id="container"></div>
-    <button id="downloadBtn">Download 1200x2000 Transparent PNG</button>
+    <button id="downloadBtn">Download 2K HQ PNG</button>
 
     <script type="module">
         import { Renderer, Program, Mesh, Triangle, Color, Vec2 } from 'https://cdn.skypack.dev/ogl';
@@ -225,9 +225,10 @@
         const mesh = new Mesh(gl, { geometry, program });
 
         function resize() {
-            // Exact dimensions: 1200x2000 pixel
-            const width = container.clientWidth;
-            const height = container.clientHeight;
+            // High Resolution Export: 2x the CSS size for a crisp 2K image
+            const scale = 2;
+            const width = container.clientWidth * scale;
+            const height = container.clientHeight * scale;
             renderer.setSize(width, height);
             program.uniforms.iResolution.value.r = width;
             program.uniforms.iResolution.value.g = height;
@@ -246,7 +247,7 @@
         document.getElementById('downloadBtn').onclick = () => {
             const link = document.createElement('a');
             link.timestamp = new Date().getTime();
-            link.download = `threads_1200x2000_${link.timestamp}.png`;
+            link.download = `threads_1200x350_${link.timestamp}.png`;
             link.href = gl.canvas.toDataURL('image/png');
             link.click();
         };
